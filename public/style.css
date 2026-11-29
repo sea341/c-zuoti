@@ -15,25 +15,35 @@
 
 * { box-sizing: border-box; }
 
+html, body { height: 100%; }
+
 body {
   margin: 0;
   background: var(--bg);
   color: var(--ink);
   font-family: "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
+  overflow: hidden;              /* 页面本身不滚动，左右两栏各自滚 */
 }
 
 .top {
   display: flex; align-items: center; justify-content: space-between;
   padding: 12px 20px; background: var(--panel); border-bottom: 1px solid var(--line);
-  position: sticky; top: 0; z-index: 10;
+  height: 53px;
 }
 .brand { font-size: 17px; font-weight: 700; }
 .brand .sub { font-size: 12px; font-weight: 400; color: var(--muted); margin-left: 8px; }
 .progress { font-size: 13px; color: var(--muted); }
 
-.layout { display: grid; grid-template-columns: 260px 1fr; min-height: calc(100vh - 53px); }
+.layout {
+  display: grid; grid-template-columns: 260px 1fr;
+  height: calc(100vh - 53px);
+  overflow: hidden;
+}
 
-.sidebar { background: var(--panel); border-right: 1px solid var(--line); padding: 14px 10px; }
+.sidebar {
+  background: var(--panel); border-right: 1px solid var(--line);
+  padding: 14px 10px; overflow-y: auto; height: 100%;
+}
 .side-title { font-size: 12px; color: var(--muted); padding: 0 6px 8px; letter-spacing: .05em; }
 .list { display: flex; flex-direction: column; gap: 2px; }
 .chap { font-size: 12px; color: var(--muted); margin: 10px 6px 4px; }
@@ -47,7 +57,7 @@ body {
 .item .dot { width: 14px; text-align: center; color: #b6bfca; font-size: 12px; }
 .item.done .dot { color: var(--ok); }
 
-.content { padding: 22px 26px 60px; }
+.content { padding: 22px 26px 60px; overflow-y: auto; height: 100%; }
 .empty { color: var(--muted); padding: 60px 0; text-align: center; }
 .hidden { display: none !important; }
 
@@ -115,6 +125,19 @@ button.ghost { color: var(--muted); }
 .diff-bad .cell { color: #a11212; font-weight: 600; }
 .diff-more { font-size: 12px; color: var(--muted); padding: 6px 0; }
 .absent { color: #b6bfca; font-style: italic; font-weight: 400; }
+
+/* 诊断卡：哪里错 / 怎么改 / 为什么 */
+.diag { margin: 4px 0 12px; border: 1px solid #ffd8a8; background: #fff8ec;
+  border-radius: 10px; overflow: hidden; }
+.diag-title { padding: 8px 12px; font-size: 12px; color: #a15c00;
+  background: #fff1dc; border-bottom: 1px solid #ffd8a8; font-weight: 600; }
+.diag-item { padding: 10px 12px; border-bottom: 1px dashed #f0dcbf; }
+.diag-item:last-child { border-bottom: 0; }
+.diag-row { display: grid; grid-template-columns: 58px 1fr; gap: 8px;
+  font-size: 13px; line-height: 1.7; color: #33404f; margin: 2px 0; }
+.diag-row b { color: #a15c00; font-weight: 600; }
+.diag-row code { background: #fff; border: 1px solid #f0dcbf; border-radius: 6px;
+  padding: 1px 6px; font-family: Consolas, "Courier New", monospace; font-size: 12.5px; }
 .case pre { background: #f5f7fa; border-radius: 8px; padding: 8px 10px; margin: 6px 0 0; white-space: pre-wrap; font-family: Consolas, monospace; font-size: 12.5px; color: #33404f; }
 .compile-error { padding: 12px 16px; background: #0f1720; color: #ffb4b4; font-family: Consolas, monospace; font-size: 12.5px; white-space: pre-wrap; margin: 0; }
 
