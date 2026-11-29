@@ -16,6 +16,7 @@ function norm(t) {
 }
 
 function runOnce(exe, input, cwd) {
+  const LIMIT = 64 * 1024;      // 最多保留 64KB 输出，防止刷爆内存
   return new Promise((resolve) => {
     const child = spawn(exe, [], { cwd, stdio: ['pipe', 'pipe', 'pipe'] });
     let out = '', err = '', done = false;
@@ -25,8 +26,8 @@ function runOnce(exe, input, cwd) {
       try { child.kill('SIGKILL'); } catch {}
       resolve({ timeout: true, stdout: out });
     }, 4000);
-    child.stdout.on('data', (d) => { out += d; });
-    child.stderr.on('data', (d) => { err += d; });
+    child.stdout.on('data', (d) => { if (out.length < LIMIT) out += d.toString(); });
+    child.stderr.on('data', (d) => { if (err.length < LIMIT) err += d.toString(); });
     child.stdin.on('error', () => {});
     child.on('close', (code) => {
       if (done) return;
