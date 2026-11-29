@@ -36,6 +36,12 @@ const cases = [
     want: 'loop-count',
   },
   {
+    name: '变量声明后没读入（输出 0:0:0）',
+    id: 'c1-04',
+    code: '#include<stdio.h>\nint main()\n{\n    long t;\n\n    int a=t/3600;\n    int b=(t-a*3600)/60;\n    int c=(t-a*3600-b*60);\n    printf("%d:%d:%d",a,b,c);\n    return 0;\n}\n',
+    want: 'variable-never-assigned',
+  },
+  {
     name: '编译错误：缺分号',
     id: 'c1-01',
     code: '#include <stdio.h>\nint main(void){\n int a = 1\n return 0;\n}\n',
