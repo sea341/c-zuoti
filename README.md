@@ -171,7 +171,7 @@ For file-I/O problems use `files` and `checkFiles`:
 Restart afterwards — no frontend change needed. After adding problems, run the self-test:
 
 ```bash
-node selftest.js     # 期望输出 35/35 或更多 / expect 35/35 or more
+node selftest.js     # 期望输出 102/102 或更多 / expect 102/102 or more
 ```
 
 `selftest.js` 会用每题的参考答案跑一遍全部用例，防止题目或答案写错。
