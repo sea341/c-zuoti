@@ -60,6 +60,27 @@ PORT=9000 node server.js   # Linux / macOS
 
 ---
 
+## Windows 一键使用 · Windows one-click
+
+下载或 clone 之后，双击这两个文件即可，不用敲任何命令。
+After downloading or cloning, double-click these two files — no commands needed.
+
+| 文件 | 作用 |
+|---|---|
+| `启动-Windows.cmd` | 启动服务并自动打开浏览器 |
+| `创建桌面快捷方式.cmd` | 在桌面生成「C 语言练习器」图标 |
+
+之后再也不用找文件夹，双击桌面图标就能开始刷题。
+After that, just double-click the desktop icon.
+
+> 快捷方式指向的是这个文件夹里的 `启动-Windows.cmd`，所以**别删除或移动文件夹**。
+> The shortcut points to `启动-Windows.cmd` in this folder, so do not delete or move the folder.
+
+如果提示找不到 `node` 或 `gcc`，看上面的「快速开始」，里面写了安装方法。
+If it says `node` or `gcc` is missing, see Quick start above.
+
+---
+
 ## 在线判题后端（可选）· Optional judge backend
 
 `pro/` 目录里有一套后端服务：把代码 POST 过去，在**一次性容器**里编译运行并返回结果。
