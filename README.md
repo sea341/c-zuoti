@@ -10,7 +10,7 @@
 没有服务器、没有账号、不联网。代码只存在你自己的电脑上。
 No server, no account, no network. Your code never leaves your machine.
 
-![界面截图](docs/screenshot.png)
+![界面截图](docs/screenshot-102.png)
 
 ---
 
