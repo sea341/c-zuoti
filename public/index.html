@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>C 语言练习器</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">C 语言练习器 <span class="sub">本地判题 · 边写边跑</span></div>
+  <div class="progress"><span id="stat">通过 0 / 0</span></div>
+</header>
+
+<main class="layout">
+  <aside class="sidebar">
+    <div class="side-title">题目</div>
+    <div id="list" class="list"></div>
+  </aside>
+
+  <section class="content">
+    <div id="empty" class="empty">从左侧选一道题开始</div>
+
+    <div id="problem" class="hidden">
+      <h1 id="p-title"></h1>
+      <div class="meta"><span id="p-chapter" class="tag"></span><span id="p-id" class="tag ghost"></span></div>
+
+      <p id="p-desc" class="desc"></p>
+
+      <div class="io-grid">
+        <div class="io"><h3>输入</h3><p id="p-in"></p></div>
+        <div class="io"><h3>输出</h3><p id="p-out"></p></div>
+      </div>
+
+      <h3 class="section-h">样例</h3>
+      <div id="samples" class="samples"></div>
+
+      <h3 class="section-h">你的代码</h3>
+      <textarea id="editor" spellcheck="false" autocomplete="off"></textarea>
+
+      <div class="actions">
+        <button id="run" class="primary">运行判题</button>
+        <button id="answer">看参考答案</button>
+        <button id="reset" class="ghost">清空代码</button>
+        <span id="status" class="status"></span>
+      </div>
+
+      <div id="result" class="result hidden"></div>
+      <div id="answer-box" class="answer hidden"><pre id="answer-code"></pre></div>
+    </div>
+  </section>
+</main>
+
+<script src="/app.js"></script>
+</body>
+</html>

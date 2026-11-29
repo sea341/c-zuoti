@@ -1,0 +1,146 @@
+# C 语言练习器 · C Practice
+
+> 一个在本地跑的 C 语言刷题器：内置题库，写完点一下，真的用 gcc 编译运行、逐用例判对错。
+> A local C practice tool: built-in problems, real gcc compile-and-run, per-test-case judging.
+
+没有服务器、没有账号、不联网。代码只存在你自己的电脑上。
+No server, no account, no network. Your code never leaves your machine.
+
+![界面截图](docs/screenshot.png)
+
+---
+
+## 特性 · Features
+
+| 中文 | English |
+|---|---|
+| 35 道题，8 个章节，从顺序结构到文件读写 | 35 problems across 8 chapters, from basics to file I/O |
+| 真实编译运行（gcc），不是字符串比对 | Real compile and run, not string matching |
+| 支持文件读写题：判题器准备 `a.txt`，再检查 `out.txt` | File-I/O problems: the judge creates `a.txt` and checks `out.txt` |
+| 逐用例显示「期望 / 实际」 | Shows expected vs. actual for every test case |
+| 编译错误直接显示 gcc 报错与行号 | Compile errors show the real gcc message and line number |
+| 参考答案一键展开 | Reference solution in one click |
+| 进度存在浏览器本地 | Progress saved in your browser |
+| 零 npm 依赖，只要 Node.js 和 gcc | Zero npm dependencies — only Node.js and gcc |
+
+---
+
+## 快速开始 · Quick start
+
+**要求 · Requirements:** Node.js 18+ 和 gcc（Windows 可用 MinGW-w64）。
+
+```bash
+git clone <this-repo>
+cd c-practice
+node server.js
+```
+
+然后打开 <http://127.0.0.1:8907/>。浏览器会自动打开。
+Then open <http://127.0.0.1:8907/>. It usually opens by itself.
+
+**指定编译器 · Custom compiler path:**
+
+```bash
+# Windows
+set C_GCC=D:\mingw64\bin\gcc.exe
+# Linux / macOS
+export C_GCC=gcc
+```
+
+**换端口 · Change port:**
+
+```bash
+set PORT=9000   # Windows
+PORT=9000 node server.js   # Linux / macOS
+```
+
+---
+
+## 题目章节 · Chapters
+
+| 章节 | 题数 | 内容 |
+|---|---|---|
+| 1 顺序结构 | 4 | 输出、求和、圆面积、时间换算 |
+| 2 分支结构 | 4 | 奇偶、三数最大、成绩等级、闰年 |
+| 3 循环结构 | 5 | 求和、打印序列、阶乘、数字之和、倍数统计 |
+| 4 数组 | 4 | 最大值、逆序、排序、平均值 |
+| 5 函数 | 3 | 素数、最大公约数、斐波那契 |
+| 6 字符串 | 4 | 长度、字符统计、反转、回文 |
+| 7 嵌套循环 | 5 | 乘法表、直角三角形、数字三角、素数个数 |
+| 8 文件读写 | 6 | 读文件求和/求最大、字符统计、写文件、复制文件 |
+
+---
+
+## 添加题目 · Adding problems
+
+打开 `problems.js`，照现有格式加一条。
+Open `problems.js` and add one entry following the existing format.
+
+```js
+{
+  id: 'c9-01',
+  chapter: '第9章 新章节',
+  title: '题目名',
+  desc: '题面描述',
+  inputDesc: '输入说明',
+  outputDesc: '输出说明',
+  samples: [{ in: '3 5\n', out: '8\n' }],
+  tests: [
+    { in: '3 5\n', out: '8\n' },
+    { in: '1 1\n', out: '2\n' },
+  ],
+  answer: '#include <stdio.h>\n\nint main(void)\n{\n    /* ... */\n    return 0;\n}\n',
+}
+```
+
+文件题用 `files` 和 `checkFiles`：
+For file-I/O problems use `files` and `checkFiles`:
+
+```js
+{
+  in: '',
+  files: { 'a.txt': '1 2 3\n' },        // 判题前写入 / created before running
+  checkFiles: { 'out.txt': '6\n' },     // 跑完检查 / checked after running
+}
+```
+
+加完重启即可（**不需要改前端代码**）。新增或修改题目后，请跑一次自测：
+Restart afterwards — no frontend change needed. After adding problems, run the self-test:
+
+```bash
+node selftest.js     # 期望输出 35/35 或更多 / expect 35/35 or more
+```
+
+`selftest.js` 会用每题的参考答案跑一遍全部用例，防止题目或答案写错。
+It runs every reference answer against every test case, catching bad data or bad answers.
+
+---
+
+## 目录结构 · Layout
+
+```
+server.js        零依赖 HTTP 服务 / zero-dependency HTTP server
+runner.js        编译 + 运行 + 判题 / compile, run, judge
+problems.js      题库数据 / problem data
+selftest.js      题库自测 / self-test for the problem set
+public/          前端页面 / frontend
+```
+
+---
+
+## 为什么开源 · Why open source
+
+在线判题平台已经很多，但大多需要账号、需要联网、题目对不上自己的课本。
+Online judges are everywhere, but most need an account, need the network, and rarely match your own textbook.
+
+这个项目想解决的是很小的一件事：**让学生在自己电脑上，按课本进度刷题，判题结果可信。**
+This project solves one small thing: practice on your own machine, in your textbook's order, with trustworthy judging.
+
+它不追求替代任何平台，只适合当练习工具。
+It is not a replacement for any platform — just a practice tool.
+
+---
+
+## 许可 · License
+
+MIT License — 见 [LICENSE](LICENSE) / see [LICENSE](LICENSE)。
