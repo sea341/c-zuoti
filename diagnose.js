@@ -28,6 +28,33 @@ function allNumbers(arr) {
   return arr.length > 0 && arr.every((s) => NUM_RE.test(s.trim()));
 }
 
+// 输出一行里全是 0（允许冒号、逗号、空格、点、负号分隔），例如 "0:0:0" "0 0 0"
+function allZeroLike(arr) {
+  return arr.length > 0 && arr.every((s) => {
+    const digits = String(s).replace(/[0-9]/g, '').replace(/[:\s,.\-]/g, '');
+    return digits === '' && /0/.test(String(s)) && !/[1-9]/.test(String(s));
+  });
+}
+
+// 声明了却既没赋初值、也没 scanf 读入的变量
+function neverAssignedVariables(code) {
+  const src = String(code || '');
+  const decl = /(?:^|\n)\s*(?:unsigned\s+|signed\s+)?(int|long|long\s+long|double|float|char)\s+([A-Za-z_]\w*)\s*;/g;
+  const out = [];
+  let m;
+  while ((m = decl.exec(src)) !== null) {
+    const type = m[1];
+    const name = m[2];
+    const assigned = new RegExp('\\b' + name + '\\s*=(?!=)').test(src);
+    const scanned = new RegExp('&\\s*' + name + '\\b').test(src);
+    const uses = (src.match(new RegExp('\\b' + name + '\\b', 'g')) || []).length;
+    // 声明处算一次；再出现说明被使用过
+    const prefix = src.slice(0, m.index) + (m[0].startsWith('\n') ? '\n' : '');
+    if (!assigned && !scanned && uses >= 2) out.push({ type, name, line: prefix.split('\n').length });
+  }
+  return out;
+}
+
 // ---------- 编译错误诊断 ----------
 const COMPILE_RULES = [
   {
@@ -114,6 +141,18 @@ function diagnoseWrong({ code, expected, actual, input }) {
     }
   }
 
+  // 1.5 变量声明了却没读入 / 没赋值，却直接参与输出
+  for (const v of neverAssignedVariables(src)) {
+    const fmt = v.type === 'double' || v.type === 'float' ? '%lf' : (v.type === 'long' ? '%ld' : '%d');
+    out.push({
+      rule: 'variable-never-assigned',
+      line: v.line,
+      where: '第 ' + v.line + ' 行：变量 ' + v.name + ' 声明后既没有读入也没有赋值',
+      fix: '先读入：scanf("' + fmt + '", &' + v.name + '); 或声明时给初值',
+      why: '未赋值的变量里是随机值（常见是 0），用它的值去计算，结果自然全是 0。',
+    });
+  }
+
   // 2. scanf 缺 &（只对声明成普通变量的参数报警，字符串数组不误报）
   const SCANF_ARG = /\bscanf\s*\(\s*"[^"]*"\s*,\s*([A-Za-z_]\w*)\s*[,)]/;
   for (const s of findAll(src, SCANF_ARG)) {
@@ -145,9 +184,8 @@ function diagnoseWrong({ code, expected, actual, input }) {
     });
   }
 
-  // 4. 输出全是 0
-  if (got.length && exp.length && allNumbers(got) && got.every((v) => Number(v) === 0)
-      && !exp.every((v) => Number(v) === 0)) {
+  // 4. 输出全是 0（允许 "0:0:0" 这种带分隔符的）
+  if (got.length && exp.length && allZeroLike(got) && !allZeroLike(exp)) {
     const uninit = findAll(src, /\bint\s+[A-Za-z_]\w*\s*;/);
     if (uninit.length) {
       out.push({

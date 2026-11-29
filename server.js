@@ -37,14 +37,14 @@ const server = http.createServer(async (req, res) => {
     if (req.method === 'GET' && (p === '/' || p === '/index.html')) {
       const file = path.join(PUBLIC, 'index.html');
       const data = fs.readFileSync(file);
-      res.writeHead(200, { 'Content-Type': MIME['.html'] });
+      res.writeHead(200, { 'Content-Type': MIME['.html'], 'Cache-Control': 'no-store' });
       return res.end(data);
     }
     if (req.method === 'GET' && (p === '/app.js' || p === '/style.css')) {
       const file = path.join(PUBLIC, p.slice(1));
       if (!fs.existsSync(file)) return sendJson(res, 404, { error: 'not found' });
       const data = fs.readFileSync(file);
-      res.writeHead(200, { 'Content-Type': MIME[path.extname(file)] });
+      res.writeHead(200, { 'Content-Type': MIME[path.extname(file)], 'Cache-Control': 'no-store' });
       return res.end(data);
     }
     if (req.method === 'GET' && p === '/api/problems') {
