@@ -58,6 +58,17 @@ const server = http.createServer(async (req, res) => {
         return sendJson(res, 400, { error: '代码为空' });
       }
       const result = await judge(body.code, problem.tests);
+      const { diagnoseCompile, diagnoseWrong } = require('./diagnose');
+      if (result.status === 'CE') {
+        result.diagnosis = diagnoseCompile(result.errors || [], body.code);
+      } else {
+        for (const r of result.results || []) {
+          if (r.ok) continue;
+          r.diagnosis = diagnoseWrong({
+            code: body.code, expected: r.expected, actual: r.actual, input: r.input,
+          });
+        }
+      }
       return sendJson(res, 200, result);
     }
     if (req.method === 'POST' && p === '/api/answer') {

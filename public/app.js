@@ -140,7 +140,8 @@
           (e.col ? ' 第 ' + e.col + ' 列' : '') + '</b>：' + esc(e.message) + snippet + '</div>';
       }).join('');
       box.innerHTML = '<div class="result-head bad">编译错误' +
-        (errs.length ? '（' + errs.length + ' 处）' : '') + '</div>' + list +
+        (errs.length ? '（' + errs.length + ' 处）' : '') + '</div>' +
+        renderDiagnosis(data.diagnosis) + list +
         '<details><summary style="padding:10px 16px;cursor:pointer;color:#66707d">查看 gcc 原始输出</summary>' +
         '<pre class="compile-error">' + esc(data.message || '') + '</pre></details>';
       $('status').textContent = errs.length ? '先改第 ' + errs[0].line + ' 行的语法' : '先改语法，再看行号';
@@ -179,6 +180,18 @@
     return '输出与期望不一致';
   }
 
+  function renderDiagnosis(list) {
+    if (!list || !list.length) return '';
+    const items = list.map((d) => {
+      return '<div class="diag-item">' +
+        '<div class="diag-row"><b>哪里错</b><span>' + esc(d.where || '') + '</span></div>' +
+        '<div class="diag-row"><b>怎么改</b><code>' + esc(d.fix || '') + '</code></div>' +
+        '<div class="diag-row"><b>为什么</b><span>' + esc(d.why || '') + '</span></div>' +
+        '</div>';
+    }).join('');
+    return '<div class="diag"><div class="diag-title">诊断（自动推断，可能不唯一）</div>' + items + '</div>';
+  }
+
   function renderFail(r, total) {
     const exp = toLines(r.expected);
     const got = toLines(r.actual);
@@ -203,6 +216,7 @@
 
     const head = '<div class="case bad">' +
       '<div class="case-title">用例 ' + r.index + ' / ' + total + '：' + verdict(r) + '</div>' +
+      renderDiagnosis(r.diagnosis) +
       inputBlock +
       '<div class="diff-head"><span class="ln"></span><span>期望输出</span><span>你的输出</span></div>' +
       '<div class="diff">' + rows.join('') + '</div>' + more +
