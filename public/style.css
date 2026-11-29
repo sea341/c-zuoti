@@ -32,7 +32,12 @@ body {
 }
 .brand { font-size: 17px; font-weight: 700; }
 .brand .sub { font-size: 12px; font-weight: 400; color: var(--muted); margin-left: 8px; }
-.progress { font-size: 13px; color: var(--muted); }
+.progress { font-size: 13px; color: var(--muted); display: flex; align-items: center; gap: 8px; }
+button.mini {
+  font-size: 12px; padding: 3px 10px; border-radius: 7px;
+  border: 1px solid var(--line); background: #fff; color: #4a5563; cursor: pointer;
+}
+button.mini:hover { background: #eef2f8; }
 
 .layout {
   display: grid; grid-template-columns: 260px 1fr;

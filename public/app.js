@@ -7,6 +7,14 @@
   let problems = [];
   let current = null;
   let passed = load();
+  let attempted = loadAttempted();
+
+  function loadAttempted() {
+    try { return JSON.parse(localStorage.getItem('c-practice-attempted') || '[]'); } catch { return []; }
+  }
+  function saveAttempted() {
+    try { localStorage.setItem('c-practice-attempted', JSON.stringify(attempted)); } catch {}
+  }
 
   function load() {
     try { return JSON.parse(localStorage.getItem(KEY) || '[]'); } catch { return []; }
@@ -111,6 +119,7 @@
         body: JSON.stringify({ id: current.id, code }),
       });
       const data = await res.json();
+      if (!attempted.includes(current.id)) { attempted.push(current.id); saveAttempted(); }
       showResult(data);
     } catch (err) {
       $('status').textContent = '请求失败：' + err.message;
@@ -235,6 +244,11 @@
     if (!current) return;
     const box = $('answer-box');
     if (!box.classList.contains('hidden')) { box.classList.add('hidden'); return; }
+    // 先自己写一次，才允许看答案
+    if (!attempted.includes(current.id)) {
+      $('status').textContent = '先自己写一次并点「运行判题」，再来看参考答案';
+      return;
+    }
     const res = await fetch(API + '/api/answer', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -248,6 +262,39 @@
   $('reset').onclick = () => {
     $('editor').value = TEMPLATE;
     if (current) localStorage.setItem(CODE_KEY(current.id), TEMPLATE);
+  };
+
+  // 导出 / 导入进度与代码（localStorage 一旦清空就没了，给个备份手段）
+  $('export').onclick = () => {
+    const codes = {};
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (k && k.startsWith('c-practice-code-')) codes[k.slice('c-practice-code-'.length)] = localStorage.getItem(k);
+    }
+    const payload = { tool: 'c-practice', version: 1, exported_at: new Date().toISOString(), passed, attempted, codes };
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'c-practice-progress.json';
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  };
+
+  $('import').onclick = () => $('import-file').click();
+  $('import-file').onchange = async (e) => {
+    const file = e.target.files && e.target.files[0];
+    if (!file) return;
+    try {
+      const data = JSON.parse(await file.text());
+      if (Array.isArray(data.passed)) { passed = data.passed; save(); }
+      if (Array.isArray(data.attempted)) { attempted = data.attempted; saveAttempted(); }
+      for (const [id, code] of Object.entries(data.codes || {})) localStorage.setItem(CODE_KEY(id), code);
+      renderList();
+      if (current) select(current.id);
+      $('status').textContent = '已导入：通过 ' + passed.length + ' 题';
+    } catch (err) {
+      $('status').textContent = '导入失败：' + err.message;
+    }
   };
 
   fetch(API + '/api/problems')

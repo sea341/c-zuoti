@@ -1,4 +1,4 @@
-// 自测：用题库里的参考答案跑一遍判题，确认 24 题答案与用例全部对得上
+// 自测：用题库里的参考答案跑一遍判题，确认全部题目答案与用例对得上
 const { problems } = require('./problems');
 const { judge } = require('./runner');
 

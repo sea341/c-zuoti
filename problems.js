@@ -1,585 +1,1746 @@
-// 题库：24 道 C 语言入门题，按章节分组
-// 每题：id / chapter / title / desc / inputDesc / outputDesc / samples / tests / answer
-
+// C 语言练习题库
+// 数据结构：id / chapter（章节）/ title / desc / inputDesc / outputDesc / samples / tests / answer
+// tests 里的 in 是标准输入，out 是期望输出；文件题用 files 准备输入文件、checkFiles 校验输出文件
 const problems = [
-  // ---------------- 第 1 章 顺序结构 ----------------
   {
-    id: 'c1-01', chapter: '第1章 顺序结构', title: 'Hello World',
-    desc: '输出一行：Hello World!',
-    inputDesc: '无输入',
-    outputDesc: 'Hello World!',
-    samples: [{ in: '', out: 'Hello World!\n' }],
-    tests: [{ in: '', out: 'Hello World!\n' }],
-    answer: '#include <stdio.h>\n\nint main(void)\n{\n    printf("Hello World!\\n");\n    return 0;\n}\n',
-  },
-  {
-    id: 'c1-02', chapter: '第1章 顺序结构', title: '两数之和',
-    desc: '读入两个整数，输出它们的和。',
-    inputDesc: '一行两个整数 a 和 b（-1000 ≤ a,b ≤ 1000）',
-    outputDesc: '一个整数，表示 a+b',
-    samples: [{ in: '3 5\n', out: '8\n' }, { in: '-2 7\n', out: '5\n' }],
-    tests: [{ in: '3 5\n', out: '8\n' }, { in: '-2 7\n', out: '5\n' }, { in: '100 200\n', out: '300\n' }],
-    answer: '#include <stdio.h>\n\nint main(void)\n{\n    int a, b;\n    scanf("%d %d", &a, &b);\n    printf("%d\\n", a + b);\n    return 0;\n}\n',
-  },
-  {
-    id: 'c1-03', chapter: '第1章 顺序结构', title: '圆的面积',
-    desc: '读入半径 r（浮点数），输出圆的面积，保留两位小数。π 取 3.14159。',
-    inputDesc: '一个浮点数 r（0 < r ≤ 100）',
-    outputDesc: '面积，保留两位小数',
-    samples: [{ in: '2\n', out: '12.57\n' }, { in: '1\n', out: '3.14\n' }],
-    tests: [{ in: '2\n', out: '12.57\n' }, { in: '1\n', out: '3.14\n' }, { in: '10\n', out: '314.16\n' }],
-    answer: '#include <stdio.h>\n\nint main(void)\n{\n    double r;\n    scanf("%lf", &r);\n    printf("%.2f\\n", 3.14159 * r * r);\n    return 0;\n}\n',
-  },
-  {
-    id: 'c1-04', chapter: '第1章 顺序结构', title: '秒数换算',
-    desc: '读入一个秒数，换算成「时:分:秒」并输出，格式如 1:1:1（不补零）。',
-    inputDesc: '一个非负整数 s（0 ≤ s ≤ 86400）',
-    outputDesc: '形如 h:m:s',
-    samples: [{ in: '3661\n', out: '1:1:1\n' }, { in: '59\n', out: '0:0:59\n' }],
-    tests: [{ in: '3661\n', out: '1:1:1\n' }, { in: '59\n', out: '0:0:59\n' }, { in: '3600\n', out: '1:0:0\n' }],
-    answer: '#include <stdio.h>\n\nint main(void)\n{\n    int s;\n    scanf("%d", &s);\n    printf("%d:%d:%d\\n", s / 3600, s % 3600 / 60, s % 60);\n    return 0;\n}\n',
-  },
-
-  // ---------------- 第 2 章 分支结构 ----------------
-  {
-    id: 'c2-01', chapter: '第2章 分支结构', title: '判断奇偶',
-    desc: '读入一个整数，是奇数输出 odd，偶数输出 even。',
-    inputDesc: '一个整数 n',
-    outputDesc: 'odd 或 even',
-    samples: [{ in: '7\n', out: 'odd\n' }, { in: '8\n', out: 'even\n' }],
-    tests: [{ in: '7\n', out: 'odd\n' }, { in: '8\n', out: 'even\n' }, { in: '0\n', out: 'even\n' }, { in: '-3\n', out: 'odd\n' }],
-    answer: '#include <stdio.h>\n\nint main(void)\n{\n    int n;\n    scanf("%d", &n);\n    if (n % 2 != 0)\n        printf("odd\\n");\n    else\n        printf("even\\n");\n    return 0;\n}\n',
-  },
-  {
-    id: 'c2-02', chapter: '第2章 分支结构', title: '三个数的最大值',
-    desc: '读入三个整数，输出其中最大的一个。',
-    inputDesc: '一行三个整数',
-    outputDesc: '一个整数',
-    samples: [{ in: '1 5 3\n', out: '5\n' }],
-    tests: [{ in: '1 5 3\n', out: '5\n' }, { in: '9 9 2\n', out: '9\n' }, { in: '-1 -5 -3\n', out: '-1\n' }],
-    answer: '#include <stdio.h>\n\nint main(void)\n{\n    int a, b, c, max;\n    scanf("%d %d %d", &a, &b, &c);\n    max = a;\n    if (b > max) max = b;\n    if (c > max) max = c;\n    printf("%d\\n", max);\n    return 0;\n}\n',
-  },
-  {
-    id: 'c2-03', chapter: '第2章 分支结构', title: '成绩等级',
-    desc: '按分数输出等级：90 及以上 A，80–89 B，70–79 C，60–69 D，60 以下 E。',
-    inputDesc: '一个整数分数（0 ≤ s ≤ 100）',
-    outputDesc: 'A / B / C / D / E',
-    samples: [{ in: '95\n', out: 'A\n' }, { in: '85\n', out: 'B\n' }],
-    tests: [{ in: '95\n', out: 'A\n' }, { in: '85\n', out: 'B\n' }, { in: '70\n', out: 'C\n' }, { in: '60\n', out: 'D\n' }, { in: '59\n', out: 'E\n' }],
-    answer: '#include <stdio.h>\n\nint main(void)\n{\n    int s;\n    scanf("%d", &s);\n    if (s >= 90) printf("A\\n");\n    else if (s >= 80) printf("B\\n");\n    else if (s >= 70) printf("C\\n");\n    else if (s >= 60) printf("D\\n");\n    else printf("E\\n");\n    return 0;\n}\n',
-  },
-  {
-    id: 'c2-04', chapter: '第2章 分支结构', title: '闰年判断',
-    desc: '判断某年是否为闰年：能被 4 整除但不能被 100 整除，或能被 400 整除。是输出 yes，否则 no。',
-    inputDesc: '一个整数年份 y',
-    outputDesc: 'yes 或 no',
-    samples: [{ in: '2024\n', out: 'yes\n' }, { in: '2023\n', out: 'no\n' }],
-    tests: [{ in: '2024\n', out: 'yes\n' }, { in: '2023\n', out: 'no\n' }, { in: '1900\n', out: 'no\n' }, { in: '2000\n', out: 'yes\n' }],
-    answer: '#include <stdio.h>\n\nint main(void)\n{\n    int y;\n    scanf("%d", &y);\n    if ((y % 4 == 0 && y % 100 != 0) || y % 400 == 0)\n        printf("yes\\n");\n    else\n        printf("no\\n");\n    return 0;\n}\n',
-  },
-
-  // ---------------- 第 3 章 循环结构 ----------------
-  {
-    id: 'c3-01', chapter: '第3章 循环结构', title: '1 到 N 求和',
-    desc: '读入正整数 N，计算 1+2+…+N。',
-    inputDesc: '一个正整数 N（N ≤ 100000）',
-    outputDesc: '和',
-    samples: [{ in: '100\n', out: '5050\n' }],
-    tests: [{ in: '100\n', out: '5050\n' }, { in: '1\n', out: '1\n' }, { in: '1000\n', out: '500500\n' }],
-    answer: '#include <stdio.h>\n\nint main(void)\n{\n    int n, i;\n    long long sum = 0;\n    scanf("%d", &n);\n    for (i = 1; i <= n; i++) sum += i;\n    printf("%lld\\n", sum);\n    return 0;\n}\n',
-  },
-  {
-    id: 'c3-02', chapter: '第3章 循环结构', title: '打印 1 到 N',
-    desc: '读入正整数 N，按从小到大输出 1 到 N，每个数占一行。',
-    inputDesc: '一个正整数 N（N ≤ 1000）',
-    outputDesc: '共 N 行',
-    samples: [{ in: '3\n', out: '1\n2\n3\n' }],
-    tests: [{ in: '3\n', out: '1\n2\n3\n' }, { in: '1\n', out: '1\n' }, { in: '5\n', out: '1\n2\n3\n4\n5\n' }],
-    answer: '#include <stdio.h>\n\nint main(void)\n{\n    int n, i;\n    scanf("%d", &n);\n    for (i = 1; i <= n; i++) printf("%d\\n", i);\n    return 0;\n}\n',
-  },
-  {
-    id: 'c3-03', chapter: '第3章 循环结构', title: '阶乘',
-    desc: '读入正整数 N，输出 N!。',
-    inputDesc: '一个正整数 N（1 ≤ N ≤ 12）',
-    outputDesc: 'N 的阶乘',
-    samples: [{ in: '5\n', out: '120\n' }],
-    tests: [{ in: '5\n', out: '120\n' }, { in: '1\n', out: '1\n' }, { in: '10\n', out: '3628800\n' }],
-    answer: '#include <stdio.h>\n\nint main(void)\n{\n    int n, i;\n    long long f = 1;\n    scanf("%d", &n);\n    for (i = 1; i <= n; i++) f *= i;\n    printf("%lld\\n", f);\n    return 0;\n}\n',
-  },
-  {
-    id: 'c3-04', chapter: '第3章 循环结构', title: '各位数字之和',
-    desc: '读入一个正整数，输出它各位数字之和。',
-    inputDesc: '一个正整数 n（0 < n < 10^9）',
-    outputDesc: '各位数字之和',
-    samples: [{ in: '1234\n', out: '10\n' }],
-    tests: [{ in: '1234\n', out: '10\n' }, { in: '5\n', out: '5\n' }, { in: '999\n', out: '27\n' }],
-    answer: '#include <stdio.h>\n\nint main(void)\n{\n    int n, sum = 0;\n    scanf("%d", &n);\n    while (n > 0) {\n        sum += n % 10;\n        n /= 10;\n    }\n    printf("%d\\n", sum);\n    return 0;\n}\n',
-  },
-  {
-    id: 'c3-05', chapter: '第3章 循环结构', title: '统计 3 或 5 的倍数',
-    desc: '统计 1 到 N 中能被 3 或 5 整除的整数个数。',
-    inputDesc: '一个正整数 N（N ≤ 100000）',
-    outputDesc: '个数',
-    samples: [{ in: '10\n', out: '5\n' }],
-    tests: [{ in: '10\n', out: '5\n' }, { in: '5\n', out: '2\n' }, { in: '15\n', out: '7\n' }],
-    answer: '#include <stdio.h>\n\nint main(void)\n{\n    int n, i, c = 0;\n    scanf("%d", &n);\n    for (i = 1; i <= n; i++)\n        if (i % 3 == 0 || i % 5 == 0) c++;\n    printf("%d\\n", c);\n    return 0;\n}\n',
-  },
-
-  // ---------------- 第 4 章 数组 ----------------
-  {
-    id: 'c4-01', chapter: '第4章 数组', title: '数组最大值',
-    desc: '先读入整数 n，再读入 n 个整数，输出其中的最大值。',
-    inputDesc: '第一行 n（1 ≤ n ≤ 100）；第二行 n 个整数',
-    outputDesc: '最大值',
-    samples: [{ in: '5\n3 9 2 9 1\n', out: '9\n' }],
-    tests: [{ in: '5\n3 9 2 9 1\n', out: '9\n' }, { in: '1\n-7\n', out: '-7\n' }, { in: '4\n-5 -2 -9 -1\n', out: '-1\n' }],
-    answer: '#include <stdio.h>\n\nint main(void)\n{\n    int n, i, a[100], max;\n    scanf("%d", &n);\n    for (i = 0; i < n; i++) scanf("%d", &a[i]);\n    max = a[0];\n    for (i = 1; i < n; i++)\n        if (a[i] > max) max = a[i];\n    printf("%d\\n", max);\n    return 0;\n}\n',
-  },
-  {
-    id: 'c4-02', chapter: '第4章 数组', title: '逆序输出',
-    desc: '读入 n 个整数，按相反顺序输出，数字之间用一个空格分隔。',
-    inputDesc: '第一行 n（1 ≤ n ≤ 100）；第二行 n 个整数',
-    outputDesc: '逆序的 n 个整数',
-    samples: [{ in: '4\n1 2 3 4\n', out: '4 3 2 1\n' }],
-    tests: [{ in: '4\n1 2 3 4\n', out: '4 3 2 1\n' }, { in: '1\n9\n', out: '9\n' }, { in: '3\n-1 0 1\n', out: '1 0 -1\n' }],
-    answer: '#include <stdio.h>\n\nint main(void)\n{\n    int n, i, a[100];\n    scanf("%d", &n);\n    for (i = 0; i < n; i++) scanf("%d", &a[i]);\n    for (i = n - 1; i >= 0; i--) {\n        printf("%d", a[i]);\n        if (i > 0) printf(" ");\n    }\n    printf("\\n");\n    return 0;\n}\n',
-  },
-  {
-    id: 'c4-03', chapter: '第4章 数组', title: '冒泡排序',
-    desc: '读入 n 个整数，按从小到大排序后输出，数字之间用一个空格分隔。',
-    inputDesc: '第一行 n（1 ≤ n ≤ 100）；第二行 n 个整数',
-    outputDesc: '升序排列的 n 个整数',
-    samples: [{ in: '5\n5 3 1 4 2\n', out: '1 2 3 4 5\n' }],
-    tests: [{ in: '5\n5 3 1 4 2\n', out: '1 2 3 4 5\n' }, { in: '3\n2 2 1\n', out: '1 2 2\n' }, { in: '1\n0\n', out: '0\n' }],
-    answer: '#include <stdio.h>\n\nint main(void)\n{\n    int n, i, j, t, a[100];\n    scanf("%d", &n);\n    for (i = 0; i < n; i++) scanf("%d", &a[i]);\n    for (i = 0; i < n - 1; i++)\n        for (j = 0; j < n - 1 - i; j++)\n            if (a[j] > a[j + 1]) { t = a[j]; a[j] = a[j + 1]; a[j + 1] = t; }\n    for (i = 0; i < n; i++) {\n        printf("%d", a[i]);\n        if (i < n - 1) printf(" ");\n    }\n    printf("\\n");\n    return 0;\n}\n',
-  },
-  {
-    id: 'c4-04', chapter: '第4章 数组', title: '大于平均值的个数',
-    desc: '读入 n 个整数，统计其中严格大于平均值的数的个数（平均值按实数计算）。',
-    inputDesc: '第一行 n（1 ≤ n ≤ 100）；第二行 n 个整数',
-    outputDesc: '个数',
-    samples: [{ in: '5\n1 2 3 4 5\n', out: '2\n' }],
-    tests: [{ in: '5\n1 2 3 4 5\n', out: '2\n' }, { in: '3\n5 5 5\n', out: '0\n' }, { in: '4\n1 2 10 11\n', out: '2\n' }],
-    answer: '#include <stdio.h>\n\nint main(void)\n{\n    int n, i, a[100], c = 0;\n    double sum = 0, avg;\n    scanf("%d", &n);\n    for (i = 0; i < n; i++) { scanf("%d", &a[i]); sum += a[i]; }\n    avg = sum / n;\n    for (i = 0; i < n; i++)\n        if (a[i] > avg) c++;\n    printf("%d\\n", c);\n    return 0;\n}\n',
-  },
-
-  // ---------------- 第 5 章 函数 ----------------
-  {
-    id: 'c5-01', chapter: '第5章 函数', title: '素数判断',
-    desc: '写一个函数判断正整数是否为素数。是输出 yes，否则 no。1 不是素数。',
-    inputDesc: '一个正整数 n（1 ≤ n ≤ 100000）',
-    outputDesc: 'yes 或 no',
-    samples: [{ in: '17\n', out: 'yes\n' }, { in: '18\n', out: 'no\n' }],
-    tests: [{ in: '17\n', out: 'yes\n' }, { in: '18\n', out: 'no\n' }, { in: '1\n', out: 'no\n' }, { in: '2\n', out: 'yes\n' }],
-    answer: '#include <stdio.h>\n\nint is_prime(int n)\n{\n    int i;\n    if (n < 2) return 0;\n    for (i = 2; i * i <= n; i++)\n        if (n % i == 0) return 0;\n    return 1;\n}\n\nint main(void)\n{\n    int n;\n    scanf("%d", &n);\n    printf(is_prime(n) ? "yes\\n" : "no\\n");\n    return 0;\n}\n',
-  },
-  {
-    id: 'c5-02', chapter: '第5章 函数', title: '最大公约数',
-    desc: '写一个函数求两个正整数的最大公约数并输出。',
-    inputDesc: '一行两个正整数 a、b（1 ≤ a,b ≤ 10^6）',
-    outputDesc: '最大公约数',
-    samples: [{ in: '12 18\n', out: '6\n' }],
-    tests: [{ in: '12 18\n', out: '6\n' }, { in: '7 13\n', out: '1\n' }, { in: '100 10\n', out: '10\n' }],
-    answer: '#include <stdio.h>\n\nint gcd(int a, int b)\n{\n    while (b != 0) {\n        int t = a % b;\n        a = b;\n        b = t;\n    }\n    return a;\n}\n\nint main(void)\n{\n    int a, b;\n    scanf("%d %d", &a, &b);\n    printf("%d\\n", gcd(a, b));\n    return 0;\n}\n',
-  },
-  {
-    id: 'c5-03', chapter: '第5章 函数', title: '斐波那契数列',
-    desc: '写一个函数求斐波那契数列第 N 项（前两项为 1，1）。',
-    inputDesc: '一个正整数 N（1 ≤ N ≤ 40）',
-    outputDesc: '第 N 项的值',
-    samples: [{ in: '10\n', out: '55\n' }],
-    tests: [{ in: '10\n', out: '55\n' }, { in: '1\n', out: '1\n' }, { in: '2\n', out: '1\n' }, { in: '20\n', out: '6765\n' }],
-    answer: '#include <stdio.h>\n\nint fib(int n)\n{\n    int i, a = 1, b = 1, t;\n    if (n <= 2) return 1;\n    for (i = 3; i <= n; i++) {\n        t = a + b;\n        a = b;\n        b = t;\n    }\n    return b;\n}\n\nint main(void)\n{\n    int n;\n    scanf("%d", &n);\n    printf("%d\\n", fib(n));\n    return 0;\n}\n',
-  },
-
-  // ---------------- 第 6 章 字符串 ----------------
-  {
-    id: 'c6-01', chapter: '第6章 字符串', title: '求字符串长度',
-    desc: '读入一个不含空格的字符串，不用 strlen，自己算长度并输出。',
-    inputDesc: '一个不含空格的字符串（长度 ≤ 100）',
-    outputDesc: '长度',
-    samples: [{ in: 'hello\n', out: '5\n' }],
-    tests: [{ in: 'hello\n', out: '5\n' }, { in: 'a\n', out: '1\n' }, { in: 'abc123\n', out: '6\n' }],
-    answer: '#include <stdio.h>\n\nint main(void)\n{\n    char s[101];\n    int i = 0;\n    scanf("%s", s);\n    while (s[i] != \'\\0\') i++;\n    printf("%d\\n", i);\n    return 0;\n}\n',
-  },
-  {
-    id: 'c6-02', chapter: '第6章 字符串', title: '统计字母个数',
-    desc: '读入一个不含空格的字符串，统计其中英文字母的个数。',
-    inputDesc: '一个不含空格的字符串（长度 ≤ 100）',
-    outputDesc: '字母个数',
-    samples: [{ in: 'ab12c\n', out: '3\n' }],
-    tests: [{ in: 'ab12c\n', out: '3\n' }, { in: '123\n', out: '0\n' }, { in: 'Zz\n', out: '2\n' }],
-    answer: '#include <stdio.h>\n\nint main(void)\n{\n    char s[101];\n    int i, c = 0;\n    scanf("%s", s);\n    for (i = 0; s[i] != \'\\0\'; i++)\n        if ((s[i] >= \'a\' && s[i] <= \'z\') || (s[i] >= \'A\' && s[i] <= \'Z\')) c++;\n    printf("%d\\n", c);\n    return 0;\n}\n',
-  },
-  {
-    id: 'c6-03', chapter: '第6章 字符串', title: '字符串反转',
-    desc: '读入一个不含空格的字符串，输出反转后的字符串。',
-    inputDesc: '一个不含空格的字符串（长度 ≤ 100）',
-    outputDesc: '反转后的字符串',
-    samples: [{ in: 'abc\n', out: 'cba\n' }],
-    tests: [{ in: 'abc\n', out: 'cba\n' }, { in: 'a\n', out: 'a\n' }, { in: '12345\n', out: '54321\n' }],
-    answer: '#include <stdio.h>\n#include <string.h>\n\nint main(void)\n{\n    char s[101];\n    int i, n;\n    scanf("%s", s);\n    n = (int)strlen(s);\n    for (i = n - 1; i >= 0; i--) putchar(s[i]);\n    putchar(\'\\n\');\n    return 0;\n}\n',
-  },
-  {
-    id: 'c6-04', chapter: '第6章 字符串', title: '回文判断',
-    desc: '读入一个不含空格的字符串，判断是否为回文。是输出 yes，否则 no。',
-    inputDesc: '一个不含空格的字符串（长度 ≤ 100）',
-    outputDesc: 'yes 或 no',
-    samples: [{ in: 'abcba\n', out: 'yes\n' }, { in: 'abc\n', out: 'no\n' }],
-    tests: [{ in: 'abcba\n', out: 'yes\n' }, { in: 'abc\n', out: 'no\n' }, { in: 'a\n', out: 'yes\n' }, { in: 'abba\n', out: 'yes\n' }],
-    answer: '#include <stdio.h>\n#include <string.h>\n\nint main(void)\n{\n    char s[101];\n    int i, n, ok = 1;\n    scanf("%s", s);\n    n = (int)strlen(s);\n    for (i = 0; i < n / 2; i++)\n        if (s[i] != s[n - 1 - i]) { ok = 0; break; }\n    printf(ok ? "yes\\n" : "no\\n");\n    return 0;\n}\n',
-  },
-  // ---------------- 第 7 章 嵌套循环（实验六） ----------------
-  {
-    id: 'c7-01', chapter: '第7章 嵌套循环', title: '九九乘法表（前 N 行）',
-    desc: '读入 N，输出乘法表前 N 行。第 i 行输出 j=1..i 的「j*i=积」，算式之间用一个空格分隔，行末无空格。',
-    inputDesc: '一个正整数 N（1 ≤ N ≤ 9）',
-    outputDesc: '共 N 行',
-    samples: [{ in: '3\n', out: '1*1=1\n1*2=2 2*2=4\n1*3=3 2*3=6 3*3=9\n' }],
-    tests: [
-      { in: '3\n', out: '1*1=1\n1*2=2 2*2=4\n1*3=3 2*3=6 3*3=9\n' },
-      { in: '1\n', out: '1*1=1\n' },
-      { in: '4\n', out: '1*1=1\n1*2=2 2*2=4\n1*3=3 2*3=6 3*3=9\n1*4=4 2*4=8 3*4=12 4*4=16\n' },
+    "id": "c1-01",
+    "chapter": "第1章 顺序结构",
+    "title": "Hello World",
+    "desc": "输出一行：Hello World!",
+    "inputDesc": "无输入",
+    "outputDesc": "Hello World!",
+    "samples": [
+      {
+        "in": "",
+        "out": "Hello World!\n"
+      }
     ],
-    answer: '#include <stdio.h>\n\nint main(void)\n{\n    int n, i, j;\n    scanf("%d", &n);\n    for (i = 1; i <= n; i++) {\n        for (j = 1; j <= i; j++) {\n            if (j > 1) printf(" ");\n            printf("%d*%d=%d", j, i, i * j);\n        }\n        printf("\\n");\n    }\n    return 0;\n}\n',
+    "tests": [
+      {
+        "in": "",
+        "out": "Hello World!\n"
+      }
+    ],
+    "answer": "#include <stdio.h>\n\nint main(void)\n{\n    printf(\"Hello World!\\n\");\n    return 0;\n}\n"
   },
   {
-    id: 'c7-02', chapter: '第7章 嵌套循环', title: '直角三角形（星号）',
-    desc: '读入 N，输出 N 行星号：第 i 行有 i 个 *。',
-    inputDesc: '一个正整数 N（1 ≤ N ≤ 20）',
-    outputDesc: '共 N 行',
-    samples: [{ in: '3\n', out: '*\n**\n***\n' }],
-    tests: [
-      { in: '3\n', out: '*\n**\n***\n' },
-      { in: '1\n', out: '*\n' },
-      { in: '5\n', out: '*\n**\n***\n****\n*****\n' },
+    "id": "c1-02",
+    "chapter": "第1章 顺序结构",
+    "title": "两数之和",
+    "desc": "读入两个整数，输出它们的和。",
+    "inputDesc": "一行两个整数 a 和 b（-1000 ≤ a,b ≤ 1000）",
+    "outputDesc": "一个整数，表示 a+b",
+    "samples": [
+      {
+        "in": "3 5\n",
+        "out": "8\n"
+      },
+      {
+        "in": "-2 7\n",
+        "out": "5\n"
+      }
     ],
-    answer: '#include <stdio.h>\n\nint main(void)\n{\n    int n, i, j;\n    scanf("%d", &n);\n    for (i = 1; i <= n; i++) {\n        for (j = 1; j <= i; j++) putchar(\'*\');\n        putchar(\'\\n\');\n    }\n    return 0;\n}\n',
+    "tests": [
+      {
+        "in": "3 5\n",
+        "out": "8\n"
+      },
+      {
+        "in": "-2 7\n",
+        "out": "5\n"
+      },
+      {
+        "in": "100 200\n",
+        "out": "300\n"
+      },
+      {
+        "in": "0 0\n",
+        "out": "0\n"
+      },
+      {
+        "in": "-1000 1000\n",
+        "out": "0\n"
+      }
+    ],
+    "answer": "#include <stdio.h>\n\nint main(void)\n{\n    int a, b;\n    scanf(\"%d %d\", &a, &b);\n    printf(\"%d\\n\", a + b);\n    return 0;\n}\n"
   },
   {
-    id: 'c7-03', chapter: '第7章 嵌套循环', title: '倒直角三角形',
-    desc: '读入 N，输出 N 行星号：第 i 行有 N-i+1 个 *（逐行减少）。',
-    inputDesc: '一个正整数 N（1 ≤ N ≤ 20）',
-    outputDesc: '共 N 行',
-    samples: [{ in: '3\n', out: '***\n**\n*\n' }],
-    tests: [
-      { in: '3\n', out: '***\n**\n*\n' },
-      { in: '1\n', out: '*\n' },
-      { in: '4\n', out: '****\n***\n**\n*\n' },
+    "id": "c1-03",
+    "chapter": "第1章 顺序结构",
+    "title": "圆的面积",
+    "desc": "读入半径 r（浮点数），输出圆的面积，保留两位小数。π 取 3.14159。",
+    "inputDesc": "一个浮点数 r（0 < r ≤ 100）",
+    "outputDesc": "面积，保留两位小数",
+    "samples": [
+      {
+        "in": "2\n",
+        "out": "12.57\n"
+      },
+      {
+        "in": "1\n",
+        "out": "3.14\n"
+      }
     ],
-    answer: '#include <stdio.h>\n\nint main(void)\n{\n    int n, i, j;\n    scanf("%d", &n);\n    for (i = 1; i <= n; i++) {\n        for (j = 1; j <= n - i + 1; j++) putchar(\'*\');\n        putchar(\'\\n\');\n    }\n    return 0;\n}\n',
+    "tests": [
+      {
+        "in": "2\n",
+        "out": "12.57\n"
+      },
+      {
+        "in": "1\n",
+        "out": "3.14\n"
+      },
+      {
+        "in": "10\n",
+        "out": "314.16\n"
+      },
+      {
+        "in": "100\n",
+        "out": "31415.90\n"
+      }
+    ],
+    "answer": "#include <stdio.h>\n\nint main(void)\n{\n    double r;\n    scanf(\"%lf\", &r);\n    printf(\"%.2f\\n\", 3.14159 * r * r);\n    return 0;\n}\n"
   },
   {
-    id: 'c7-04', chapter: '第7章 嵌套循环', title: '数字三角形',
-    desc: '读入 N，第 i 行输出 1 到 i，数字之间一个空格，行末无空格。',
-    inputDesc: '一个正整数 N（1 ≤ N ≤ 20）',
-    outputDesc: '共 N 行',
-    samples: [{ in: '3\n', out: '1\n1 2\n1 2 3\n' }],
-    tests: [
-      { in: '3\n', out: '1\n1 2\n1 2 3\n' },
-      { in: '1\n', out: '1\n' },
-      { in: '4\n', out: '1\n1 2\n1 2 3\n1 2 3 4\n' },
+    "id": "c1-04",
+    "chapter": "第1章 顺序结构",
+    "title": "秒数换算",
+    "desc": "读入一个秒数，换算成「时:分:秒」并输出，格式如 1:1:1（不补零）。",
+    "inputDesc": "一个非负整数 s（0 ≤ s ≤ 86400）",
+    "outputDesc": "形如 h:m:s",
+    "samples": [
+      {
+        "in": "3661\n",
+        "out": "1:1:1\n"
+      },
+      {
+        "in": "59\n",
+        "out": "0:0:59\n"
+      }
     ],
-    answer: '#include <stdio.h>\n\nint main(void)\n{\n    int n, i, j;\n    scanf("%d", &n);\n    for (i = 1; i <= n; i++) {\n        for (j = 1; j <= i; j++) {\n            if (j > 1) printf(" ");\n            printf("%d", j);\n        }\n        printf("\\n");\n    }\n    return 0;\n}\n',
+    "tests": [
+      {
+        "in": "3661\n",
+        "out": "1:1:1\n"
+      },
+      {
+        "in": "59\n",
+        "out": "0:0:59\n"
+      },
+      {
+        "in": "3600\n",
+        "out": "1:0:0\n"
+      },
+      {
+        "in": "0\n",
+        "out": "0:0:0\n"
+      },
+      {
+        "in": "86399\n",
+        "out": "23:59:59\n"
+      }
+    ],
+    "answer": "#include <stdio.h>\n\nint main(void)\n{\n    int s;\n    scanf(\"%d\", &s);\n    printf(\"%d:%d:%d\\n\", s / 3600, s % 3600 / 60, s % 60);\n    return 0;\n}\n"
   },
   {
-    id: 'c7-05', chapter: '第7章 嵌套循环', title: '统计素数个数',
-    desc: '统计 1 到 N 之间素数的个数（用嵌套循环判断每个数，1 不是素数）。',
-    inputDesc: '一个正整数 N（1 ≤ N ≤ 10000）',
-    outputDesc: '素数的个数',
-    samples: [{ in: '10\n', out: '4\n' }],
-    tests: [
-      { in: '10\n', out: '4\n' },
-      { in: '1\n', out: '0\n' },
-      { in: '2\n', out: '1\n' },
-      { in: '100\n', out: '25\n' },
+    "id": "c2-01",
+    "chapter": "第2章 分支结构",
+    "title": "判断奇偶",
+    "desc": "读入一个整数，是奇数输出 odd，偶数输出 even。",
+    "inputDesc": "一个整数 n",
+    "outputDesc": "odd 或 even",
+    "samples": [
+      {
+        "in": "7\n",
+        "out": "odd\n"
+      },
+      {
+        "in": "8\n",
+        "out": "even\n"
+      }
     ],
-    answer: '#include <stdio.h>\n\nint main(void)\n{\n    int n, i, j, c = 0, isp;\n    scanf("%d", &n);\n    for (i = 2; i <= n; i++) {\n        isp = 1;\n        for (j = 2; j * j <= i; j++)\n            if (i % j == 0) { isp = 0; break; }\n        if (isp) c++;\n    }\n    printf("%d\\n", c);\n    return 0;\n}\n',
-  },
-
-  // ---------------- 第 8 章 文件读写 ----------------
-  {
-    id: 'c8-01', chapter: '第8章 文件读写', title: '从文件读整数求和',
-    desc: '文件 a.txt 中有若干整数（用空格或换行分隔）。打开 a.txt，读出全部整数并输出它们的和。文件打不开时返回 1。',
-    inputDesc: '无标准输入；数据在程序当前目录的 a.txt 中',
-    outputDesc: '所有整数的和',
-    samples: [{ in: '', files: { 'a.txt': '1 2 3 4 5\n' }, out: '15\n' }],
-    tests: [
-      { in: '', files: { 'a.txt': '1 2 3 4 5\n' }, out: '15\n' },
-      { in: '', files: { 'a.txt': '10\n-5\n7\n' }, out: '12\n' },
-      { in: '', files: { 'a.txt': '100\n' }, out: '100\n' },
+    "tests": [
+      {
+        "in": "7\n",
+        "out": "odd\n"
+      },
+      {
+        "in": "8\n",
+        "out": "even\n"
+      },
+      {
+        "in": "0\n",
+        "out": "even\n"
+      },
+      {
+        "in": "-3\n",
+        "out": "odd\n"
+      },
+      {
+        "in": "-1\n",
+        "out": "odd\n"
+      },
+      {
+        "in": "1000000\n",
+        "out": "even\n"
+      }
     ],
-    answer: '#include <stdio.h>\n\nint main(void)\n{\n    FILE *fp;\n    int a, sum = 0;\n    fp = fopen("a.txt", "r");\n    if (fp == NULL) return 1;\n    while (fscanf(fp, "%d", &a) == 1)\n        sum += a;\n    fclose(fp);\n    printf("%d\\n", sum);\n    return 0;\n}\n',
-  },
-  {
-    id: 'c8-02', chapter: '第8章 文件读写', title: '从文件读整数求最大值',
-    desc: 'a.txt 中有若干整数。读出全部整数，输出其中最大的一个。',
-    inputDesc: '无标准输入；数据在 a.txt 中（至少一个整数）',
-    outputDesc: '最大值',
-    samples: [{ in: '', files: { 'a.txt': '3 9 2 9 1\n' }, out: '9\n' }],
-    tests: [
-      { in: '', files: { 'a.txt': '3 9 2 9 1\n' }, out: '9\n' },
-      { in: '', files: { 'a.txt': '-3 -9 -1\n' }, out: '-1\n' },
-      { in: '', files: { 'a.txt': '42\n' }, out: '42\n' },
-    ],
-    answer: '#include <stdio.h>\n\nint main(void)\n{\n    FILE *fp;\n    int a, max, first = 1;\n    fp = fopen("a.txt", "r");\n    if (fp == NULL) return 1;\n    while (fscanf(fp, "%d", &a) == 1) {\n        if (first) { max = a; first = 0; }\n        else if (a > max) max = a;\n    }\n    fclose(fp);\n    printf("%d\\n", max);\n    return 0;\n}\n',
-  },
-  {
-    id: 'c8-03', chapter: '第8章 文件读写', title: '统计文件中的非空白字符',
-    desc: '统计 a.txt 中非空白字符（不含空格、制表符、换行）的个数。',
-    inputDesc: '无标准输入；数据在 a.txt 中',
-    outputDesc: '非空白字符个数',
-    samples: [{ in: '', files: { 'a.txt': 'hello world\n' }, out: '10\n' }],
-    tests: [
-      { in: '', files: { 'a.txt': 'hello world\n' }, out: '10\n' },
-      { in: '', files: { 'a.txt': 'ab c\n\nde\n' }, out: '5\n' },
-      { in: '', files: { 'a.txt': '   \n' }, out: '0\n' },
-    ],
-    answer: '#include <stdio.h>\n\nint main(void)\n{\n    FILE *fp;\n    int c, n = 0;\n    fp = fopen("a.txt", "r");\n    if (fp == NULL) return 1;\n    while ((c = fgetc(fp)) != EOF) {\n        if (c != \' \' && c != \'\\t\' && c != \'\\n\' && c != \'\\r\') n++;\n    }\n    fclose(fp);\n    printf("%d\\n", n);\n    return 0;\n}\n',
+    "answer": "#include <stdio.h>\n\nint main(void)\n{\n    int n;\n    scanf(\"%d\", &n);\n    if (n % 2 != 0)\n        printf(\"odd\\n\");\n    else\n        printf(\"even\\n\");\n    return 0;\n}\n"
   },
   {
-    id: 'c8-04', chapter: '第8章 文件读写', title: '把 1 到 N 写入文件',
-    desc: '读入 N，把 1 到 N 依次写入 out.txt，每个数字占一行（程序不向屏幕输出）。',
-    inputDesc: '一个正整数 N（1 ≤ N ≤ 100）',
-    outputDesc: '无标准输出；结果写入当前目录的 out.txt',
-    samples: [{ in: '3\n', out: '(结果写入 out.txt)\n', checkFiles: { 'out.txt': '1\n2\n3\n' } }],
-    tests: [
-      { in: '3\n', checkFiles: { 'out.txt': '1\n2\n3\n' } },
-      { in: '1\n', checkFiles: { 'out.txt': '1\n' } },
-      { in: '5\n', checkFiles: { 'out.txt': '1\n2\n3\n4\n5\n' } },
+    "id": "c2-02",
+    "chapter": "第2章 分支结构",
+    "title": "三个数的最大值",
+    "desc": "读入三个整数，输出其中最大的一个。",
+    "inputDesc": "一行三个整数",
+    "outputDesc": "一个整数",
+    "samples": [
+      {
+        "in": "1 5 3\n",
+        "out": "5\n"
+      }
     ],
-    answer: '#include <stdio.h>\n\nint main(void)\n{\n    FILE *fp;\n    int n, i;\n    scanf("%d", &n);\n    fp = fopen("out.txt", "w");\n    if (fp == NULL) return 1;\n    for (i = 1; i <= n; i++)\n        fprintf(fp, "%d\\n", i);\n    fclose(fp);\n    return 0;\n}\n',
+    "tests": [
+      {
+        "in": "1 5 3\n",
+        "out": "5\n"
+      },
+      {
+        "in": "9 9 2\n",
+        "out": "9\n"
+      },
+      {
+        "in": "-1 -5 -3\n",
+        "out": "-1\n"
+      },
+      {
+        "in": "1000 1000 1000\n",
+        "out": "1000\n"
+      },
+      {
+        "in": "-1000 -1000 -1000\n",
+        "out": "-1000\n"
+      }
+    ],
+    "answer": "#include <stdio.h>\n\nint main(void)\n{\n    int a, b, c, max;\n    scanf(\"%d %d %d\", &a, &b, &c);\n    max = a;\n    if (b > max) max = b;\n    if (c > max) max = c;\n    printf(\"%d\\n\", max);\n    return 0;\n}\n"
   },
   {
-    id: 'c8-05', chapter: '第8章 文件读写', title: '把偶数写入文件',
-    desc: 'a.txt 中有若干整数。读出它们，把其中的偶数按原顺序写入 out.txt，每个一行。',
-    inputDesc: '无标准输入；数据在 a.txt 中',
-    outputDesc: '无标准输出；结果写入 out.txt',
-    samples: [{ in: '', files: { 'a.txt': '1 2 3 4 5 6\n' }, checkFiles: { 'out.txt': '2\n4\n6\n' } }],
-    tests: [
-      { in: '', files: { 'a.txt': '1 2 3 4 5 6\n' }, checkFiles: { 'out.txt': '2\n4\n6\n' } },
-      { in: '', files: { 'a.txt': '1 3 5\n' }, checkFiles: { 'out.txt': '' } },
-      { in: '', files: { 'a.txt': '8 -2 0\n' }, checkFiles: { 'out.txt': '8\n-2\n0\n' } },
+    "id": "c2-03",
+    "chapter": "第2章 分支结构",
+    "title": "成绩等级",
+    "desc": "按分数输出等级：90 及以上 A，80–89 B，70–79 C，60–69 D，60 以下 E。",
+    "inputDesc": "一个整数分数（0 ≤ s ≤ 100）",
+    "outputDesc": "A / B / C / D / E",
+    "samples": [
+      {
+        "in": "95\n",
+        "out": "A\n"
+      },
+      {
+        "in": "85\n",
+        "out": "B\n"
+      }
     ],
-    answer: '#include <stdio.h>\n\nint main(void)\n{\n    FILE *in, *out;\n    int a;\n    in = fopen("a.txt", "r");\n    if (in == NULL) return 1;\n    out = fopen("out.txt", "w");\n    if (out == NULL) { fclose(in); return 1; }\n    while (fscanf(in, "%d", &a) == 1)\n        if (a % 2 == 0) fprintf(out, "%d\\n", a);\n    fclose(in);\n    fclose(out);\n    return 0;\n}\n',
+    "tests": [
+      {
+        "in": "95\n",
+        "out": "A\n"
+      },
+      {
+        "in": "85\n",
+        "out": "B\n"
+      },
+      {
+        "in": "70\n",
+        "out": "C\n"
+      },
+      {
+        "in": "60\n",
+        "out": "D\n"
+      },
+      {
+        "in": "59\n",
+        "out": "E\n"
+      },
+      {
+        "in": "100\n",
+        "out": "A\n"
+      },
+      {
+        "in": "89\n",
+        "out": "B\n"
+      },
+      {
+        "in": "0\n",
+        "out": "E\n"
+      }
+    ],
+    "answer": "#include <stdio.h>\n\nint main(void)\n{\n    int s;\n    scanf(\"%d\", &s);\n    if (s >= 90) printf(\"A\\n\");\n    else if (s >= 80) printf(\"B\\n\");\n    else if (s >= 70) printf(\"C\\n\");\n    else if (s >= 60) printf(\"D\\n\");\n    else printf(\"E\\n\");\n    return 0;\n}\n"
   },
   {
-    id: 'c8-06', chapter: '第8章 文件读写', title: '复制文件',
-    desc: '把 a.txt 的内容原样复制到 b.txt（逐字符复制，不改变内容）。',
-    inputDesc: '无标准输入；源文件为 a.txt',
-    outputDesc: '无标准输出；结果写入 b.txt',
-    samples: [{ in: '', files: { 'a.txt': 'abc\n123\n' }, checkFiles: { 'b.txt': 'abc\n123\n' } }],
-    tests: [
-      { in: '', files: { 'a.txt': 'abc\n123\n' }, checkFiles: { 'b.txt': 'abc\n123\n' } },
-      { in: '', files: { 'a.txt': 'single line\n' }, checkFiles: { 'b.txt': 'single line\n' } },
-      { in: '', files: { 'a.txt': '' }, checkFiles: { 'b.txt': '' } },
+    "id": "c2-04",
+    "chapter": "第2章 分支结构",
+    "title": "闰年判断",
+    "desc": "判断某年是否为闰年：能被 4 整除但不能被 100 整除，或能被 400 整除。是输出 yes，否则 no。",
+    "inputDesc": "一个整数年份 y",
+    "outputDesc": "yes 或 no",
+    "samples": [
+      {
+        "in": "2024\n",
+        "out": "yes\n"
+      },
+      {
+        "in": "2023\n",
+        "out": "no\n"
+      }
     ],
-    answer: '#include <stdio.h>\n\nint main(void)\n{\n    FILE *in, *out;\n    int c;\n    in = fopen("a.txt", "r");\n    if (in == NULL) return 1;\n    out = fopen("b.txt", "w");\n    if (out == NULL) { fclose(in); return 1; }\n    while ((c = fgetc(in)) != EOF) fputc(c, out);\n    fclose(in);\n    fclose(out);\n    return 0;\n}\n',
-  },
-  // ---------------- 第 9 章 二维数组 ----------------
-  {
-    id: 'c9-01', chapter: '第9章 二维数组', title: '矩阵转置',
-    desc: '读入一个 n×n 矩阵，输出它的转置（行变列、列变行）。每行数字之间一个空格。',
-    inputDesc: '第一行 n（1 ≤ n ≤ 10）；接下来 n 行，每行 n 个整数',
-    outputDesc: '转置后的 n 行，每行 n 个整数',
-    samples: [{ in: '2\n1 2\n3 4\n', out: '1 3\n2 4\n' }],
-    tests: [
-      { in: '2\n1 2\n3 4\n', out: '1 3\n2 4\n' },
-      { in: '1\n7\n', out: '7\n' },
-      { in: '3\n1 2 3\n4 5 6\n7 8 9\n', out: '1 4 7\n2 5 8\n3 6 9\n' },
+    "tests": [
+      {
+        "in": "2024\n",
+        "out": "yes\n"
+      },
+      {
+        "in": "2023\n",
+        "out": "no\n"
+      },
+      {
+        "in": "1900\n",
+        "out": "no\n"
+      },
+      {
+        "in": "2000\n",
+        "out": "yes\n"
+      }
     ],
-    answer: '#include <stdio.h>\n\nint main(void)\n{\n    int n, i, j, a[10][10];\n    scanf("%d", &n);\n    for (i = 0; i < n; i++)\n        for (j = 0; j < n; j++)\n            scanf("%d", &a[i][j]);\n    for (i = 0; i < n; i++) {\n        for (j = 0; j < n; j++) {\n            if (j) printf(" ");\n            printf("%d", a[j][i]);\n        }\n        printf("\\n");\n    }\n    return 0;\n}\n',
-  },
-  {
-    id: 'c9-02', chapter: '第9章 二维数组', title: '矩阵各行求和',
-    desc: '读入 n 行 m 列的矩阵，输出每一行元素的和，每行一个结果。',
-    inputDesc: '第一行 n m（1 ≤ n,m ≤ 10）；接下来 n 行，每行 m 个整数',
-    outputDesc: '共 n 行，每行一个整数',
-    samples: [{ in: '2 3\n1 2 3\n4 5 6\n', out: '6\n15\n' }],
-    tests: [
-      { in: '2 3\n1 2 3\n4 5 6\n', out: '6\n15\n' },
-      { in: '1 1\n5\n', out: '5\n' },
-      { in: '3 2\n-1 -2\n0 0\n3 4\n', out: '-3\n0\n7\n' },
-    ],
-    answer: '#include <stdio.h>\n\nint main(void)\n{\n    int n, m, i, j, a, sum;\n    scanf("%d %d", &n, &m);\n    for (i = 0; i < n; i++) {\n        sum = 0;\n        for (j = 0; j < m; j++) {\n            scanf("%d", &a);\n            sum += a;\n        }\n        printf("%d\\n", sum);\n    }\n    return 0;\n}\n',
+    "answer": "#include <stdio.h>\n\nint main(void)\n{\n    int y;\n    scanf(\"%d\", &y);\n    if ((y % 4 == 0 && y % 100 != 0) || y % 400 == 0)\n        printf(\"yes\\n\");\n    else\n        printf(\"no\\n\");\n    return 0;\n}\n"
   },
   {
-    id: 'c9-03', chapter: '第9章 二维数组', title: '矩阵最大值与位置',
-    desc: '读入 n 行 m 列矩阵，输出最大值以及它所在的行和列（行列从 1 开始；有多个最大值时取最先出现的）。',
-    inputDesc: '第一行 n m；接下来 n 行，每行 m 个整数',
-    outputDesc: '一行三个整数：最大值 行号 列号',
-    samples: [{ in: '2 3\n1 9 2\n3 4 5\n', out: '9 1 2\n' }],
-    tests: [
-      { in: '2 3\n1 9 2\n3 4 5\n', out: '9 1 2\n' },
-      { in: '1 1\n-7\n', out: '-7 1 1\n' },
-      { in: '3 3\n1 2 3\n4 5 6\n7 8 9\n', out: '9 3 3\n' },
+    "id": "c3-01",
+    "chapter": "第3章 循环结构",
+    "title": "1 到 N 求和",
+    "desc": "读入正整数 N，计算 1+2+…+N。",
+    "inputDesc": "一个正整数 N（N ≤ 100000）",
+    "outputDesc": "和",
+    "samples": [
+      {
+        "in": "100\n",
+        "out": "5050\n"
+      }
     ],
-    answer: '#include <stdio.h>\n\nint main(void)\n{\n    int n, m, i, j, a, max, ri = 1, rj = 1, first = 1;\n    scanf("%d %d", &n, &m);\n    for (i = 1; i <= n; i++)\n        for (j = 1; j <= m; j++) {\n            scanf("%d", &a);\n            if (first || a > max) { max = a; ri = i; rj = j; first = 0; }\n        }\n    printf("%d %d %d\\n", max, ri, rj);\n    return 0;\n}\n',
+    "tests": [
+      {
+        "in": "100\n",
+        "out": "5050\n"
+      },
+      {
+        "in": "1\n",
+        "out": "1\n"
+      },
+      {
+        "in": "1000\n",
+        "out": "500500\n"
+      },
+      {
+        "in": "100000\n",
+        "out": "5000050000\n"
+      }
+    ],
+    "answer": "#include <stdio.h>\n\nint main(void)\n{\n    int n, i;\n    long long sum = 0;\n    scanf(\"%d\", &n);\n    for (i = 1; i <= n; i++) sum += i;\n    printf(\"%lld\\n\", sum);\n    return 0;\n}\n"
   },
   {
-    id: 'c9-04', chapter: '第9章 二维数组', title: '杨辉三角前 N 行',
-    desc: '输出杨辉三角的前 N 行，每行数字之间一个空格，行末无空格。',
-    inputDesc: '一个正整数 N（1 ≤ N ≤ 15）',
-    outputDesc: '共 N 行',
-    samples: [{ in: '5\n', out: '1\n1 1\n1 2 1\n1 3 3 1\n1 4 6 4 1\n' }],
-    tests: [
-      { in: '5\n', out: '1\n1 1\n1 2 1\n1 3 3 1\n1 4 6 4 1\n' },
-      { in: '1\n', out: '1\n' },
-      { in: '3\n', out: '1\n1 1\n1 2 1\n' },
+    "id": "c3-02",
+    "chapter": "第3章 循环结构",
+    "title": "打印 1 到 N",
+    "desc": "读入正整数 N，按从小到大输出 1 到 N，每个数占一行。",
+    "inputDesc": "一个正整数 N（N ≤ 1000）",
+    "outputDesc": "共 N 行",
+    "samples": [
+      {
+        "in": "3\n",
+        "out": "1\n2\n3\n"
+      }
     ],
-    answer: '#include <stdio.h>\n\nint main(void)\n{\n    int n, i, j, a[15][15];\n    scanf("%d", &n);\n    for (i = 0; i < n; i++) {\n        a[i][0] = 1;\n        a[i][i] = 1;\n        for (j = 1; j < i; j++)\n            a[i][j] = a[i - 1][j - 1] + a[i - 1][j];\n    }\n    for (i = 0; i < n; i++) {\n        for (j = 0; j <= i; j++) {\n            if (j) printf(" ");\n            printf("%d", a[i][j]);\n        }\n        printf("\\n");\n    }\n    return 0;\n}\n',
-  },
-
-  // ---------------- 第 10 章 指针 ----------------
-  {
-    id: 'c10-01', chapter: '第10章 指针', title: '用指针遍历数组求和',
-    desc: '读入 n 个整数，用指针遍历数组求它们的和（不要用下标 a[i] 访问）。',
-    inputDesc: '第一行 n（1 ≤ n ≤ 100）；第二行 n 个整数',
-    outputDesc: '和',
-    samples: [{ in: '4\n1 2 3 4\n', out: '10\n' }],
-    tests: [
-      { in: '4\n1 2 3 4\n', out: '10\n' },
-      { in: '1\n-5\n', out: '-5\n' },
-      { in: '3\n10 -2 0\n', out: '8\n' },
+    "tests": [
+      {
+        "in": "3\n",
+        "out": "1\n2\n3\n"
+      },
+      {
+        "in": "1\n",
+        "out": "1\n"
+      },
+      {
+        "in": "5\n",
+        "out": "1\n2\n3\n4\n5\n"
+      },
+      {
+        "in": "1000\n",
+        "out": "1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n13\n14\n15\n16\n17\n18\n19\n20\n21\n22\n23\n24\n25\n26\n27\n28\n29\n30\n31\n32\n33\n34\n35\n36\n37\n38\n39\n40\n41\n42\n43\n44\n45\n46\n47\n48\n49\n50\n51\n52\n53\n54\n55\n56\n57\n58\n59\n60\n61\n62\n63\n64\n65\n66\n67\n68\n69\n70\n71\n72\n73\n74\n75\n76\n77\n78\n79\n80\n81\n82\n83\n84\n85\n86\n87\n88\n89\n90\n91\n92\n93\n94\n95\n96\n97\n98\n99\n100\n101\n102\n103\n104\n105\n106\n107\n108\n109\n110\n111\n112\n113\n114\n115\n116\n117\n118\n119\n120\n121\n122\n123\n124\n125\n126\n127\n128\n129\n130\n131\n132\n133\n134\n135\n136\n137\n138\n139\n140\n141\n142\n143\n144\n145\n146\n147\n148\n149\n150\n151\n152\n153\n154\n155\n156\n157\n158\n159\n160\n161\n162\n163\n164\n165\n166\n167\n168\n169\n170\n171\n172\n173\n174\n175\n176\n177\n178\n179\n180\n181\n182\n183\n184\n185\n186\n187\n188\n189\n190\n191\n192\n193\n194\n195\n196\n197\n198\n199\n200\n201\n202\n203\n204\n205\n206\n207\n208\n209\n210\n211\n212\n213\n214\n215\n216\n217\n218\n219\n220\n221\n222\n223\n224\n225\n226\n227\n228\n229\n230\n231\n232\n233\n234\n235\n236\n237\n238\n239\n240\n241\n242\n243\n244\n245\n246\n247\n248\n249\n250\n251\n252\n253\n254\n255\n256\n257\n258\n259\n260\n261\n262\n263\n264\n265\n266\n267\n268\n269\n270\n271\n272\n273\n274\n275\n276\n277\n278\n279\n280\n281\n282\n283\n284\n285\n286\n287\n288\n289\n290\n291\n292\n293\n294\n295\n296\n297\n298\n299\n300\n301\n302\n303\n304\n305\n306\n307\n308\n309\n310\n311\n312\n313\n314\n315\n316\n317\n318\n319\n320\n321\n322\n323\n324\n325\n326\n327\n328\n329\n330\n331\n332\n333\n334\n335\n336\n337\n338\n339\n340\n341\n342\n343\n344\n345\n346\n347\n348\n349\n350\n351\n352\n353\n354\n355\n356\n357\n358\n359\n360\n361\n362\n363\n364\n365\n366\n367\n368\n369\n370\n371\n372\n373\n374\n375\n376\n377\n378\n379\n380\n381\n382\n383\n384\n385\n386\n387\n388\n389\n390\n391\n392\n393\n394\n395\n396\n397\n398\n399\n400\n401\n402\n403\n404\n405\n406\n407\n408\n409\n410\n411\n412\n413\n414\n415\n416\n417\n418\n419\n420\n421\n422\n423\n424\n425\n426\n427\n428\n429\n430\n431\n432\n433\n434\n435\n436\n437\n438\n439\n440\n441\n442\n443\n444\n445\n446\n447\n448\n449\n450\n451\n452\n453\n454\n455\n456\n457\n458\n459\n460\n461\n462\n463\n464\n465\n466\n467\n468\n469\n470\n471\n472\n473\n474\n475\n476\n477\n478\n479\n480\n481\n482\n483\n484\n485\n486\n487\n488\n489\n490\n491\n492\n493\n494\n495\n496\n497\n498\n499\n500\n501\n502\n503\n504\n505\n506\n507\n508\n509\n510\n511\n512\n513\n514\n515\n516\n517\n518\n519\n520\n521\n522\n523\n524\n525\n526\n527\n528\n529\n530\n531\n532\n533\n534\n535\n536\n537\n538\n539\n540\n541\n542\n543\n544\n545\n546\n547\n548\n549\n550\n551\n552\n553\n554\n555\n556\n557\n558\n559\n560\n561\n562\n563\n564\n565\n566\n567\n568\n569\n570\n571\n572\n573\n574\n575\n576\n577\n578\n579\n580\n581\n582\n583\n584\n585\n586\n587\n588\n589\n590\n591\n592\n593\n594\n595\n596\n597\n598\n599\n600\n601\n602\n603\n604\n605\n606\n607\n608\n609\n610\n611\n612\n613\n614\n615\n616\n617\n618\n619\n620\n621\n622\n623\n624\n625\n626\n627\n628\n629\n630\n631\n632\n633\n634\n635\n636\n637\n638\n639\n640\n641\n642\n643\n644\n645\n646\n647\n648\n649\n650\n651\n652\n653\n654\n655\n656\n657\n658\n659\n660\n661\n662\n663\n664\n665\n666\n667\n668\n669\n670\n671\n672\n673\n674\n675\n676\n677\n678\n679\n680\n681\n682\n683\n684\n685\n686\n687\n688\n689\n690\n691\n692\n693\n694\n695\n696\n697\n698\n699\n700\n701\n702\n703\n704\n705\n706\n707\n708\n709\n710\n711\n712\n713\n714\n715\n716\n717\n718\n719\n720\n721\n722\n723\n724\n725\n726\n727\n728\n729\n730\n731\n732\n733\n734\n735\n736\n737\n738\n739\n740\n741\n742\n743\n744\n745\n746\n747\n748\n749\n750\n751\n752\n753\n754\n755\n756\n757\n758\n759\n760\n761\n762\n763\n764\n765\n766\n767\n768\n769\n770\n771\n772\n773\n774\n775\n776\n777\n778\n779\n780\n781\n782\n783\n784\n785\n786\n787\n788\n789\n790\n791\n792\n793\n794\n795\n796\n797\n798\n799\n800\n801\n802\n803\n804\n805\n806\n807\n808\n809\n810\n811\n812\n813\n814\n815\n816\n817\n818\n819\n820\n821\n822\n823\n824\n825\n826\n827\n828\n829\n830\n831\n832\n833\n834\n835\n836\n837\n838\n839\n840\n841\n842\n843\n844\n845\n846\n847\n848\n849\n850\n851\n852\n853\n854\n855\n856\n857\n858\n859\n860\n861\n862\n863\n864\n865\n866\n867\n868\n869\n870\n871\n872\n873\n874\n875\n876\n877\n878\n879\n880\n881\n882\n883\n884\n885\n886\n887\n888\n889\n890\n891\n892\n893\n894\n895\n896\n897\n898\n899\n900\n901\n902\n903\n904\n905\n906\n907\n908\n909\n910\n911\n912\n913\n914\n915\n916\n917\n918\n919\n920\n921\n922\n923\n924\n925\n926\n927\n928\n929\n930\n931\n932\n933\n934\n935\n936\n937\n938\n939\n940\n941\n942\n943\n944\n945\n946\n947\n948\n949\n950\n951\n952\n953\n954\n955\n956\n957\n958\n959\n960\n961\n962\n963\n964\n965\n966\n967\n968\n969\n970\n971\n972\n973\n974\n975\n976\n977\n978\n979\n980\n981\n982\n983\n984\n985\n986\n987\n988\n989\n990\n991\n992\n993\n994\n995\n996\n997\n998\n999\n1000\n"
+      }
     ],
-    answer: '#include <stdio.h>\n\nint main(void)\n{\n    int n, i, a[100], *p, sum = 0;\n    scanf("%d", &n);\n    for (i = 0; i < n; i++) scanf("%d", &a[i]);\n    for (p = a; p < a + n; p++) sum += *p;\n    printf("%d\\n", sum);\n    return 0;\n}\n',
-  },
-  {
-    id: 'c10-02', chapter: '第10章 指针', title: '用指针交换两个数',
-    desc: '读入两个整数，用指针作为参数的交换函数把它们互换后输出。',
-    inputDesc: '一行两个整数',
-    outputDesc: '交换后的两个整数，空格分隔',
-    samples: [{ in: '3 5\n', out: '5 3\n' }],
-    tests: [
-      { in: '3 5\n', out: '5 3\n' },
-      { in: '-1 0\n', out: '0 -1\n' },
-      { in: '7 7\n', out: '7 7\n' },
-    ],
-    answer: '#include <stdio.h>\n\nvoid swap(int *x, int *y)\n{\n    int t = *x;\n    *x = *y;\n    *y = t;\n}\n\nint main(void)\n{\n    int a, b;\n    scanf("%d %d", &a, &b);\n    swap(&a, &b);\n    printf("%d %d\\n", a, b);\n    return 0;\n}\n',
+    "answer": "#include <stdio.h>\n\nint main(void)\n{\n    int n, i;\n    scanf(\"%d\", &n);\n    for (i = 1; i <= n; i++) printf(\"%d\\n\", i);\n    return 0;\n}\n"
   },
   {
-    id: 'c10-03', chapter: '第10章 指针', title: '用指针求字符串长度',
-    desc: '读入一个不含空格的字符串，用指针遍历求长度（不用 strlen）。',
-    inputDesc: '一个不含空格的字符串（长度 ≤ 100）',
-    outputDesc: '长度',
-    samples: [{ in: 'hello\n', out: '5\n' }],
-    tests: [
-      { in: 'hello\n', out: '5\n' },
-      { in: 'a\n', out: '1\n' },
-      { in: 'abc123\n', out: '6\n' },
+    "id": "c3-03",
+    "chapter": "第3章 循环结构",
+    "title": "阶乘",
+    "desc": "读入正整数 N，输出 N!。",
+    "inputDesc": "一个正整数 N（1 ≤ N ≤ 12）",
+    "outputDesc": "N 的阶乘",
+    "samples": [
+      {
+        "in": "5\n",
+        "out": "120\n"
+      }
     ],
-    answer: '#include <stdio.h>\n\nint main(void)\n{\n    char s[101];\n    char *p;\n    scanf("%s", s);\n    p = s;\n    while (*p != \'\\0\') p++;\n    printf("%d\\n", (int)(p - s));\n    return 0;\n}\n',
+    "tests": [
+      {
+        "in": "5\n",
+        "out": "120\n"
+      },
+      {
+        "in": "1\n",
+        "out": "1\n"
+      },
+      {
+        "in": "10\n",
+        "out": "3628800\n"
+      },
+      {
+        "in": "12\n",
+        "out": "479001600\n"
+      }
+    ],
+    "answer": "#include <stdio.h>\n\nint main(void)\n{\n    int n, i;\n    long long f = 1;\n    scanf(\"%d\", &n);\n    for (i = 1; i <= n; i++) f *= i;\n    printf(\"%lld\\n\", f);\n    return 0;\n}\n"
   },
   {
-    id: 'c10-04', chapter: '第10章 指针', title: '用指针逆序输出数组',
-    desc: '读入 n 个整数，用指针从后往前遍历，逆序输出，数字之间一个空格。',
-    inputDesc: '第一行 n；第二行 n 个整数',
-    outputDesc: '逆序的 n 个整数',
-    samples: [{ in: '4\n1 2 3 4\n', out: '4 3 2 1\n' }],
-    tests: [
-      { in: '4\n1 2 3 4\n', out: '4 3 2 1\n' },
-      { in: '1\n9\n', out: '9\n' },
-      { in: '3\n-1 0 1\n', out: '1 0 -1\n' },
+    "id": "c3-04",
+    "chapter": "第3章 循环结构",
+    "title": "各位数字之和",
+    "desc": "读入一个正整数，输出它各位数字之和。",
+    "inputDesc": "一个正整数 n（0 < n < 10^9）",
+    "outputDesc": "各位数字之和",
+    "samples": [
+      {
+        "in": "1234\n",
+        "out": "10\n"
+      }
     ],
-    answer: '#include <stdio.h>\n\nint main(void)\n{\n    int n, i, a[100], *p;\n    scanf("%d", &n);\n    for (i = 0; i < n; i++) scanf("%d", &a[i]);\n    for (p = a + n - 1; p >= a; p--) {\n        printf("%d", *p);\n        if (p > a) printf(" ");\n    }\n    printf("\\n");\n    return 0;\n}\n',
-  },
-
-  // ---------------- 第 11 章 结构体 ----------------
-  {
-    id: 'c11-01', chapter: '第11章 结构体', title: '学生成绩排序',
-    desc: '读入 n 名学生（姓名与分数），按分数从高到低输出，分数相同保持输入顺序。',
-    inputDesc: '第一行 n（1 ≤ n ≤ 100）；接下来 n 行，每行「姓名 分数」',
-    outputDesc: '排序后的 n 行，格式「姓名 分数」',
-    samples: [{ in: '3\ntom 85\namy 92\nbob 78\n', out: 'amy 92\ntom 85\nbob 78\n' }],
-    tests: [
-      { in: '3\ntom 85\namy 92\nbob 78\n', out: 'amy 92\ntom 85\nbob 78\n' },
-      { in: '2\na 60\nb 60\n', out: 'a 60\nb 60\n' },
-      { in: '1\nsolo 100\n', out: 'solo 100\n' },
+    "tests": [
+      {
+        "in": "1234\n",
+        "out": "10\n"
+      },
+      {
+        "in": "5\n",
+        "out": "5\n"
+      },
+      {
+        "in": "999\n",
+        "out": "27\n"
+      },
+      {
+        "in": "999999999\n",
+        "out": "81\n"
+      }
     ],
-    answer: '#include <stdio.h>\n\nstruct stu { char name[21]; int score; };\n\nint main(void)\n{\n    int n, i, j;\n    struct stu a[100], t;\n    scanf("%d", &n);\n    for (i = 0; i < n; i++) scanf("%s %d", a[i].name, &a[i].score);\n    for (i = 0; i < n - 1; i++)\n        for (j = 0; j < n - 1 - i; j++)\n            if (a[j].score < a[j + 1].score) { t = a[j]; a[j] = a[j + 1]; a[j + 1] = t; }\n    for (i = 0; i < n; i++) printf("%s %d\\n", a[i].name, a[i].score);\n    return 0;\n}\n',
-  },
-  {
-    id: 'c11-02', chapter: '第11章 结构体', title: '平均分与最高分',
-    desc: '读入 n 名学生成绩，输出平均分（保留一位小数）和最高分学生的姓名；最高分并列时取最先出现的。',
-    inputDesc: '第一行 n；接下来 n 行，每行「姓名 分数」',
-    outputDesc: '一行：avg=平均分 top=姓名',
-    samples: [{ in: '3\ntom 85\namy 92\nbob 78\n', out: 'avg=85.0 top=amy\n' }],
-    tests: [
-      { in: '3\ntom 85\namy 92\nbob 78\n', out: 'avg=85.0 top=amy\n' },
-      { in: '2\na 90\nb 90\n', out: 'avg=90.0 top=a\n' },
-      { in: '4\na 60\nb 70\nc 80\nd 91\n', out: 'avg=75.2 top=d\n' },
-    ],
-    answer: '#include <stdio.h>\n\nstruct stu { char name[21]; int score; };\n\nint main(void)\n{\n    int n, i, sum = 0, best = 0;\n    struct stu a[100];\n    scanf("%d", &n);\n    for (i = 0; i < n; i++) {\n        scanf("%s %d", a[i].name, &a[i].score);\n        sum += a[i].score;\n        if (i == 0 || a[i].score > a[best].score) best = i;\n    }\n    printf("avg=%.1f top=%s\\n", (double)sum / n, a[best].name);\n    return 0;\n}\n',
+    "answer": "#include <stdio.h>\n\nint main(void)\n{\n    int n, sum = 0;\n    scanf(\"%d\", &n);\n    while (n > 0) {\n        sum += n % 10;\n        n /= 10;\n    }\n    printf(\"%d\\n\", sum);\n    return 0;\n}\n"
   },
   {
-    id: 'c11-03', chapter: '第11章 结构体', title: '按学号查找姓名',
-    desc: '读入 n 条「学号 姓名」记录，再读入学号，输出对应姓名；找不到输出 not found。',
-    inputDesc: '第一行 n；接下来 n 行，每行「学号 姓名」；最后一行一个学号',
-    outputDesc: '姓名，或 not found',
-    samples: [{ in: '2\n1001 tom\n1002 amy\n1002\n', out: 'amy\n' }],
-    tests: [
-      { in: '2\n1001 tom\n1002 amy\n1002\n', out: 'amy\n' },
-      { in: '1\n1001 tom\n9999\n', out: 'not found\n' },
-      { in: '3\n1 a\n2 b\n3 c\n1\n', out: 'a\n' },
+    "id": "c3-05",
+    "chapter": "第3章 循环结构",
+    "title": "统计 3 或 5 的倍数",
+    "desc": "统计 1 到 N 中能被 3 或 5 整除的整数个数。",
+    "inputDesc": "一个正整数 N（N ≤ 100000）",
+    "outputDesc": "个数",
+    "samples": [
+      {
+        "in": "10\n",
+        "out": "5\n"
+      }
     ],
-    answer: '#include <stdio.h>\n#include <string.h>\n\nstruct stu { char id[21]; char name[21]; };\n\nint main(void)\n{\n    int n, i, found = 0;\n    char key[21];\n    struct stu a[100];\n    scanf("%d", &n);\n    for (i = 0; i < n; i++) scanf("%s %s", a[i].id, a[i].name);\n    scanf("%s", key);\n    for (i = 0; i < n; i++)\n        if (strcmp(a[i].id, key) == 0) { printf("%s\\n", a[i].name); found = 1; break; }\n    if (!found) printf("not found\\n");\n    return 0;\n}\n',
-  },
-
-  // ---------------- 第 12 章 递归 ----------------
-  {
-    id: 'c12-01', chapter: '第12章 递归', title: '递归求阶乘',
-    desc: '用递归函数求 N!（N 的阶乘）。',
-    inputDesc: '一个正整数 N（1 ≤ N ≤ 12）',
-    outputDesc: 'N!',
-    samples: [{ in: '5\n', out: '120\n' }],
-    tests: [
-      { in: '5\n', out: '120\n' },
-      { in: '1\n', out: '1\n' },
-      { in: '10\n', out: '3628800\n' },
+    "tests": [
+      {
+        "in": "10\n",
+        "out": "5\n"
+      },
+      {
+        "in": "5\n",
+        "out": "2\n"
+      },
+      {
+        "in": "15\n",
+        "out": "7\n"
+      },
+      {
+        "in": "1\n",
+        "out": "0\n"
+      }
     ],
-    answer: '#include <stdio.h>\n\nlong long fact(int n)\n{\n    if (n <= 1) return 1;\n    return n * fact(n - 1);\n}\n\nint main(void)\n{\n    int n;\n    scanf("%d", &n);\n    printf("%lld\\n", fact(n));\n    return 0;\n}\n',
-  },
-  {
-    id: 'c12-02', chapter: '第12章 递归', title: '递归求斐波那契',
-    desc: '用递归函数求斐波那契数列第 N 项（前两项为 1，1）。',
-    inputDesc: '一个正整数 N（1 ≤ N ≤ 30）',
-    outputDesc: '第 N 项',
-    samples: [{ in: '10\n', out: '55\n' }],
-    tests: [
-      { in: '10\n', out: '55\n' },
-      { in: '1\n', out: '1\n' },
-      { in: '2\n', out: '1\n' },
-      { in: '20\n', out: '6765\n' },
-    ],
-    answer: '#include <stdio.h>\n\nint fib(int n)\n{\n    if (n <= 2) return 1;\n    return fib(n - 1) + fib(n - 2);\n}\n\nint main(void)\n{\n    int n;\n    scanf("%d", &n);\n    printf("%d\\n", fib(n));\n    return 0;\n}\n',
+    "answer": "#include <stdio.h>\n\nint main(void)\n{\n    int n, i, c = 0;\n    scanf(\"%d\", &n);\n    for (i = 1; i <= n; i++)\n        if (i % 3 == 0 || i % 5 == 0) c++;\n    printf(\"%d\\n\", c);\n    return 0;\n}\n"
   },
   {
-    id: 'c12-03', chapter: '第12章 递归', title: '递归求最大公约数',
-    desc: '用递归实现欧几里得算法，求两个正整数的最大公约数。',
-    inputDesc: '一行两个正整数 a b',
-    outputDesc: '最大公约数',
-    samples: [{ in: '12 18\n', out: '6\n' }],
-    tests: [
-      { in: '12 18\n', out: '6\n' },
-      { in: '7 13\n', out: '1\n' },
-      { in: '100 10\n', out: '10\n' },
+    "id": "c4-01",
+    "chapter": "第4章 数组",
+    "title": "数组最大值",
+    "desc": "先读入整数 n，再读入 n 个整数，输出其中的最大值。",
+    "inputDesc": "第一行 n（1 ≤ n ≤ 100）；第二行 n 个整数",
+    "outputDesc": "最大值",
+    "samples": [
+      {
+        "in": "5\n3 9 2 9 1\n",
+        "out": "9\n"
+      }
     ],
-    answer: '#include <stdio.h>\n\nint gcd(int a, int b)\n{\n    if (b == 0) return a;\n    return gcd(b, a % b);\n}\n\nint main(void)\n{\n    int a, b;\n    scanf("%d %d", &a, &b);\n    printf("%d\\n", gcd(a, b));\n    return 0;\n}\n',
+    "tests": [
+      {
+        "in": "5\n3 9 2 9 1\n",
+        "out": "9\n"
+      },
+      {
+        "in": "1\n-7\n",
+        "out": "-7\n"
+      },
+      {
+        "in": "4\n-5 -2 -9 -1\n",
+        "out": "-1\n"
+      },
+      {
+        "in": "2\n-5 -9\n",
+        "out": "-5\n"
+      }
+    ],
+    "answer": "#include <stdio.h>\n\nint main(void)\n{\n    int n, i, a[100], max;\n    scanf(\"%d\", &n);\n    for (i = 0; i < n; i++) scanf(\"%d\", &a[i]);\n    max = a[0];\n    for (i = 1; i < n; i++)\n        if (a[i] > max) max = a[i];\n    printf(\"%d\\n\", max);\n    return 0;\n}\n"
   },
   {
-    id: 'c12-04', chapter: '第12章 递归', title: '递归求 1 到 N 之和',
-    desc: '用递归函数求 1+2+…+N。',
-    inputDesc: '一个正整数 N（1 ≤ N ≤ 1000）',
-    outputDesc: '和',
-    samples: [{ in: '100\n', out: '5050\n' }],
-    tests: [
-      { in: '100\n', out: '5050\n' },
-      { in: '1\n', out: '1\n' },
-      { in: '10\n', out: '55\n' },
+    "id": "c4-02",
+    "chapter": "第4章 数组",
+    "title": "逆序输出",
+    "desc": "读入 n 个整数，按相反顺序输出，数字之间用一个空格分隔。",
+    "inputDesc": "第一行 n（1 ≤ n ≤ 100）；第二行 n 个整数",
+    "outputDesc": "逆序的 n 个整数",
+    "samples": [
+      {
+        "in": "4\n1 2 3 4\n",
+        "out": "4 3 2 1\n"
+      }
     ],
-    answer: '#include <stdio.h>\n\nint sum_to(int n)\n{\n    if (n <= 1) return 1;\n    return n + sum_to(n - 1);\n}\n\nint main(void)\n{\n    int n;\n    scanf("%d", &n);\n    printf("%d\\n", sum_to(n));\n    return 0;\n}\n',
+    "tests": [
+      {
+        "in": "4\n1 2 3 4\n",
+        "out": "4 3 2 1\n"
+      },
+      {
+        "in": "1\n9\n",
+        "out": "9\n"
+      },
+      {
+        "in": "3\n-1 0 1\n",
+        "out": "1 0 -1\n"
+      },
+      {
+        "in": "2\n7 8\n",
+        "out": "8 7\n"
+      }
+    ],
+    "answer": "#include <stdio.h>\n\nint main(void)\n{\n    int n, i, a[100];\n    scanf(\"%d\", &n);\n    for (i = 0; i < n; i++) scanf(\"%d\", &a[i]);\n    for (i = n - 1; i >= 0; i--) {\n        printf(\"%d\", a[i]);\n        if (i > 0) printf(\" \");\n    }\n    printf(\"\\n\");\n    return 0;\n}\n"
   },
-  // ---------------- 第 13–20 章（自动生成，参考答案已自测） ----------------
+  {
+    "id": "c4-03",
+    "chapter": "第4章 数组",
+    "title": "冒泡排序",
+    "desc": "读入 n 个整数，按从小到大排序后输出，数字之间用一个空格分隔。",
+    "inputDesc": "第一行 n（1 ≤ n ≤ 100）；第二行 n 个整数",
+    "outputDesc": "升序排列的 n 个整数",
+    "samples": [
+      {
+        "in": "5\n5 3 1 4 2\n",
+        "out": "1 2 3 4 5\n"
+      }
+    ],
+    "tests": [
+      {
+        "in": "5\n5 3 1 4 2\n",
+        "out": "1 2 3 4 5\n"
+      },
+      {
+        "in": "3\n2 2 1\n",
+        "out": "1 2 2\n"
+      },
+      {
+        "in": "1\n0\n",
+        "out": "0\n"
+      },
+      {
+        "in": "6\n6 5 4 3 2 1\n",
+        "out": "1 2 3 4 5 6\n"
+      }
+    ],
+    "answer": "#include <stdio.h>\n\nint main(void)\n{\n    int n, i, j, t, a[100];\n    scanf(\"%d\", &n);\n    for (i = 0; i < n; i++) scanf(\"%d\", &a[i]);\n    for (i = 0; i < n - 1; i++)\n        for (j = 0; j < n - 1 - i; j++)\n            if (a[j] > a[j + 1]) { t = a[j]; a[j] = a[j + 1]; a[j + 1] = t; }\n    for (i = 0; i < n; i++) {\n        printf(\"%d\", a[i]);\n        if (i < n - 1) printf(\" \");\n    }\n    printf(\"\\n\");\n    return 0;\n}\n"
+  },
+  {
+    "id": "c4-04",
+    "chapter": "第4章 数组",
+    "title": "大于平均值的个数",
+    "desc": "读入 n 个整数，统计其中严格大于平均值的数的个数（平均值按实数计算）。",
+    "inputDesc": "第一行 n（1 ≤ n ≤ 100）；第二行 n 个整数",
+    "outputDesc": "个数",
+    "samples": [
+      {
+        "in": "5\n1 2 3 4 5\n",
+        "out": "2\n"
+      }
+    ],
+    "tests": [
+      {
+        "in": "5\n1 2 3 4 5\n",
+        "out": "2\n"
+      },
+      {
+        "in": "3\n5 5 5\n",
+        "out": "0\n"
+      },
+      {
+        "in": "4\n1 2 10 11\n",
+        "out": "2\n"
+      },
+      {
+        "in": "3\n0 0 0\n",
+        "out": "0\n"
+      }
+    ],
+    "answer": "#include <stdio.h>\n\nint main(void)\n{\n    int n, i, a[100], c = 0;\n    double sum = 0, avg;\n    scanf(\"%d\", &n);\n    for (i = 0; i < n; i++) { scanf(\"%d\", &a[i]); sum += a[i]; }\n    avg = sum / n;\n    for (i = 0; i < n; i++)\n        if (a[i] > avg) c++;\n    printf(\"%d\\n\", c);\n    return 0;\n}\n"
+  },
+  {
+    "id": "c5-01",
+    "chapter": "第5章 函数",
+    "title": "素数判断",
+    "desc": "写一个函数判断正整数是否为素数。是输出 yes，否则 no。1 不是素数。",
+    "inputDesc": "一个正整数 n（1 ≤ n ≤ 100000）",
+    "outputDesc": "yes 或 no",
+    "samples": [
+      {
+        "in": "17\n",
+        "out": "yes\n"
+      },
+      {
+        "in": "18\n",
+        "out": "no\n"
+      }
+    ],
+    "tests": [
+      {
+        "in": "17\n",
+        "out": "yes\n"
+      },
+      {
+        "in": "18\n",
+        "out": "no\n"
+      },
+      {
+        "in": "1\n",
+        "out": "no\n"
+      },
+      {
+        "in": "2\n",
+        "out": "yes\n"
+      },
+      {
+        "in": "99991\n",
+        "out": "yes\n"
+      },
+      {
+        "in": "4\n",
+        "out": "no\n"
+      }
+    ],
+    "answer": "#include <stdio.h>\n\nint is_prime(int n)\n{\n    int i;\n    if (n < 2) return 0;\n    for (i = 2; i * i <= n; i++)\n        if (n % i == 0) return 0;\n    return 1;\n}\n\nint main(void)\n{\n    int n;\n    scanf(\"%d\", &n);\n    printf(is_prime(n) ? \"yes\\n\" : \"no\\n\");\n    return 0;\n}\n"
+  },
+  {
+    "id": "c5-02",
+    "chapter": "第5章 函数",
+    "title": "最大公约数",
+    "desc": "写一个函数求两个正整数的最大公约数并输出。",
+    "inputDesc": "一行两个正整数 a、b（1 ≤ a,b ≤ 10^6）",
+    "outputDesc": "最大公约数",
+    "samples": [
+      {
+        "in": "12 18\n",
+        "out": "6\n"
+      }
+    ],
+    "tests": [
+      {
+        "in": "12 18\n",
+        "out": "6\n"
+      },
+      {
+        "in": "7 13\n",
+        "out": "1\n"
+      },
+      {
+        "in": "100 10\n",
+        "out": "10\n"
+      },
+      {
+        "in": "1000000 999999\n",
+        "out": "1\n"
+      }
+    ],
+    "answer": "#include <stdio.h>\n\nint gcd(int a, int b)\n{\n    while (b != 0) {\n        int t = a % b;\n        a = b;\n        b = t;\n    }\n    return a;\n}\n\nint main(void)\n{\n    int a, b;\n    scanf(\"%d %d\", &a, &b);\n    printf(\"%d\\n\", gcd(a, b));\n    return 0;\n}\n"
+  },
+  {
+    "id": "c5-03",
+    "chapter": "第5章 函数",
+    "title": "斐波那契数列",
+    "desc": "写一个函数求斐波那契数列第 N 项（前两项为 1，1）。",
+    "inputDesc": "一个正整数 N（1 ≤ N ≤ 40）",
+    "outputDesc": "第 N 项的值",
+    "samples": [
+      {
+        "in": "10\n",
+        "out": "55\n"
+      }
+    ],
+    "tests": [
+      {
+        "in": "10\n",
+        "out": "55\n"
+      },
+      {
+        "in": "1\n",
+        "out": "1\n"
+      },
+      {
+        "in": "2\n",
+        "out": "1\n"
+      },
+      {
+        "in": "20\n",
+        "out": "6765\n"
+      },
+      {
+        "in": "40\n",
+        "out": "102334155\n"
+      }
+    ],
+    "answer": "#include <stdio.h>\n\nint fib(int n)\n{\n    int i, a = 1, b = 1, t;\n    if (n <= 2) return 1;\n    for (i = 3; i <= n; i++) {\n        t = a + b;\n        a = b;\n        b = t;\n    }\n    return b;\n}\n\nint main(void)\n{\n    int n;\n    scanf(\"%d\", &n);\n    printf(\"%d\\n\", fib(n));\n    return 0;\n}\n"
+  },
+  {
+    "id": "c6-01",
+    "chapter": "第6章 字符串",
+    "title": "求字符串长度",
+    "desc": "读入一个不含空格的字符串，不用 strlen，自己算长度并输出。",
+    "inputDesc": "一个不含空格的字符串（长度 ≤ 100）",
+    "outputDesc": "长度",
+    "samples": [
+      {
+        "in": "hello\n",
+        "out": "5\n"
+      }
+    ],
+    "tests": [
+      {
+        "in": "hello\n",
+        "out": "5\n"
+      },
+      {
+        "in": "a\n",
+        "out": "1\n"
+      },
+      {
+        "in": "abc123\n",
+        "out": "6\n"
+      }
+    ],
+    "answer": "#include <stdio.h>\n\nint main(void)\n{\n    char s[101];\n    int i = 0;\n    scanf(\"%s\", s);\n    while (s[i] != '\\0') i++;\n    printf(\"%d\\n\", i);\n    return 0;\n}\n"
+  },
+  {
+    "id": "c6-02",
+    "chapter": "第6章 字符串",
+    "title": "统计字母个数",
+    "desc": "读入一个不含空格的字符串，统计其中英文字母的个数。",
+    "inputDesc": "一个不含空格的字符串（长度 ≤ 100）",
+    "outputDesc": "字母个数",
+    "samples": [
+      {
+        "in": "ab12c\n",
+        "out": "3\n"
+      }
+    ],
+    "tests": [
+      {
+        "in": "ab12c\n",
+        "out": "3\n"
+      },
+      {
+        "in": "123\n",
+        "out": "0\n"
+      },
+      {
+        "in": "Zz\n",
+        "out": "2\n"
+      },
+      {
+        "in": "ABCdef123\n",
+        "out": "6\n"
+      }
+    ],
+    "answer": "#include <stdio.h>\n\nint main(void)\n{\n    char s[101];\n    int i, c = 0;\n    scanf(\"%s\", s);\n    for (i = 0; s[i] != '\\0'; i++)\n        if ((s[i] >= 'a' && s[i] <= 'z') || (s[i] >= 'A' && s[i] <= 'Z')) c++;\n    printf(\"%d\\n\", c);\n    return 0;\n}\n"
+  },
+  {
+    "id": "c6-03",
+    "chapter": "第6章 字符串",
+    "title": "字符串反转",
+    "desc": "读入一个不含空格的字符串，输出反转后的字符串。",
+    "inputDesc": "一个不含空格的字符串（长度 ≤ 100）",
+    "outputDesc": "反转后的字符串",
+    "samples": [
+      {
+        "in": "abc\n",
+        "out": "cba\n"
+      }
+    ],
+    "tests": [
+      {
+        "in": "abc\n",
+        "out": "cba\n"
+      },
+      {
+        "in": "a\n",
+        "out": "a\n"
+      },
+      {
+        "in": "12345\n",
+        "out": "54321\n"
+      },
+      {
+        "in": "abcd\n",
+        "out": "dcba\n"
+      }
+    ],
+    "answer": "#include <stdio.h>\n#include <string.h>\n\nint main(void)\n{\n    char s[101];\n    int i, n;\n    scanf(\"%s\", s);\n    n = (int)strlen(s);\n    for (i = n - 1; i >= 0; i--) putchar(s[i]);\n    putchar('\\n');\n    return 0;\n}\n"
+  },
+  {
+    "id": "c6-04",
+    "chapter": "第6章 字符串",
+    "title": "回文判断",
+    "desc": "读入一个不含空格的字符串，判断是否为回文。是输出 yes，否则 no。",
+    "inputDesc": "一个不含空格的字符串（长度 ≤ 100）",
+    "outputDesc": "yes 或 no",
+    "samples": [
+      {
+        "in": "abcba\n",
+        "out": "yes\n"
+      },
+      {
+        "in": "abc\n",
+        "out": "no\n"
+      }
+    ],
+    "tests": [
+      {
+        "in": "abcba\n",
+        "out": "yes\n"
+      },
+      {
+        "in": "abc\n",
+        "out": "no\n"
+      },
+      {
+        "in": "a\n",
+        "out": "yes\n"
+      },
+      {
+        "in": "abba\n",
+        "out": "yes\n"
+      },
+      {
+        "in": "abccba\n",
+        "out": "yes\n"
+      }
+    ],
+    "answer": "#include <stdio.h>\n#include <string.h>\n\nint main(void)\n{\n    char s[101];\n    int i, n, ok = 1;\n    scanf(\"%s\", s);\n    n = (int)strlen(s);\n    for (i = 0; i < n / 2; i++)\n        if (s[i] != s[n - 1 - i]) { ok = 0; break; }\n    printf(ok ? \"yes\\n\" : \"no\\n\");\n    return 0;\n}\n"
+  },
+  {
+    "id": "c7-01",
+    "chapter": "第7章 嵌套循环",
+    "title": "九九乘法表（前 N 行）",
+    "desc": "读入 N，输出乘法表前 N 行。第 i 行输出 j=1..i 的「j*i=积」，算式之间用一个空格分隔，行末无空格。",
+    "inputDesc": "一个正整数 N（1 ≤ N ≤ 9）",
+    "outputDesc": "共 N 行",
+    "samples": [
+      {
+        "in": "3\n",
+        "out": "1*1=1\n1*2=2 2*2=4\n1*3=3 2*3=6 3*3=9\n"
+      }
+    ],
+    "tests": [
+      {
+        "in": "3\n",
+        "out": "1*1=1\n1*2=2 2*2=4\n1*3=3 2*3=6 3*3=9\n"
+      },
+      {
+        "in": "1\n",
+        "out": "1*1=1\n"
+      },
+      {
+        "in": "4\n",
+        "out": "1*1=1\n1*2=2 2*2=4\n1*3=3 2*3=6 3*3=9\n1*4=4 2*4=8 3*4=12 4*4=16\n"
+      },
+      {
+        "in": "9\n",
+        "out": "1*1=1\n1*2=2 2*2=4\n1*3=3 2*3=6 3*3=9\n1*4=4 2*4=8 3*4=12 4*4=16\n1*5=5 2*5=10 3*5=15 4*5=20 5*5=25\n1*6=6 2*6=12 3*6=18 4*6=24 5*6=30 6*6=36\n1*7=7 2*7=14 3*7=21 4*7=28 5*7=35 6*7=42 7*7=49\n1*8=8 2*8=16 3*8=24 4*8=32 5*8=40 6*8=48 7*8=56 8*8=64\n1*9=9 2*9=18 3*9=27 4*9=36 5*9=45 6*9=54 7*9=63 8*9=72 9*9=81\n"
+      }
+    ],
+    "answer": "#include <stdio.h>\n\nint main(void)\n{\n    int n, i, j;\n    scanf(\"%d\", &n);\n    for (i = 1; i <= n; i++) {\n        for (j = 1; j <= i; j++) {\n            if (j > 1) printf(\" \");\n            printf(\"%d*%d=%d\", j, i, i * j);\n        }\n        printf(\"\\n\");\n    }\n    return 0;\n}\n"
+  },
+  {
+    "id": "c7-02",
+    "chapter": "第7章 嵌套循环",
+    "title": "直角三角形（星号）",
+    "desc": "读入 N，输出 N 行星号：第 i 行有 i 个 *。",
+    "inputDesc": "一个正整数 N（1 ≤ N ≤ 20）",
+    "outputDesc": "共 N 行",
+    "samples": [
+      {
+        "in": "3\n",
+        "out": "*\n**\n***\n"
+      }
+    ],
+    "tests": [
+      {
+        "in": "3\n",
+        "out": "*\n**\n***\n"
+      },
+      {
+        "in": "1\n",
+        "out": "*\n"
+      },
+      {
+        "in": "5\n",
+        "out": "*\n**\n***\n****\n*****\n"
+      }
+    ],
+    "answer": "#include <stdio.h>\n\nint main(void)\n{\n    int n, i, j;\n    scanf(\"%d\", &n);\n    for (i = 1; i <= n; i++) {\n        for (j = 1; j <= i; j++) putchar('*');\n        putchar('\\n');\n    }\n    return 0;\n}\n"
+  },
+  {
+    "id": "c7-03",
+    "chapter": "第7章 嵌套循环",
+    "title": "倒直角三角形",
+    "desc": "读入 N，输出 N 行星号：第 i 行有 N-i+1 个 *（逐行减少）。",
+    "inputDesc": "一个正整数 N（1 ≤ N ≤ 20）",
+    "outputDesc": "共 N 行",
+    "samples": [
+      {
+        "in": "3\n",
+        "out": "***\n**\n*\n"
+      }
+    ],
+    "tests": [
+      {
+        "in": "3\n",
+        "out": "***\n**\n*\n"
+      },
+      {
+        "in": "1\n",
+        "out": "*\n"
+      },
+      {
+        "in": "4\n",
+        "out": "****\n***\n**\n*\n"
+      }
+    ],
+    "answer": "#include <stdio.h>\n\nint main(void)\n{\n    int n, i, j;\n    scanf(\"%d\", &n);\n    for (i = 1; i <= n; i++) {\n        for (j = 1; j <= n - i + 1; j++) putchar('*');\n        putchar('\\n');\n    }\n    return 0;\n}\n"
+  },
+  {
+    "id": "c7-04",
+    "chapter": "第7章 嵌套循环",
+    "title": "数字三角形",
+    "desc": "读入 N，第 i 行输出 1 到 i，数字之间一个空格，行末无空格。",
+    "inputDesc": "一个正整数 N（1 ≤ N ≤ 20）",
+    "outputDesc": "共 N 行",
+    "samples": [
+      {
+        "in": "3\n",
+        "out": "1\n1 2\n1 2 3\n"
+      }
+    ],
+    "tests": [
+      {
+        "in": "3\n",
+        "out": "1\n1 2\n1 2 3\n"
+      },
+      {
+        "in": "1\n",
+        "out": "1\n"
+      },
+      {
+        "in": "4\n",
+        "out": "1\n1 2\n1 2 3\n1 2 3 4\n"
+      }
+    ],
+    "answer": "#include <stdio.h>\n\nint main(void)\n{\n    int n, i, j;\n    scanf(\"%d\", &n);\n    for (i = 1; i <= n; i++) {\n        for (j = 1; j <= i; j++) {\n            if (j > 1) printf(\" \");\n            printf(\"%d\", j);\n        }\n        printf(\"\\n\");\n    }\n    return 0;\n}\n"
+  },
+  {
+    "id": "c7-05",
+    "chapter": "第7章 嵌套循环",
+    "title": "统计素数个数",
+    "desc": "统计 1 到 N 之间素数的个数（用嵌套循环判断每个数，1 不是素数）。",
+    "inputDesc": "一个正整数 N（1 ≤ N ≤ 10000）",
+    "outputDesc": "素数的个数",
+    "samples": [
+      {
+        "in": "10\n",
+        "out": "4\n"
+      }
+    ],
+    "tests": [
+      {
+        "in": "10\n",
+        "out": "4\n"
+      },
+      {
+        "in": "1\n",
+        "out": "0\n"
+      },
+      {
+        "in": "2\n",
+        "out": "1\n"
+      },
+      {
+        "in": "100\n",
+        "out": "25\n"
+      },
+      {
+        "in": "10000\n",
+        "out": "1229\n"
+      }
+    ],
+    "answer": "#include <stdio.h>\n\nint main(void)\n{\n    int n, i, j, c = 0, isp;\n    scanf(\"%d\", &n);\n    for (i = 2; i <= n; i++) {\n        isp = 1;\n        for (j = 2; j * j <= i; j++)\n            if (i % j == 0) { isp = 0; break; }\n        if (isp) c++;\n    }\n    printf(\"%d\\n\", c);\n    return 0;\n}\n"
+  },
+  {
+    "id": "c8-01",
+    "chapter": "第8章 文件读写",
+    "title": "从文件读整数求和",
+    "desc": "文件 a.txt 中有若干整数（用空格或换行分隔）。打开 a.txt，读出全部整数并输出它们的和。文件打不开时返回 1。",
+    "inputDesc": "无标准输入；数据在程序当前目录的 a.txt 中",
+    "outputDesc": "所有整数的和",
+    "samples": [
+      {
+        "in": "",
+        "files": {
+          "a.txt": "1 2 3 4 5\n"
+        },
+        "out": "15\n"
+      }
+    ],
+    "tests": [
+      {
+        "in": "",
+        "files": {
+          "a.txt": "1 2 3 4 5\n"
+        },
+        "out": "15\n"
+      },
+      {
+        "in": "",
+        "files": {
+          "a.txt": "10\n-5\n7\n"
+        },
+        "out": "12\n"
+      },
+      {
+        "in": "",
+        "files": {
+          "a.txt": "100\n"
+        },
+        "out": "100\n"
+      }
+    ],
+    "answer": "#include <stdio.h>\n\nint main(void)\n{\n    FILE *fp;\n    int a, sum = 0;\n    fp = fopen(\"a.txt\", \"r\");\n    if (fp == NULL) return 1;\n    while (fscanf(fp, \"%d\", &a) == 1)\n        sum += a;\n    fclose(fp);\n    printf(\"%d\\n\", sum);\n    return 0;\n}\n"
+  },
+  {
+    "id": "c8-02",
+    "chapter": "第8章 文件读写",
+    "title": "从文件读整数求最大值",
+    "desc": "a.txt 中有若干整数。读出全部整数，输出其中最大的一个。",
+    "inputDesc": "无标准输入；数据在 a.txt 中（至少一个整数）",
+    "outputDesc": "最大值",
+    "samples": [
+      {
+        "in": "",
+        "files": {
+          "a.txt": "3 9 2 9 1\n"
+        },
+        "out": "9\n"
+      }
+    ],
+    "tests": [
+      {
+        "in": "",
+        "files": {
+          "a.txt": "3 9 2 9 1\n"
+        },
+        "out": "9\n"
+      },
+      {
+        "in": "",
+        "files": {
+          "a.txt": "-3 -9 -1\n"
+        },
+        "out": "-1\n"
+      },
+      {
+        "in": "",
+        "files": {
+          "a.txt": "42\n"
+        },
+        "out": "42\n"
+      }
+    ],
+    "answer": "#include <stdio.h>\n\nint main(void)\n{\n    FILE *fp;\n    int a, max, first = 1;\n    fp = fopen(\"a.txt\", \"r\");\n    if (fp == NULL) return 1;\n    while (fscanf(fp, \"%d\", &a) == 1) {\n        if (first) { max = a; first = 0; }\n        else if (a > max) max = a;\n    }\n    fclose(fp);\n    printf(\"%d\\n\", max);\n    return 0;\n}\n"
+  },
+  {
+    "id": "c8-03",
+    "chapter": "第8章 文件读写",
+    "title": "统计文件中的非空白字符",
+    "desc": "统计 a.txt 中非空白字符（不含空格、制表符、换行）的个数。",
+    "inputDesc": "无标准输入；数据在 a.txt 中",
+    "outputDesc": "非空白字符个数",
+    "samples": [
+      {
+        "in": "",
+        "files": {
+          "a.txt": "hello world\n"
+        },
+        "out": "10\n"
+      }
+    ],
+    "tests": [
+      {
+        "in": "",
+        "files": {
+          "a.txt": "hello world\n"
+        },
+        "out": "10\n"
+      },
+      {
+        "in": "",
+        "files": {
+          "a.txt": "ab c\n\nde\n"
+        },
+        "out": "5\n"
+      },
+      {
+        "in": "",
+        "files": {
+          "a.txt": "   \n"
+        },
+        "out": "0\n"
+      }
+    ],
+    "answer": "#include <stdio.h>\n\nint main(void)\n{\n    FILE *fp;\n    int c, n = 0;\n    fp = fopen(\"a.txt\", \"r\");\n    if (fp == NULL) return 1;\n    while ((c = fgetc(fp)) != EOF) {\n        if (c != ' ' && c != '\\t' && c != '\\n' && c != '\\r') n++;\n    }\n    fclose(fp);\n    printf(\"%d\\n\", n);\n    return 0;\n}\n"
+  },
+  {
+    "id": "c8-04",
+    "chapter": "第8章 文件读写",
+    "title": "把 1 到 N 写入文件",
+    "desc": "读入 N，把 1 到 N 依次写入 out.txt，每个数字占一行（程序不向屏幕输出）。",
+    "inputDesc": "一个正整数 N（1 ≤ N ≤ 100）",
+    "outputDesc": "无标准输出；结果写入当前目录的 out.txt",
+    "samples": [
+      {
+        "in": "3\n",
+        "out": "(结果写入 out.txt)\n",
+        "checkFiles": {
+          "out.txt": "1\n2\n3\n"
+        }
+      }
+    ],
+    "tests": [
+      {
+        "in": "3\n",
+        "checkFiles": {
+          "out.txt": "1\n2\n3\n"
+        }
+      },
+      {
+        "in": "1\n",
+        "checkFiles": {
+          "out.txt": "1\n"
+        }
+      },
+      {
+        "in": "5\n",
+        "checkFiles": {
+          "out.txt": "1\n2\n3\n4\n5\n"
+        }
+      }
+    ],
+    "answer": "#include <stdio.h>\n\nint main(void)\n{\n    FILE *fp;\n    int n, i;\n    scanf(\"%d\", &n);\n    fp = fopen(\"out.txt\", \"w\");\n    if (fp == NULL) return 1;\n    for (i = 1; i <= n; i++)\n        fprintf(fp, \"%d\\n\", i);\n    fclose(fp);\n    return 0;\n}\n"
+  },
+  {
+    "id": "c8-05",
+    "chapter": "第8章 文件读写",
+    "title": "把偶数写入文件",
+    "desc": "a.txt 中有若干整数。读出它们，把其中的偶数按原顺序写入 out.txt，每个一行。",
+    "inputDesc": "无标准输入；数据在 a.txt 中",
+    "outputDesc": "无标准输出；结果写入 out.txt",
+    "samples": [
+      {
+        "in": "",
+        "files": {
+          "a.txt": "1 2 3 4 5 6\n"
+        },
+        "checkFiles": {
+          "out.txt": "2\n4\n6\n"
+        }
+      }
+    ],
+    "tests": [
+      {
+        "in": "",
+        "files": {
+          "a.txt": "1 2 3 4 5 6\n"
+        },
+        "checkFiles": {
+          "out.txt": "2\n4\n6\n"
+        }
+      },
+      {
+        "in": "",
+        "files": {
+          "a.txt": "1 3 5\n"
+        },
+        "checkFiles": {
+          "out.txt": ""
+        }
+      },
+      {
+        "in": "",
+        "files": {
+          "a.txt": "8 -2 0\n"
+        },
+        "checkFiles": {
+          "out.txt": "8\n-2\n0\n"
+        }
+      }
+    ],
+    "answer": "#include <stdio.h>\n\nint main(void)\n{\n    FILE *in, *out;\n    int a;\n    in = fopen(\"a.txt\", \"r\");\n    if (in == NULL) return 1;\n    out = fopen(\"out.txt\", \"w\");\n    if (out == NULL) { fclose(in); return 1; }\n    while (fscanf(in, \"%d\", &a) == 1)\n        if (a % 2 == 0) fprintf(out, \"%d\\n\", a);\n    fclose(in);\n    fclose(out);\n    return 0;\n}\n"
+  },
+  {
+    "id": "c8-06",
+    "chapter": "第8章 文件读写",
+    "title": "复制文件",
+    "desc": "把 a.txt 的内容原样复制到 b.txt（逐字符复制，不改变内容）。",
+    "inputDesc": "无标准输入；源文件为 a.txt",
+    "outputDesc": "无标准输出；结果写入 b.txt",
+    "samples": [
+      {
+        "in": "",
+        "files": {
+          "a.txt": "abc\n123\n"
+        },
+        "checkFiles": {
+          "b.txt": "abc\n123\n"
+        }
+      }
+    ],
+    "tests": [
+      {
+        "in": "",
+        "files": {
+          "a.txt": "abc\n123\n"
+        },
+        "checkFiles": {
+          "b.txt": "abc\n123\n"
+        }
+      },
+      {
+        "in": "",
+        "files": {
+          "a.txt": "single line\n"
+        },
+        "checkFiles": {
+          "b.txt": "single line\n"
+        }
+      },
+      {
+        "in": "",
+        "files": {
+          "a.txt": ""
+        },
+        "checkFiles": {
+          "b.txt": ""
+        }
+      }
+    ],
+    "answer": "#include <stdio.h>\n\nint main(void)\n{\n    FILE *in, *out;\n    int c;\n    in = fopen(\"a.txt\", \"r\");\n    if (in == NULL) return 1;\n    out = fopen(\"b.txt\", \"w\");\n    if (out == NULL) { fclose(in); return 1; }\n    while ((c = fgetc(in)) != EOF) fputc(c, out);\n    fclose(in);\n    fclose(out);\n    return 0;\n}\n"
+  },
+  {
+    "id": "c9-01",
+    "chapter": "第9章 二维数组",
+    "title": "矩阵转置",
+    "desc": "读入一个 n×n 矩阵，输出它的转置（行变列、列变行）。每行数字之间一个空格。",
+    "inputDesc": "第一行 n（1 ≤ n ≤ 10）；接下来 n 行，每行 n 个整数",
+    "outputDesc": "转置后的 n 行，每行 n 个整数",
+    "samples": [
+      {
+        "in": "2\n1 2\n3 4\n",
+        "out": "1 3\n2 4\n"
+      }
+    ],
+    "tests": [
+      {
+        "in": "2\n1 2\n3 4\n",
+        "out": "1 3\n2 4\n"
+      },
+      {
+        "in": "1\n7\n",
+        "out": "7\n"
+      },
+      {
+        "in": "3\n1 2 3\n4 5 6\n7 8 9\n",
+        "out": "1 4 7\n2 5 8\n3 6 9\n"
+      },
+      {
+        "in": "4\n1 2 3 4\n5 6 7 8\n9 10 11 12\n13 14 15 16\n",
+        "out": "1 5 9 13\n2 6 10 14\n3 7 11 15\n4 8 12 16\n"
+      }
+    ],
+    "answer": "#include <stdio.h>\n\nint main(void)\n{\n    int n, i, j, a[10][10];\n    scanf(\"%d\", &n);\n    for (i = 0; i < n; i++)\n        for (j = 0; j < n; j++)\n            scanf(\"%d\", &a[i][j]);\n    for (i = 0; i < n; i++) {\n        for (j = 0; j < n; j++) {\n            if (j) printf(\" \");\n            printf(\"%d\", a[j][i]);\n        }\n        printf(\"\\n\");\n    }\n    return 0;\n}\n"
+  },
+  {
+    "id": "c9-02",
+    "chapter": "第9章 二维数组",
+    "title": "矩阵各行求和",
+    "desc": "读入 n 行 m 列的矩阵，输出每一行元素的和，每行一个结果。",
+    "inputDesc": "第一行 n m（1 ≤ n,m ≤ 10）；接下来 n 行，每行 m 个整数",
+    "outputDesc": "共 n 行，每行一个整数",
+    "samples": [
+      {
+        "in": "2 3\n1 2 3\n4 5 6\n",
+        "out": "6\n15\n"
+      }
+    ],
+    "tests": [
+      {
+        "in": "2 3\n1 2 3\n4 5 6\n",
+        "out": "6\n15\n"
+      },
+      {
+        "in": "1 1\n5\n",
+        "out": "5\n"
+      },
+      {
+        "in": "3 2\n-1 -2\n0 0\n3 4\n",
+        "out": "-3\n0\n7\n"
+      }
+    ],
+    "answer": "#include <stdio.h>\n\nint main(void)\n{\n    int n, m, i, j, a, sum;\n    scanf(\"%d %d\", &n, &m);\n    for (i = 0; i < n; i++) {\n        sum = 0;\n        for (j = 0; j < m; j++) {\n            scanf(\"%d\", &a);\n            sum += a;\n        }\n        printf(\"%d\\n\", sum);\n    }\n    return 0;\n}\n"
+  },
+  {
+    "id": "c9-03",
+    "chapter": "第9章 二维数组",
+    "title": "矩阵最大值与位置",
+    "desc": "读入 n 行 m 列矩阵，输出最大值以及它所在的行和列（行列从 1 开始；有多个最大值时取最先出现的）。",
+    "inputDesc": "第一行 n m；接下来 n 行，每行 m 个整数",
+    "outputDesc": "一行三个整数：最大值 行号 列号",
+    "samples": [
+      {
+        "in": "2 3\n1 9 2\n3 4 5\n",
+        "out": "9 1 2\n"
+      }
+    ],
+    "tests": [
+      {
+        "in": "2 3\n1 9 2\n3 4 5\n",
+        "out": "9 1 2\n"
+      },
+      {
+        "in": "1 1\n-7\n",
+        "out": "-7 1 1\n"
+      },
+      {
+        "in": "3 3\n1 2 3\n4 5 6\n7 8 9\n",
+        "out": "9 3 3\n"
+      }
+    ],
+    "answer": "#include <stdio.h>\n\nint main(void)\n{\n    int n, m, i, j, a, max, ri = 1, rj = 1, first = 1;\n    scanf(\"%d %d\", &n, &m);\n    for (i = 1; i <= n; i++)\n        for (j = 1; j <= m; j++) {\n            scanf(\"%d\", &a);\n            if (first || a > max) { max = a; ri = i; rj = j; first = 0; }\n        }\n    printf(\"%d %d %d\\n\", max, ri, rj);\n    return 0;\n}\n"
+  },
+  {
+    "id": "c9-04",
+    "chapter": "第9章 二维数组",
+    "title": "杨辉三角前 N 行",
+    "desc": "输出杨辉三角的前 N 行，每行数字之间一个空格，行末无空格。",
+    "inputDesc": "一个正整数 N（1 ≤ N ≤ 15）",
+    "outputDesc": "共 N 行",
+    "samples": [
+      {
+        "in": "5\n",
+        "out": "1\n1 1\n1 2 1\n1 3 3 1\n1 4 6 4 1\n"
+      }
+    ],
+    "tests": [
+      {
+        "in": "5\n",
+        "out": "1\n1 1\n1 2 1\n1 3 3 1\n1 4 6 4 1\n"
+      },
+      {
+        "in": "1\n",
+        "out": "1\n"
+      },
+      {
+        "in": "3\n",
+        "out": "1\n1 1\n1 2 1\n"
+      }
+    ],
+    "answer": "#include <stdio.h>\n\nint main(void)\n{\n    int n, i, j, a[15][15];\n    scanf(\"%d\", &n);\n    for (i = 0; i < n; i++) {\n        a[i][0] = 1;\n        a[i][i] = 1;\n        for (j = 1; j < i; j++)\n            a[i][j] = a[i - 1][j - 1] + a[i - 1][j];\n    }\n    for (i = 0; i < n; i++) {\n        for (j = 0; j <= i; j++) {\n            if (j) printf(\" \");\n            printf(\"%d\", a[i][j]);\n        }\n        printf(\"\\n\");\n    }\n    return 0;\n}\n"
+  },
+  {
+    "id": "c10-01",
+    "chapter": "第10章 指针",
+    "title": "用指针遍历数组求和",
+    "desc": "读入 n 个整数，用指针遍历数组求它们的和（不要用下标 a[i] 访问）。",
+    "inputDesc": "第一行 n（1 ≤ n ≤ 100）；第二行 n 个整数",
+    "outputDesc": "和",
+    "samples": [
+      {
+        "in": "4\n1 2 3 4\n",
+        "out": "10\n"
+      }
+    ],
+    "tests": [
+      {
+        "in": "4\n1 2 3 4\n",
+        "out": "10\n"
+      },
+      {
+        "in": "1\n-5\n",
+        "out": "-5\n"
+      },
+      {
+        "in": "3\n10 -2 0\n",
+        "out": "8\n"
+      }
+    ],
+    "answer": "#include <stdio.h>\n\nint main(void)\n{\n    int n, i, a[100], *p, sum = 0;\n    scanf(\"%d\", &n);\n    for (i = 0; i < n; i++) scanf(\"%d\", &a[i]);\n    for (p = a; p < a + n; p++) sum += *p;\n    printf(\"%d\\n\", sum);\n    return 0;\n}\n"
+  },
+  {
+    "id": "c10-02",
+    "chapter": "第10章 指针",
+    "title": "用指针交换两个数",
+    "desc": "读入两个整数，用指针作为参数的交换函数把它们互换后输出。",
+    "inputDesc": "一行两个整数",
+    "outputDesc": "交换后的两个整数，空格分隔",
+    "samples": [
+      {
+        "in": "3 5\n",
+        "out": "5 3\n"
+      }
+    ],
+    "tests": [
+      {
+        "in": "3 5\n",
+        "out": "5 3\n"
+      },
+      {
+        "in": "-1 0\n",
+        "out": "0 -1\n"
+      },
+      {
+        "in": "7 7\n",
+        "out": "7 7\n"
+      }
+    ],
+    "answer": "#include <stdio.h>\n\nvoid swap(int *x, int *y)\n{\n    int t = *x;\n    *x = *y;\n    *y = t;\n}\n\nint main(void)\n{\n    int a, b;\n    scanf(\"%d %d\", &a, &b);\n    swap(&a, &b);\n    printf(\"%d %d\\n\", a, b);\n    return 0;\n}\n"
+  },
+  {
+    "id": "c10-03",
+    "chapter": "第10章 指针",
+    "title": "用指针求字符串长度",
+    "desc": "读入一个不含空格的字符串，用指针遍历求长度（不用 strlen）。",
+    "inputDesc": "一个不含空格的字符串（长度 ≤ 100）",
+    "outputDesc": "长度",
+    "samples": [
+      {
+        "in": "hello\n",
+        "out": "5\n"
+      }
+    ],
+    "tests": [
+      {
+        "in": "hello\n",
+        "out": "5\n"
+      },
+      {
+        "in": "a\n",
+        "out": "1\n"
+      },
+      {
+        "in": "abc123\n",
+        "out": "6\n"
+      },
+      {
+        "in": "Hello\n",
+        "out": "5\n"
+      }
+    ],
+    "answer": "#include <stdio.h>\n\nint main(void)\n{\n    char s[101];\n    char *p;\n    scanf(\"%s\", s);\n    p = s;\n    while (*p != '\\0') p++;\n    printf(\"%d\\n\", (int)(p - s));\n    return 0;\n}\n"
+  },
+  {
+    "id": "c10-04",
+    "chapter": "第10章 指针",
+    "title": "用指针逆序输出数组",
+    "desc": "读入 n 个整数，用指针从后往前遍历，逆序输出，数字之间一个空格。",
+    "inputDesc": "第一行 n；第二行 n 个整数",
+    "outputDesc": "逆序的 n 个整数",
+    "samples": [
+      {
+        "in": "4\n1 2 3 4\n",
+        "out": "4 3 2 1\n"
+      }
+    ],
+    "tests": [
+      {
+        "in": "4\n1 2 3 4\n",
+        "out": "4 3 2 1\n"
+      },
+      {
+        "in": "1\n9\n",
+        "out": "9\n"
+      },
+      {
+        "in": "3\n-1 0 1\n",
+        "out": "1 0 -1\n"
+      },
+      {
+        "in": "2\n-1 -2\n",
+        "out": "-2 -1\n"
+      }
+    ],
+    "answer": "#include <stdio.h>\n\nint main(void)\n{\n    int n, i, a[100], *p;\n    scanf(\"%d\", &n);\n    for (i = 0; i < n; i++) scanf(\"%d\", &a[i]);\n    for (p = a + n - 1; p >= a; p--) {\n        printf(\"%d\", *p);\n        if (p > a) printf(\" \");\n    }\n    printf(\"\\n\");\n    return 0;\n}\n"
+  },
+  {
+    "id": "c11-01",
+    "chapter": "第11章 结构体",
+    "title": "学生成绩排序",
+    "desc": "读入 n 名学生（姓名与分数），按分数从高到低输出，分数相同保持输入顺序。",
+    "inputDesc": "第一行 n（1 ≤ n ≤ 100）；接下来 n 行，每行「姓名 分数」",
+    "outputDesc": "排序后的 n 行，格式「姓名 分数」",
+    "samples": [
+      {
+        "in": "3\ntom 85\namy 92\nbob 78\n",
+        "out": "amy 92\ntom 85\nbob 78\n"
+      }
+    ],
+    "tests": [
+      {
+        "in": "3\ntom 85\namy 92\nbob 78\n",
+        "out": "amy 92\ntom 85\nbob 78\n"
+      },
+      {
+        "in": "2\na 60\nb 60\n",
+        "out": "a 60\nb 60\n"
+      },
+      {
+        "in": "1\nsolo 100\n",
+        "out": "solo 100\n"
+      }
+    ],
+    "answer": "#include <stdio.h>\n\nstruct stu { char name[21]; int score; };\n\nint main(void)\n{\n    int n, i, j;\n    struct stu a[100], t;\n    scanf(\"%d\", &n);\n    for (i = 0; i < n; i++) scanf(\"%s %d\", a[i].name, &a[i].score);\n    for (i = 0; i < n - 1; i++)\n        for (j = 0; j < n - 1 - i; j++)\n            if (a[j].score < a[j + 1].score) { t = a[j]; a[j] = a[j + 1]; a[j + 1] = t; }\n    for (i = 0; i < n; i++) printf(\"%s %d\\n\", a[i].name, a[i].score);\n    return 0;\n}\n"
+  },
+  {
+    "id": "c11-02",
+    "chapter": "第11章 结构体",
+    "title": "平均分与最高分",
+    "desc": "读入 n 名学生成绩，输出平均分（保留一位小数）和最高分学生的姓名；最高分并列时取最先出现的。",
+    "inputDesc": "第一行 n；接下来 n 行，每行「姓名 分数」",
+    "outputDesc": "一行：avg=平均分 top=姓名",
+    "samples": [
+      {
+        "in": "3\ntom 85\namy 92\nbob 78\n",
+        "out": "avg=85.0 top=amy\n"
+      }
+    ],
+    "tests": [
+      {
+        "in": "3\ntom 85\namy 92\nbob 78\n",
+        "out": "avg=85.0 top=amy\n"
+      },
+      {
+        "in": "2\na 90\nb 90\n",
+        "out": "avg=90.0 top=a\n"
+      },
+      {
+        "in": "4\na 60\nb 70\nc 80\nd 91\n",
+        "out": "avg=75.2 top=d\n"
+      }
+    ],
+    "answer": "#include <stdio.h>\n\nstruct stu { char name[21]; int score; };\n\nint main(void)\n{\n    int n, i, sum = 0, best = 0;\n    struct stu a[100];\n    scanf(\"%d\", &n);\n    for (i = 0; i < n; i++) {\n        scanf(\"%s %d\", a[i].name, &a[i].score);\n        sum += a[i].score;\n        if (i == 0 || a[i].score > a[best].score) best = i;\n    }\n    printf(\"avg=%.1f top=%s\\n\", (double)sum / n, a[best].name);\n    return 0;\n}\n"
+  },
+  {
+    "id": "c11-03",
+    "chapter": "第11章 结构体",
+    "title": "按学号查找姓名",
+    "desc": "读入 n 条「学号 姓名」记录，再读入学号，输出对应姓名；找不到输出 not found。",
+    "inputDesc": "第一行 n；接下来 n 行，每行「学号 姓名」；最后一行一个学号",
+    "outputDesc": "姓名，或 not found",
+    "samples": [
+      {
+        "in": "2\n1001 tom\n1002 amy\n1002\n",
+        "out": "amy\n"
+      }
+    ],
+    "tests": [
+      {
+        "in": "2\n1001 tom\n1002 amy\n1002\n",
+        "out": "amy\n"
+      },
+      {
+        "in": "1\n1001 tom\n9999\n",
+        "out": "not found\n"
+      },
+      {
+        "in": "3\n1 a\n2 b\n3 c\n1\n",
+        "out": "a\n"
+      },
+      {
+        "in": "2\n1 a\n2 b\n2\n",
+        "out": "b\n"
+      }
+    ],
+    "answer": "#include <stdio.h>\n#include <string.h>\n\nstruct stu { char id[21]; char name[21]; };\n\nint main(void)\n{\n    int n, i, found = 0;\n    char key[21];\n    struct stu a[100];\n    scanf(\"%d\", &n);\n    for (i = 0; i < n; i++) scanf(\"%s %s\", a[i].id, a[i].name);\n    scanf(\"%s\", key);\n    for (i = 0; i < n; i++)\n        if (strcmp(a[i].id, key) == 0) { printf(\"%s\\n\", a[i].name); found = 1; break; }\n    if (!found) printf(\"not found\\n\");\n    return 0;\n}\n"
+  },
+  {
+    "id": "c12-01",
+    "chapter": "第12章 递归",
+    "title": "递归求阶乘",
+    "desc": "用递归函数求 N!（N 的阶乘）。",
+    "inputDesc": "一个正整数 N（1 ≤ N ≤ 12）",
+    "outputDesc": "N!",
+    "samples": [
+      {
+        "in": "5\n",
+        "out": "120\n"
+      }
+    ],
+    "tests": [
+      {
+        "in": "5\n",
+        "out": "120\n"
+      },
+      {
+        "in": "1\n",
+        "out": "1\n"
+      },
+      {
+        "in": "10\n",
+        "out": "3628800\n"
+      },
+      {
+        "in": "12\n",
+        "out": "479001600\n"
+      }
+    ],
+    "answer": "#include <stdio.h>\n\nlong long fact(int n)\n{\n    if (n <= 1) return 1;\n    return n * fact(n - 1);\n}\n\nint main(void)\n{\n    int n;\n    scanf(\"%d\", &n);\n    printf(\"%lld\\n\", fact(n));\n    return 0;\n}\n"
+  },
+  {
+    "id": "c12-02",
+    "chapter": "第12章 递归",
+    "title": "递归求斐波那契",
+    "desc": "用递归函数求斐波那契数列第 N 项（前两项为 1，1）。",
+    "inputDesc": "一个正整数 N（1 ≤ N ≤ 30）",
+    "outputDesc": "第 N 项",
+    "samples": [
+      {
+        "in": "10\n",
+        "out": "55\n"
+      }
+    ],
+    "tests": [
+      {
+        "in": "10\n",
+        "out": "55\n"
+      },
+      {
+        "in": "1\n",
+        "out": "1\n"
+      },
+      {
+        "in": "2\n",
+        "out": "1\n"
+      },
+      {
+        "in": "20\n",
+        "out": "6765\n"
+      },
+      {
+        "in": "30\n",
+        "out": "832040\n"
+      }
+    ],
+    "answer": "#include <stdio.h>\n\nint fib(int n)\n{\n    if (n <= 2) return 1;\n    return fib(n - 1) + fib(n - 2);\n}\n\nint main(void)\n{\n    int n;\n    scanf(\"%d\", &n);\n    printf(\"%d\\n\", fib(n));\n    return 0;\n}\n"
+  },
+  {
+    "id": "c12-03",
+    "chapter": "第12章 递归",
+    "title": "递归求最大公约数",
+    "desc": "用递归实现欧几里得算法，求两个正整数的最大公约数。",
+    "inputDesc": "一行两个正整数 a b",
+    "outputDesc": "最大公约数",
+    "samples": [
+      {
+        "in": "12 18\n",
+        "out": "6\n"
+      }
+    ],
+    "tests": [
+      {
+        "in": "12 18\n",
+        "out": "6\n"
+      },
+      {
+        "in": "7 13\n",
+        "out": "1\n"
+      },
+      {
+        "in": "100 10\n",
+        "out": "10\n"
+      }
+    ],
+    "answer": "#include <stdio.h>\n\nint gcd(int a, int b)\n{\n    if (b == 0) return a;\n    return gcd(b, a % b);\n}\n\nint main(void)\n{\n    int a, b;\n    scanf(\"%d %d\", &a, &b);\n    printf(\"%d\\n\", gcd(a, b));\n    return 0;\n}\n"
+  },
+  {
+    "id": "c12-04",
+    "chapter": "第12章 递归",
+    "title": "递归求 1 到 N 之和",
+    "desc": "用递归函数求 1+2+…+N。",
+    "inputDesc": "一个正整数 N（1 ≤ N ≤ 1000）",
+    "outputDesc": "和",
+    "samples": [
+      {
+        "in": "100\n",
+        "out": "5050\n"
+      }
+    ],
+    "tests": [
+      {
+        "in": "100\n",
+        "out": "5050\n"
+      },
+      {
+        "in": "1\n",
+        "out": "1\n"
+      },
+      {
+        "in": "10\n",
+        "out": "55\n"
+      }
+    ],
+    "answer": "#include <stdio.h>\n\nint sum_to(int n)\n{\n    if (n <= 1) return 1;\n    return n + sum_to(n - 1);\n}\n\nint main(void)\n{\n    int n;\n    scanf(\"%d\", &n);\n    printf(\"%d\\n\", sum_to(n));\n    return 0;\n}\n"
+  },
   {
     "id": "c13-01",
     "chapter": "第13章 综合循环",
@@ -1195,6 +2356,10 @@ const problems = [
       {
         "in": "255\n",
         "out": "11111111"
+      },
+      {
+        "in": "1073741823\n",
+        "out": "111111111111111111111111111111\n"
       }
     ],
     "answer": "#include <stdio.h>\n\nint main(void)\n{\n    long long n;\n    int bits[64], k = 0, i;\n    scanf(\"%lld\", &n);\n    if (n == 0) { printf(\"0\\n\"); return 0; }\n    while (n > 0) { bits[k++] = (int)(n % 2); n /= 2; }\n    for (i = k - 1; i >= 0; i--) printf(\"%d\", bits[i]);\n    printf(\"\\n\");\n    return 0;\n}"
@@ -1369,6 +2534,10 @@ const problems = [
       {
         "in": "10\n",
         "out": "1023"
+      },
+      {
+        "in": "30\n",
+        "out": "1073741823\n"
       }
     ],
     "answer": "#include <stdio.h>\n\nint main(void)\n{\n    int n, i;\n    long long s = 1;\n    scanf(\"%d\", &n);\n    for (i = 0; i < n; i++) s *= 2;\n    printf(\"%lld\\n\", s - 1);\n    return 0;\n}"
@@ -1684,7 +2853,7 @@ const problems = [
           "a.txt": "abc\n"
         },
         "checkFiles": {
-          "b.txt": "cba"
+          "b.txt": "\ncba"
         }
       }
     ],
@@ -1695,7 +2864,7 @@ const problems = [
           "a.txt": "abc\n"
         },
         "checkFiles": {
-          "b.txt": "cba"
+          "b.txt": "\ncba"
         }
       },
       {
@@ -1812,6 +2981,10 @@ const problems = [
       {
         "in": "1\n7\n",
         "out": "7"
+      },
+      {
+        "in": "4\n1 2 3 4\n5 6 7 8\n9 10 11 12\n13 14 15 16\n",
+        "out": "68\n"
       }
     ],
     "answer": "#include <stdio.h>\n\nint main(void)\n{\n    int n, i, j, a, s = 0;\n    scanf(\"%d\", &n);\n    for (i = 0; i < n; i++)\n        for (j = 0; j < n; j++) {\n            scanf(\"%d\", &a);\n            if (i == j || i + j == n - 1) s += a;\n        }\n    printf(\"%d\\n\", s);\n    return 0;\n}"
@@ -2069,9 +3242,10 @@ const problems = [
       }
     ],
     "answer": "#include <stdio.h>\n#include <string.h>\n\nstruct stu { char id[21]; char name[21]; };\n\nint main(void)\n{\n    int n, i, j;\n    struct stu a[100], t;\n    scanf(\"%d\", &n);\n    for (i = 0; i < n; i++) scanf(\"%s %s\", a[i].id, a[i].name);\n    for (i = 0; i < n - 1; i++)\n        for (j = 0; j < n - 1 - i; j++)\n            if (strcmp(a[j].id, a[j + 1].id) > 0) { t = a[j]; a[j] = a[j + 1]; a[j + 1] = t; }\n    for (i = 0; i < n; i++) printf(\"%s %s\\n\", a[i].id, a[i].name);\n    return 0;\n}"
-  },
+  }
 ];
 
+// 对外只给题面（不含答案与隐藏用例）
 function publicList() {
   return problems.map((p) => ({
     id: p.id, chapter: p.chapter, title: p.title, desc: p.desc,

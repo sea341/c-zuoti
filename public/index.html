@@ -9,7 +9,12 @@
 <body>
 <header class="top">
   <div class="brand">C 语言练习器 <span class="sub">本地判题 · 边写边跑</span></div>
-  <div class="progress"><span id="stat">通过 0 / 0</span></div>
+  <div class="progress">
+    <span id="stat">通过 0 / 0</span>
+    <button id="export" class="mini" title="把进度和代码导出成 JSON 文件">导出</button>
+    <button id="import" class="mini" title="从 JSON 文件恢复进度和代码">导入</button>
+    <input id="import-file" type="file" accept=".json" hidden>
+  </div>
 </header>
 
 <main class="layout">
