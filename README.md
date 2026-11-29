@@ -1,6 +1,6 @@
 # C 语言练习器 · C Practice
 
-[![selftest](https://github.com/sea341/c-practice/actions/workflows/selftest.yml/badge.svg)](https://github.com/sea341/c-practice/actions/workflows/selftest.yml)
+[![selftest](https://github.com/sea341/c-zuoti/actions/workflows/selftest.yml/badge.svg)](https://github.com/sea341/c-zuoti/actions/workflows/selftest.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![Node.js](https://img.shields.io/badge/Node.js-18%2B-brightgreen.svg)](https://nodejs.org/)
 
@@ -34,8 +34,8 @@ No server, no account, no network. Your code never leaves your machine.
 **要求 · Requirements:** Node.js 18+ 和 gcc（Windows 可用 MinGW-w64）。
 
 ```bash
-git clone https://github.com/sea341/c-practice.git
-cd c-practice
+git clone https://github.com/sea341/c-zuoti.git
+cd c-zuoti
 node server.js
 ```
 
