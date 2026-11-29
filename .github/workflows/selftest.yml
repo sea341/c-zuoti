@@ -14,5 +14,7 @@ jobs:
           node-version: '20'
       - name: Check gcc
         run: gcc --version
-      - name: Run problem self-test
+      - name: Problem self-test
         run: node selftest.js
+      - name: Diagnosis rules
+        run: node test-diagnose.js
