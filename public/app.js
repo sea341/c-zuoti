@@ -126,9 +126,24 @@
     const ok = data.status === 'AC';
 
     if (data.status === 'CE') {
-      box.innerHTML = `<div class="result-head bad">编译错误</div>
-        <pre class="compile-error">${esc(data.message || '')}</pre>`;
-      $('status').textContent = '看看报错的行号，先改语法';
+      const src = $('editor').value.split('\n');
+      const errs = (data.errors || []).filter((e) => e.level === 'error' || e.level === 'fatal error');
+      const list = (errs.length ? errs : (data.errors || [])).map((e) => {
+        const codeLine = src[e.line - 1] || '';
+        const pad = ' '.repeat(Math.max(0, (e.col || 1) - 1));
+        const gutter = String(e.line).length;
+        const snippet = codeLine
+          ? '<pre>' + e.line + ' | ' + esc(codeLine) + '\n' +
+            ' '.repeat(gutter) + ' | ' + esc(pad) + '^</pre>'
+          : '';
+        return '<div class="case bad"><b>第 ' + e.line + ' 行' +
+          (e.col ? ' 第 ' + e.col + ' 列' : '') + '</b>：' + esc(e.message) + snippet + '</div>';
+      }).join('');
+      box.innerHTML = '<div class="result-head bad">编译错误' +
+        (errs.length ? '（' + errs.length + ' 处）' : '') + '</div>' + list +
+        '<details><summary style="padding:10px 16px;cursor:pointer;color:#66707d">查看 gcc 原始输出</summary>' +
+        '<pre class="compile-error">' + esc(data.message || '') + '</pre></details>';
+      $('status').textContent = errs.length ? '先改第 ' + errs[0].line + ' 行的语法' : '先改语法，再看行号';
       return;
     }
 
@@ -144,6 +159,11 @@
       }
       parts.push(`<pre>期望：\n${esc(r.expected)}</pre>`);
       parts.push(`<pre>实际：\n${esc(r.actual || '(无输出)')}</pre>`);
+      if (r.firstDiff) {
+        parts.push('<pre>第一处不同在第 ' + r.firstDiff.line + ' 行\n' +
+          '期望：' + esc(r.firstDiff.expected) + '\n' +
+          '实际：' + esc(r.firstDiff.actual) + '</pre>');
+      }
       if (r.stderr) parts.push(`<pre>错误输出：\n${esc(r.stderr)}</pre>`);
       return head + parts.join('') + '</div>';
     }).join('');

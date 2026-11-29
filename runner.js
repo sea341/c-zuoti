@@ -26,6 +26,39 @@ function normalize(text) {
     .trim();
 }
 
+// 解析 gcc 报错：文件名:行:列: 级别: 信息
+function parseGccErrors(stderr) {
+  const out = [];
+  const re = /^(.*?):(\d+):(\d+):\s*(fatal error|error|warning|note):\s*(.*)$/;
+  for (const line of String(stderr || '').split('\n')) {
+    const m = line.match(re);
+    if (!m) continue;
+    out.push({
+      file: m[1], line: Number(m[2]), col: Number(m[3]),
+      level: m[4], message: m[5].trim(),
+    });
+  }
+  return out;
+}
+
+// 对比期望输出与实际输出，找出第一处不同的行
+function firstDiff(expected, actual) {
+  const a = normalize(expected).split('\n');
+  const b = normalize(actual).split('\n');
+  const n = Math.max(a.length, b.length);
+  for (let i = 0; i < n; i++) {
+    if ((a[i] === undefined ? '' : a[i]) !== (b[i] === undefined ? '' : b[i])) {
+      return {
+        line: i + 1,
+        expected: a[i] === undefined ? '(没有这一行)' : a[i],
+        actual: b[i] === undefined ? '(没有这一行)' : b[i],
+        expectedLines: a.length, actualLines: b.length,
+      };
+    }
+  }
+  return null;
+}
+
 function compile(code) {
   ensureDir(WORK);
   const stamp = Date.now() + '_' + Math.random().toString(36).slice(2, 8);
@@ -42,7 +75,8 @@ function compile(code) {
   if (!ok) {
     try { fs.unlinkSync(cFile); } catch {}
     try { fs.unlinkSync(exeFile); } catch {}
-    return { ok: false, stage: 'compile', message: stderr || '编译失败（未产生可执行文件）' };
+    return { ok: false, stage: 'compile', message: stderr || '编译失败（未产生可执行文件）',
+             errors: parseGccErrors(stderr) };
   }
   return { ok: true, exe: exeFile, cFile, message: stderr };
 }
@@ -84,7 +118,7 @@ function runOnce(exe, input, cwd, timeoutMs = 4000) {
 // 判题：编译一次，逐用例运行（每个用例独立工作目录，支持文件读写）
 async function judge(code, tests) {
   const compiled = compile(code);
-  if (!compiled.ok) return { status: 'CE', message: compiled.message, results: [] };
+  if (!compiled.ok) return { status: 'CE', message: compiled.message, errors: compiled.errors || [], results: [] };
 
   const results = [];
   let status = 'AC';
@@ -123,6 +157,7 @@ async function judge(code, tests) {
 
       const stdoutOk = t.out == null ? true : normalize(run.stdout) === normalize(t.out);
       const ok = stdoutOk && fileOk && run.code === 0;
+      const diff = (!ok && t.out != null && run.code === 0) ? firstDiff(t.out, run.stdout) : null;
       results.push({
         index: i + 1, ok,
         reason: ok ? 'AC' : (run.code !== 0 ? 'RE' : 'WA'),
@@ -131,6 +166,7 @@ async function judge(code, tests) {
         actual: t.out != null ? run.stdout : JSON.stringify(fileActual),
         checkFiles: t.checkFiles || null,
         fileActual: t.checkFiles ? fileActual : null,
+        firstDiff: diff,
         stderr: run.stderr,
       });
       if (!ok && status === 'AC') status = run.code !== 0 ? 'RE' : 'WA';
@@ -143,4 +179,4 @@ async function judge(code, tests) {
   return { status, results, message: compiled.message };
 }
 
-module.exports = { judge, compile, normalize, GCC };
+module.exports = { judge, compile, normalize, parseGccErrors, firstDiff, GCC };

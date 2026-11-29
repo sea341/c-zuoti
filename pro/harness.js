@@ -67,11 +67,22 @@ function runOnce(exe, input, cwd) {
       actual = JSON.stringify(got);
     }
     if (r.code !== 0) ok = false;
+    let diff = null;
+    if (!ok && t.out != null && r.code === 0 && norm(r.stdout) !== norm(t.out)) {
+      const a = norm(t.out).split('\n');
+      const b = norm(r.stdout).split('\n');
+      const n = Math.max(a.length, b.length);
+      for (let k = 0; k < n; k++) {
+        const ea = a[k] === undefined ? '(没有这一行)' : a[k];
+        const eb = b[k] === undefined ? '(没有这一行)' : b[k];
+        if (ea !== eb) { diff = { line: k + 1, expected: ea, actual: eb }; break; }
+      }
+    }
     results.push({
       index: i + 1, ok, reason: ok ? 'AC' : (r.code !== 0 ? 'RE' : 'WA'),
       input: t.in, files: t.files || null,
       expected: t.out != null ? t.out : JSON.stringify(t.checkFiles || {}),
-      actual, stderr: r.stderr,
+      actual, firstDiff: diff, stderr: r.stderr,
     });
     if (!ok && status === 'AC') status = r.code !== 0 ? 'RE' : 'WA';
   }

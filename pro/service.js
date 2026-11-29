@@ -6,7 +6,7 @@ const fs = require('fs');
 const os = require('os');
 const path = require('path');
 const { spawn, spawnSync } = require('child_process');
-const { judge } = require('../runner');
+const { judge, parseGccErrors } = require('../runner');
 const { publicList, getProblem } = require('../problems');
 
 const PORT = Number(process.env.PORT || 8890);
@@ -62,7 +62,10 @@ function runDocker(problem, code) {
     child.on('close', () => {
       try { fs.rmSync(dir, { recursive: true, force: true }); } catch {}
       try { resolve(JSON.parse(out)); }
-      catch { resolve({ status: 'CE', message: err || out || 'sandbox error', results: [] }); }
+      catch {
+        resolve({ status: 'CE', message: err || out || 'sandbox error',
+                  errors: parseGccErrors(err || out || ''), results: [] });
+      }
     });
   });
 }
