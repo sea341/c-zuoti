@@ -5,9 +5,10 @@ const fs = require('fs');
 const os = require('os');
 const path = require('path');
 
-const GCC = process.env.C_GCC || (process.platform === 'win32'
-  ? 'D:\\sdk\\mingw64\\bin\\gcc.exe'
-  : 'gcc');
+// 编译器路径：优先 C_GCC 环境变量；Windows 上如果装了本机 MinGW 就用它，否则用 PATH 里的 gcc
+const WIN_GCC = 'D:\\sdk\\mingw64\\bin\\gcc.exe';
+const GCC = process.env.C_GCC
+  || (process.platform === 'win32' && fs.existsSync(WIN_GCC) ? WIN_GCC : 'gcc');
 const WORK = path.join(os.tmpdir(), 'c-practice-runner');
 
 function ensureDir(p) {
