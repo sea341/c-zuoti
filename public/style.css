@@ -98,6 +98,23 @@ button.ghost { color: var(--muted); }
 .case { border-top: 1px solid var(--line); padding: 10px 16px; font-size: 13px; }
 .case.ok { color: var(--ok); }
 .case.bad { color: var(--bad); }
+
+/* 答案对比：期望 / 你的输出 两列对齐 */
+.case-title { padding: 2px 0 8px; font-weight: 700; color: var(--bad); font-size: 13.5px; }
+.diff-input { background: #f5f7fa; border-radius: 8px; padding: 8px 10px; margin: 0 0 10px;
+  white-space: pre-wrap; font-family: Consolas, "Courier New", monospace; font-size: 12.5px;
+  color: #33404f; max-height: 160px; overflow: auto; }
+.diff-head { display: grid; grid-template-columns: 32px 1fr 1fr; gap: 8px;
+  font-size: 11.5px; color: var(--muted); padding: 4px 0; border-bottom: 1px solid var(--line); }
+.diff { font-family: Consolas, "Cascadia Mono", "Courier New", monospace; font-size: 12.5px; }
+.diff-row { display: grid; grid-template-columns: 32px 1fr 1fr; gap: 8px;
+  padding: 3px 0; border-bottom: 1px dashed #eef1f5; }
+.diff-row .ln { color: #b6bfca; font-size: 11px; text-align: right; }
+.diff-row .cell { white-space: pre-wrap; word-break: break-all; color: #33404f; }
+.diff-bad { background: #fdecec; }
+.diff-bad .cell { color: #a11212; font-weight: 600; }
+.diff-more { font-size: 12px; color: var(--muted); padding: 6px 0; }
+.absent { color: #b6bfca; font-style: italic; font-weight: 400; }
 .case pre { background: #f5f7fa; border-radius: 8px; padding: 8px 10px; margin: 6px 0 0; white-space: pre-wrap; font-family: Consolas, monospace; font-size: 12.5px; color: #33404f; }
 .compile-error { padding: 12px 16px; background: #0f1720; color: #ffb4b4; font-family: Consolas, monospace; font-size: 12.5px; white-space: pre-wrap; margin: 0; }
 

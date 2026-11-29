@@ -148,34 +148,73 @@
     }
 
     const cases = (data.results || []).map((r) => {
-      const head = `<div class="case ${r.ok ? 'ok' : 'bad'}">用例 ${r.index}：${r.ok ? '通过' : (names[r.reason] || '未通过')}`;
-      if (r.ok) return head + '</div>';
-      const parts = [];
-      if (r.files) {
-        const text = Object.entries(r.files).map(([n, c]) => `${n}:\n${c}`).join('\n\n');
-        parts.push(`<pre>程序读到的文件：\n${esc(text)}</pre>`);
-      } else if (r.input) {
-        parts.push(`<pre>输入：\n${esc(r.input)}</pre>`);
-      }
-      parts.push(`<pre>期望：\n${esc(r.expected)}</pre>`);
-      parts.push(`<pre>实际：\n${esc(r.actual || '(无输出)')}</pre>`);
-      if (r.firstDiff) {
-        parts.push('<pre>第一处不同在第 ' + r.firstDiff.line + ' 行\n' +
-          '期望：' + esc(r.firstDiff.expected) + '\n' +
-          '实际：' + esc(r.firstDiff.actual) + '</pre>');
-      }
-      if (r.stderr) parts.push(`<pre>错误输出：\n${esc(r.stderr)}</pre>`);
-      return head + parts.join('') + '</div>';
+      if (r.ok) return '<div class="case ok">用例 ' + r.index + '：通过</div>';
+      return renderFail(r, data.results.length);
     }).join('');
 
     box.innerHTML = `<div class="result-head ${ok ? 'ok' : 'bad'}">${names[data.status] || data.status}</div>${cases}`;
-    $('status').textContent = ok ? '做得好，下一题 👍' : '对照用例看看差在哪';
+    $('status').textContent = ok ? '做得好，下一题 👍' : '看下面的对比，差在哪一行';
 
     if (ok && !passed.includes(current.id)) {
       passed.push(current.id);
       save();
       renderList();
     }
+  }
+
+  // 把输出拆成行；末尾空行忽略
+  function toLines(text) {
+    const t = String(text == null ? '' : text).replace(/\r\n/g, '\n').replace(/\n+$/, '');
+    return t === '' ? [] : t.split('\n');
+  }
+
+  // 一句话结论：最常见的错误直接说破
+  function verdict(r) {
+    const exp = toLines(r.expected);
+    const got = toLines(r.actual);
+    if (!got.length && exp.length) return '程序没有任何输出，期望输出 ' + exp.length + ' 行';
+    if (!exp.length && got.length) return '不该有输出，但程序输出了 ' + got.length + ' 行';
+    if (exp.length !== got.length) return '行数不对：期望 ' + exp.length + ' 行，实际 ' + got.length + ' 行';
+    if (r.firstDiff) return '第 ' + r.firstDiff.line + ' 行不同';
+    return '输出与期望不一致';
+  }
+
+  function renderFail(r, total) {
+    const exp = toLines(r.expected);
+    const got = toLines(r.actual);
+    const n = Math.max(exp.length, got.length);
+    const LIMIT = 12;
+    const rows = [];
+    for (let i = 0; i < Math.min(n, LIMIT); i++) {
+      const a = exp[i];
+      const b = got[i];
+      const same = a === b;
+      rows.push('<div class="diff-row' + (same ? '' : ' diff-bad') + '">' +
+        '<span class="ln">' + (i + 1) + '</span>' +
+        '<span class="cell">' + escapeCell(a) + '</span>' +
+        '<span class="cell">' + escapeCell(b) + '</span>' +
+        '</div>');
+    }
+    const more = n > LIMIT ? '<div class="diff-more">后面还有 ' + (n - LIMIT) + ' 行未显示</div>' : '';
+
+    const inputBlock = (r.files && Object.keys(r.files).length)
+      ? '<pre class="diff-input">' + esc(Object.entries(r.files).map(([k, v]) => k + ':\n' + v).join('\n\n')) + '</pre>'
+      : (r.input ? '<pre class="diff-input">输入：\n' + esc(r.input) + '</pre>' : '');
+
+    const head = '<div class="case bad">' +
+      '<div class="case-title">用例 ' + r.index + ' / ' + total + '：' + verdict(r) + '</div>' +
+      inputBlock +
+      '<div class="diff-head"><span class="ln"></span><span>期望输出</span><span>你的输出</span></div>' +
+      '<div class="diff">' + rows.join('') + '</div>' + more +
+      (r.stderr ? '<pre class="diff-input">程序错误输出：\n' + esc(r.stderr) + '</pre>' : '') +
+      '</div>';
+    return head;
+  }
+
+  function escapeCell(v) {
+    if (v === undefined) return '<i class="absent">（没有这一行）</i>';
+    if (v === '') return '<i class="absent">（空）</i>';
+    return esc(v.replace(/ /g, '\u00a0'));
   }
 
   $('answer').onclick = async () => {
