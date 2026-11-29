@@ -60,6 +60,30 @@ PORT=9000 node server.js   # Linux / macOS
 
 ---
 
+## 在线判题后端（可选）· Optional judge backend
+
+`pro/` 目录里有一套后端服务：把代码 POST 过去，在**一次性容器**里编译运行并返回结果。
+`pro/` contains a backend: POST your code, it compiles and runs inside a throwaway container.
+
+| 模式 | 说明 | 能否对公网 |
+|---|---|---|
+| `MODE=bare` | 本机直接跑，只用于调试 | ❌ |
+| `MODE=docker` | 每次提交一个容器，断网 + 限制内存/CPU/PID | ✅ |
+
+```bash
+cd pro
+docker build -t c-practice-judge:latest .
+MODE=docker PORT=8890 node service.js
+```
+
+前端接入：`http://你的地址:8907/?api=http://你的地址:8890`
+
+详细部署步骤、接口说明与**上线前安全清单**见 [pro/README.md](pro/README.md)。
+
+> ⚠️ 后端会执行别人提交的 C 代码。没有沙箱就不要对公网开放。
+
+---
+
 ## 题目章节 · Chapters
 
 共 **102 题 / 20 章**，从最基础的输入输出一直练到文件、指针、结构体与递归。

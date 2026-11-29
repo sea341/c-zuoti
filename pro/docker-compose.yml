@@ -1,0 +1,16 @@
+services:
+  judge:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: c-practice-judge:latest
+    container_name: c-practice-judge
+    restart: unless-stopped
+    ports:
+      - "8890:8890"
+    environment:
+      MODE: docker
+      CONCURRENCY: "2"
+      RATE_LIMIT: "30"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock

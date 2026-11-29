@@ -1,6 +1,7 @@
 (() => {
   const $ = (id) => document.getElementById(id);
   const KEY = 'c-practice-progress-v1';
+  const API = new URLSearchParams(location.search).get('api') || '';
   const CODE_KEY = (id) => 'c-practice-code-' + id;
 
   let problems = [];
@@ -104,7 +105,7 @@
     $('answer-box').classList.add('hidden');
 
     try {
-      const res = await fetch('/api/judge', {
+      const res = await fetch(API + '/api/judge', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ id: current.id, code }),
@@ -161,7 +162,7 @@
     if (!current) return;
     const box = $('answer-box');
     if (!box.classList.contains('hidden')) { box.classList.add('hidden'); return; }
-    const res = await fetch('/api/answer', {
+    const res = await fetch(API + '/api/answer', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ id: current.id }),
@@ -176,7 +177,7 @@
     if (current) localStorage.setItem(CODE_KEY(current.id), TEMPLATE);
   };
 
-  fetch('/api/problems')
+  fetch(API + '/api/problems')
     .then((r) => r.json())
     .then((data) => {
       problems = data.list || [];
