@@ -1,5 +1,9 @@
 # C 语言练习器 · C Practice
 
+[![selftest](https://github.com/sea341/c-practice/actions/workflows/selftest.yml/badge.svg)](https://github.com/sea341/c-practice/actions/workflows/selftest.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Node.js](https://img.shields.io/badge/Node.js-18%2B-brightgreen.svg)](https://nodejs.org/)
+
 > 一个在本地跑的 C 语言刷题器：内置题库，写完点一下，真的用 gcc 编译运行、逐用例判对错。
 > A local C practice tool: built-in problems, real gcc compile-and-run, per-test-case judging.
 
