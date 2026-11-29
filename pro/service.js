@@ -49,9 +49,21 @@ function runDocker(problem, code) {
     const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'judge-'));
     fs.writeFileSync(path.join(dir, 'main.c'), code, 'utf8');
     fs.writeFileSync(path.join(dir, 'tests.json'), JSON.stringify(problem.tests), 'utf8');
+    // 容器内以非 root 运行（uid 1000），所以挂载目录要放宽权限
+    try {
+      fs.chmodSync(path.join(dir, 'main.c'), 0o666);
+      fs.chmodSync(path.join(dir, 'tests.json'), 0o666);
+      fs.chmodSync(dir, 0o777);
+    } catch (e) { /* Windows 上 chmod 无效，忽略 */ }
     const args = [
-      'run', '--rm', '--network', 'none',
-      '--memory', '256m', '--cpus', '0.5', '--pids-limit', '128',
+      'run', '--rm',
+      '--network', 'none',
+      '--memory', '256m', '--memory-swap', '256m',
+      '--cpus', '0.5', '--pids-limit', '64',
+      '--read-only', '--tmpfs', '/tmp:rw,size=32m',
+      '--cap-drop', 'ALL',
+      '--security-opt', 'no-new-privileges',
+      '--user', '1000:1000',
       '-v', `${dir}:/work`, '-w', '/work', IMAGE,
       'sh', '-c', 'gcc -std=c11 -O2 -o prog main.c && node /opt/harness.js',
     ];

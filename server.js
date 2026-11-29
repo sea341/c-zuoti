@@ -33,6 +33,15 @@ const server = http.createServer(async (req, res) => {
   const url = new URL(req.url, `http://127.0.0.1:${PORT}`);
   const p = url.pathname;
 
+  // 防跨站请求：只接受本机页面发来的请求，防止恶意网页让本机编译运行任意代码
+  const origin = req.headers.origin;
+  const host = req.headers.host || '';
+  const allowedHost = /^(127\.0\.0\.1|localhost)(:\d+)?$/.test(host);
+  const allowedOrigin = !origin || /^http:\/\/(127\.0\.0\.1|localhost)(:\d+)?$/.test(origin);
+  if (!allowedHost || !allowedOrigin) {
+    return sendJson(res, 403, { error: '只接受本机页面请求' });
+  }
+
   try {
     if (req.method === 'GET' && (p === '/' || p === '/index.html')) {
       const file = path.join(PUBLIC, 'index.html');
@@ -51,6 +60,11 @@ const server = http.createServer(async (req, res) => {
       return sendJson(res, 200, { list: publicList() });
     }
     if (req.method === 'POST' && p === '/api/judge') {
+      // 必须是 JSON 请求：简单跨站请求（text/plain）会被这里挡住
+      const ctype = String(req.headers['content-type'] || '');
+      if (!ctype.includes('application/json')) {
+        return sendJson(res, 415, { error: '需要 Content-Type: application/json' });
+      }
       const body = JSON.parse(await readBody(req) || '{}');
       const problem = getProblem(body.id);
       if (!problem) return sendJson(res, 404, { error: '题目不存在' });
