@@ -62,6 +62,9 @@ function runOnce(exe, input, cwd, timeoutMs = 4000) {
 
     child.stdout.on('data', (d) => { out = Buffer.concat([out, d]); });
     child.stderr.on('data', (d) => { err = Buffer.concat([err, d]); });
+    // 程序不读 stdin 时会立刻关闭管道，写入可能触发 EPIPE；
+    // 不监听 error 会让 Node 抛出未捕获异常（Linux 上必现），这里吞掉即可。
+    child.stdin.on('error', () => {});
     child.on('error', (e) => {
       if (finished) return;
       finished = true;
