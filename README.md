@@ -18,7 +18,7 @@ No server, no account, no network. Your code never leaves your machine.
 
 | 中文 | English |
 |---|---|
-| 102 道题，20 个章节，从顺序结构到指针、结构体与递归 | 102 problems across 20 chapters, from basics to pointers, structs and recursion |
+| 108 道题，20 个章节，从顺序结构到指针、结构体与递归 | 108 problems across 20 chapters, from basics to pointers, structs and recursion |
 | 真实编译运行（gcc），不是字符串比对 | Real compile and run, not string matching |
 | 支持文件读写题：判题器准备 `a.txt`，再检查 `out.txt` | File-I/O problems: the judge creates `a.txt` and checks `out.txt` |
 | 逐用例显示「期望 / 实际」 | Shows expected vs. actual for every test case |
@@ -107,7 +107,7 @@ MODE=docker PORT=8890 node service.js
 
 ## 题目章节 · Chapters
 
-共 **102 题 / 20 章**，从最基础的输入输出一直练到文件、指针、结构体与递归。
+共 **108 题 / 20 章**，从最基础的输入输出一直练到文件、指针、结构体与递归。
 
 | 章节 | 题数 | 内容 |
 |---|---|---|
@@ -119,12 +119,12 @@ MODE=docker PORT=8890 node service.js
 | 6 字符串 | 4 | 长度、字符统计、反转、回文 |
 | 7 嵌套循环 | 5 | 乘法表、直角三角形、数字三角、素数个数 |
 | 8 文件读写 | 6 | 读文件求和/求最大、字符统计、写文件、复制文件 |
-| 9 二维数组 | 4 | 矩阵转置、行和、最大值位置、杨辉三角 |
+| 9 二维数组 | 7 | 矩阵转置、行和、最大值位置、杨辉三角、行最小值、三角矩阵、大于平均值个数 |
 | 10 指针 | 4 | 指针遍历、指针交换、指针求长度、指针逆序 |
 | 11 结构体 | 3 | 成绩排序、平均分与最高分、按学号查找 |
 | 12 递归 | 4 | 阶乘、斐波那契、最大公约数、求和 |
 | 13 综合循环 | 8 | 水仙花数、完数、质因数分解、逆序整数、回文数 |
-| 14 字符串进阶 | 7 | 大小写互换、单词统计、删除字符、替换、拼接、元音、首字母大写 |
+| 14 字符串进阶 | 10 | 大小写互换、单词统计、删除字符、替换、拼接、元音、首字母大写、数字字符串转整数、四类字符统计、正序接逆序 |
 | 15 排序与查找 | 7 | 选择排序、插入排序、二分查找、第二大、计数、降序、删除最大值 |
 | 16 进制与位运算 | 6 | 十进制↔二进制、十六进制、八进制、1 的个数、2 的幂 |
 | 17 递归与数学 | 7 | 汉诺塔步数、阶乘和、递归逆序、递归幂、平方根、完全平方、素数对 |
@@ -171,7 +171,7 @@ For file-I/O problems use `files` and `checkFiles`:
 Restart afterwards — no frontend change needed. After adding problems, run the self-test:
 
 ```bash
-node selftest.js     # 期望输出 102/102 或更多 / expect 102/102 or more
+node selftest.js     # 期望输出 108/108 或更多 / expect 102/102 or more
 ```
 
 `selftest.js` 会用每题的参考答案跑一遍全部用例，防止题目或答案写错。

@@ -3242,6 +3242,184 @@ const problems = [
       }
     ],
     "answer": "#include <stdio.h>\n#include <string.h>\n\nstruct stu { char id[21]; char name[21]; };\n\nint main(void)\n{\n    int n, i, j;\n    struct stu a[100], t;\n    scanf(\"%d\", &n);\n    for (i = 0; i < n; i++) scanf(\"%s %s\", a[i].id, a[i].name);\n    for (i = 0; i < n - 1; i++)\n        for (j = 0; j < n - 1 - i; j++)\n            if (strcmp(a[j].id, a[j + 1].id) > 0) { t = a[j]; a[j] = a[j + 1]; a[j + 1] = t; }\n    for (i = 0; i < n; i++) printf(\"%s %s\\n\", a[i].id, a[i].name);\n    return 0;\n}"
+  },
+  {
+    "id": "c9-05",
+    "chapter": "第9章 二维数组",
+    "title": "矩阵每行的最小值",
+    "desc": "读入一个 3 行 4 列的整数矩阵，输出每一行的最小值及其所在列（列号从 1 开始，若有并列最小值取第一次出现的列）。",
+    "inputDesc": "3 行，每行 4 个整数（-100 ≤ 整数 ≤ 100）",
+    "outputDesc": "3 行，每行格式：min=最小值,col=列号",
+    "samples": [
+      {
+        "in": "1 2 3 4\n5 0 6 7\n9 8 -1 2\n",
+        "out": "min=1,col=1\nmin=0,col=2\nmin=-1,col=3"
+      }
+    ],
+    "tests": [
+      {
+        "in": "1 2 3 4\n5 0 6 7\n9 8 -1 2\n",
+        "out": "min=1,col=1\nmin=0,col=2\nmin=-1,col=3"
+      },
+      {
+        "in": "5 5 2 2\n0 0 0 0\n7 3 7 3\n",
+        "out": "min=2,col=3\nmin=0,col=1\nmin=3,col=2"
+      },
+      {
+        "in": "-1 -2 -3 -4\n-5 -6 -7 -8\n1 1 1 1\n",
+        "out": "min=-4,col=4\nmin=-8,col=4\nmin=1,col=1"
+      }
+    ],
+    "answer": "#include <stdio.h>\n\nint main(void)\n{\n    int a[3][4], i, j, k;\n    for (i = 0; i < 3; i++)\n        for (j = 0; j < 4; j++)\n            scanf(\"%d\", &a[i][j]);\n    for (i = 0; i < 3; i++) {\n        k = 0;\n        for (j = 1; j < 4; j++)\n            if (a[i][j] < a[i][k]) k = j;\n        printf(\"min=%d,col=%d\\n\", a[i][k], k + 1);\n    }\n    return 0;\n}"
+  },
+  {
+    "id": "c9-06",
+    "chapter": "第9章 二维数组",
+    "title": "下三角置 1 上三角递增",
+    "desc": "读入 n（3 ≤ n ≤ 9），生成 n×n 矩阵：下三角（含对角线）元素为 1，上三角元素按行优先依次填 2, 3, 4, …，每个数占 4 列。",
+    "inputDesc": "一个整数 n（3 ≤ n ≤ 9）",
+    "outputDesc": "n 行，每行 n 个整数，每个占 4 列",
+    "samples": [
+      {
+        "in": "5\n",
+        "out": "   1   2   3   4   5\n   1   1   6   7   8\n   1   1   1   9  10\n   1   1   1   1  11\n   1   1   1   1   1"
+      }
+    ],
+    "tests": [
+      {
+        "in": "5\n",
+        "out": "   1   2   3   4   5\n   1   1   6   7   8\n   1   1   1   9  10\n   1   1   1   1  11\n   1   1   1   1   1"
+      },
+      {
+        "in": "3\n",
+        "out": "   1   2   3\n   1   1   4\n   1   1   1"
+      },
+      {
+        "in": "9\n",
+        "out": "   1   2   3   4   5   6   7   8   9\n   1   1  10  11  12  13  14  15  16\n   1   1   1  17  18  19  20  21  22\n   1   1   1   1  23  24  25  26  27\n   1   1   1   1   1  28  29  30  31\n   1   1   1   1   1   1  32  33  34\n   1   1   1   1   1   1   1  35  36\n   1   1   1   1   1   1   1   1  37\n   1   1   1   1   1   1   1   1   1"
+      }
+    ],
+    "answer": "#include <stdio.h>\n\nint main(void)\n{\n    int n, i, j, k, a[9][9];\n    scanf(\"%d\", &n);\n    k = 2;\n    for (i = 0; i < n; i++)\n        for (j = 0; j < n; j++) {\n            if (i >= j) a[i][j] = 1;\n            else a[i][j] = k++;\n        }\n    for (i = 0; i < n; i++) {\n        for (j = 0; j < n; j++)\n            printf(\"%4d\", a[i][j]);\n        printf(\"\\n\");\n    }\n    return 0;\n}"
+  },
+  {
+    "id": "c9-07",
+    "chapter": "第9章 二维数组",
+    "title": "大于平均值的元素个数",
+    "desc": "读入一个 3 行 4 列的整数矩阵，求所有元素的平均值，统计有多少个元素严格大于平均值。",
+    "inputDesc": "3 行，每行 4 个整数（-1000 ≤ 整数 ≤ 1000）",
+    "outputDesc": "一个整数：严格大于平均值的元素个数",
+    "samples": [
+      {
+        "in": "1 2 3 4\n5 6 7 8\n9 10 11 12\n",
+        "out": "6"
+      }
+    ],
+    "tests": [
+      {
+        "in": "1 2 3 4\n5 6 7 8\n9 10 11 12\n",
+        "out": "6"
+      },
+      {
+        "in": "5 5 5 5\n5 5 5 5\n5 5 5 5\n",
+        "out": "0"
+      },
+      {
+        "in": "-1 -2 -3 -4\n-5 -6 -7 -8\n1 1 1 1\n",
+        "out": "6"
+      }
+    ],
+    "answer": "#include <stdio.h>\n\nint main(void)\n{\n    int a[3][4], i, j, cnt = 0;\n    double sum = 0.0, avg;\n    for (i = 0; i < 3; i++)\n        for (j = 0; j < 4; j++) {\n            scanf(\"%d\", &a[i][j]);\n            sum += a[i][j];\n        }\n    avg = sum / 12.0;\n    for (i = 0; i < 3; i++)\n        for (j = 0; j < 4; j++)\n            if (a[i][j] > avg) cnt++;\n    printf(\"%d\\n\", cnt);\n    return 0;\n}"
+  },
+  {
+    "id": "c14-08",
+    "chapter": "第14章 字符串进阶",
+    "title": "数字字符串转整数",
+    "desc": "读入一个只由数字字符组成的字符串（长度小于 9，可能含前导 0），把它转换成一个十进制整数输出（不输出前导 0）。",
+    "inputDesc": "一个数字字符串（长度 1~8）",
+    "outputDesc": "转换后的整数",
+    "samples": [
+      {
+        "in": "12345\n",
+        "out": "12345"
+      }
+    ],
+    "tests": [
+      {
+        "in": "12345\n",
+        "out": "12345"
+      },
+      {
+        "in": "0007\n",
+        "out": "7"
+      },
+      {
+        "in": "0\n",
+        "out": "0"
+      },
+      {
+        "in": "98765432\n",
+        "out": "98765432"
+      }
+    ],
+    "answer": "#include <stdio.h>\n\nint main(void)\n{\n    char s[16];\n    int i;\n    long n = 0;\n    scanf(\"%s\", s);\n    for (i = 0; s[i] != '\\0'; i++)\n        n = n * 10 + (s[i] - '0');\n    printf(\"%ld\\n\", n);\n    return 0;\n}"
+  },
+  {
+    "id": "c14-09",
+    "chapter": "第14章 字符串进阶",
+    "title": "统计四类字符个数",
+    "desc": "读入一行字符串（长度小于 128，可含空格），分别统计大写字母、小写字母、数字字符和其他字符的个数（空格算「其他」），按格式输出。",
+    "inputDesc": "一行字符串（可含空格）",
+    "outputDesc": "一行：upper=大写个数,lower=小写个数,digit=数字个数,other=其他个数",
+    "samples": [
+      {
+        "in": "Hello World 123!\n",
+        "out": "upper=2,lower=8,digit=3,other=3"
+      }
+    ],
+    "tests": [
+      {
+        "in": "Hello World 123!\n",
+        "out": "upper=2,lower=8,digit=3,other=3"
+      },
+      {
+        "in": "ABC xyz 789 ?\n",
+        "out": "upper=3,lower=3,digit=3,other=4"
+      },
+      {
+        "in": "!!!\n",
+        "out": "upper=0,lower=0,digit=0,other=3"
+      }
+    ],
+    "answer": "#include <stdio.h>\n\nint main(void)\n{\n    char s[128];\n    int i, up = 0, lo = 0, di = 0, ot = 0;\n    fgets(s, sizeof s, stdin);\n    for (i = 0; s[i] != '\\0' && s[i] != '\\n'; i++) {\n        if (s[i] >= 'A' && s[i] <= 'Z') up++;\n        else if (s[i] >= 'a' && s[i] <= 'z') lo++;\n        else if (s[i] >= '0' && s[i] <= '9') di++;\n        else ot++;\n    }\n    printf(\"upper=%d,lower=%d,digit=%d,other=%d\\n\", up, lo, di, ot);\n    return 0;\n}"
+  },
+  {
+    "id": "c14-10",
+    "chapter": "第14章 字符串进阶",
+    "title": "正序接逆序",
+    "desc": "读入一个不含空格的字符串 s（长度小于 64），构造字符串 t：先放 s 的正序，再放 s 的逆序，输出 t。",
+    "inputDesc": "一个不含空格的字符串（长度 1~63）",
+    "outputDesc": "正序接逆序后的字符串",
+    "samples": [
+      {
+        "in": "abc\n",
+        "out": "abccba"
+      }
+    ],
+    "tests": [
+      {
+        "in": "abc\n",
+        "out": "abccba"
+      },
+      {
+        "in": "a\n",
+        "out": "aa"
+      },
+      {
+        "in": "123456789\n",
+        "out": "123456789987654321"
+      }
+    ],
+    "answer": "#include <stdio.h>\n#include <string.h>\n\nint main(void)\n{\n    char s[64], t[128];\n    int i, len;\n    scanf(\"%s\", s);\n    len = strlen(s);\n    for (i = 0; i < len; i++) t[i] = s[i];\n    for (i = 0; i < len; i++) t[len + i] = s[len - 1 - i];\n    t[2 * len] = '\\0';\n    printf(\"%s\\n\", t);\n    return 0;\n}"
   }
 ];
 
