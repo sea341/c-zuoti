@@ -4,6 +4,9 @@ const { spawn, spawnSync } = require('child_process');
 const fs = require('fs');
 const os = require('os');
 const path = require('path');
+const {
+  normalize, normalizeLines, sameOutput, firstDiff, parseGccErrors,
+} = require('./judge-core');
 
 // 编译器路径：优先 C_GCC 环境变量；Windows 上如果装了本机 MinGW 就用它，否则用 PATH 里的 gcc
 const WIN_GCC = 'D:\\sdk\\mingw64\\bin\\gcc.exe';
@@ -16,71 +19,8 @@ function ensureDir(p) {
   return p;
 }
 
-// 逐行处理：去掉行尾空白、去掉结尾空行；**保留行首空白**（行首空格错也要判错）
-function normalizeLines(text) {
-  const lines = String(text == null ? '' : text)
-    .replace(/\r\n/g, '\n')
-    .split('\n')
-    .map((line) => line.replace(/[ \t]+$/g, ''));
-  while (lines.length && lines[lines.length - 1] === '') lines.pop();
-  return lines;
-}
-
-// 兼容旧调用：返回规范化后的字符串
-function normalize(text) {
-  return normalizeLines(text).join('\n');
-}
-
-// 逐行比对：纯数字行允许 1e-6 相对误差（浮点题不再卡末位），其余必须逐字符一致
-function sameOutput(expected, actual) {
-  const a = normalizeLines(expected);
-  const b = normalizeLines(actual);
-  if (a.length !== b.length) return false;
-  for (let i = 0; i < a.length; i++) {
-    if (a[i] === b[i]) continue;
-    const na = Number(a[i]);
-    const nb = Number(b[i]);
-    if (a[i].trim() !== '' && b[i].trim() !== '' && Number.isFinite(na) && Number.isFinite(nb)) {
-      const diff = Math.abs(na - nb);
-      if (diff <= 1e-6 * Math.max(1, Math.abs(na))) continue;
-    }
-    return false;
-  }
-  return true;
-}
-
-// 解析 gcc 报错：文件名:行:列: 级别: 信息
-function parseGccErrors(stderr) {
-  const out = [];
-  const re = /^(.*?):(\d+):(\d+):\s*(fatal error|error|warning|note):\s*(.*)$/;
-  for (const line of String(stderr || '').split('\n')) {
-    const m = line.match(re);
-    if (!m) continue;
-    out.push({
-      file: m[1], line: Number(m[2]), col: Number(m[3]),
-      level: m[4], message: m[5].trim(),
-    });
-  }
-  return out;
-}
-
-// 对比期望输出与实际输出，找出第一处不同的行
-function firstDiff(expected, actual) {
-  const a = normalize(expected).split('\n');
-  const b = normalize(actual).split('\n');
-  const n = Math.max(a.length, b.length);
-  for (let i = 0; i < n; i++) {
-    if ((a[i] === undefined ? '' : a[i]) !== (b[i] === undefined ? '' : b[i])) {
-      return {
-        line: i + 1,
-        expected: a[i] === undefined ? '(没有这一行)' : a[i],
-        actual: b[i] === undefined ? '(没有这一行)' : b[i],
-        expectedLines: a.length, actualLines: b.length,
-      };
-    }
-  }
-  return null;
-}
+// normalize / normalizeLines / sameOutput / firstDiff / parseGccErrors 统一来自 judge-core.js，
+// 与浏览器 WASM 判题器共用同一套输出比较规则。
 
 function compile(code) {
   ensureDir(WORK);

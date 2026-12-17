@@ -59,7 +59,7 @@ function neverAssignedVariables(code) {
 const COMPILE_RULES = [
   {
     id: 'missing-semicolon',
-    test: (e) => /expected ';'|expected .* before|expected '\)'|expected '\}'/.test(e.message),
+    test: (e) => /expected ';'|`;' expected|expected .* before|expected '\)'|expected '\}'/.test(e.message),
     make: (e) => ({
       where: '第 ' + e.line + ' 行' + (e.col ? ' 第 ' + e.col + ' 列' : ''),
       fix: '在这一行的语句末尾补上 ; （或补全括号）',
@@ -68,7 +68,7 @@ const COMPILE_RULES = [
   },
   {
     id: 'undeclared',
-    test: (e) => /was not declared in this scope|undeclared/.test(e.message),
+    test: (e) => /was not declared in this scope|undeclared|undefined (?:variable|identifier)/.test(e.message),
     make: (e) => ({
       where: '第 ' + e.line + ' 行：' + (e.message.match(/'([^']+)'/) || [])[1],
       fix: '先声明这个变量，例如 int x; 或检查拼写/大小写',
@@ -86,7 +86,7 @@ const COMPILE_RULES = [
   },
   {
     id: 'implicit-decl',
-    test: (e) => /implicit declaration of function/.test(e.message),
+    test: (e) => /implicit declaration of function|undeclared function|implicit declaration/.test(e.message),
     make: (e) => ({
       where: '第 ' + e.line + ' 行：调用了未声明的函数',
       fix: '检查函数名拼写，或在文件开头补上声明/对应头文件',
@@ -273,4 +273,8 @@ function diagnoseWrong({ code, expected, actual, input }) {
   return out;
 }
 
-module.exports = { diagnoseCompile, diagnoseWrong };
+(function (root) {
+  const api = { diagnoseCompile, diagnoseWrong };
+  if (typeof module === 'object' && module.exports) module.exports = api;
+  if (root) root.CPracticeDiagnose = api;
+})(typeof globalThis !== 'undefined' ? globalThis : (typeof window !== 'undefined' ? window : this));

@@ -2,6 +2,15 @@ node_modules/
 *.exe
 *.o
 *.obj
+*.bak*
 runs/
+dist-pages/
+.share/
+share-launch.js
+share-server.js
+share-stop.js
+分享给别人.cmd
+停止分享.cmd
+分享链接.txt
 .DS_Store
 Thumbs.db
