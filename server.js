@@ -97,14 +97,46 @@ const server = http.createServer(async (req, res) => {
   }
 });
 
-server.listen(PORT, '127.0.0.1', () => {
-  console.log(`C 语言练习器已启动： http://127.0.0.1:${PORT}/`);
-  console.log('按 Ctrl+C 关闭');
-  if (!process.env.NO_OPEN) {
-    try {
-      require('child_process').exec(`start "" http://127.0.0.1:${PORT}/`);
-    } catch (e) {
-      console.log('（自动打开浏览器失败，请手动访问上面的地址）');
-    }
+function openBrowser(url) {
+  if (process.env.NO_OPEN) return;
+  try {
+    const cmd = process.platform === 'win32'
+      ? `start "" ${url}`
+      : (process.platform === 'darwin' ? `open ${url}` : `xdg-open ${url}`);
+    require('child_process').exec(cmd);
+  } catch (e) {
+    console.log('（自动打开浏览器失败，请手动访问上面的地址）');
   }
+}
+
+server.on('error', (err) => {
+  if (err && err.code === 'EADDRINUSE') {
+    const url = `http://127.0.0.1:${PORT}/`;
+    const probe = http.get(`${url}api/problems`, (res) => {
+      res.resume();
+      if (res.statusCode === 200) {
+        console.log(`C 语言练习器已在运行： ${url}`);
+        console.log('已直接为你打开浏览器（若刚更新过题库，请先关掉旧的黑框窗口再重新双击启动）。');
+        openBrowser(url);
+        process.exit(0);
+      } else {
+        console.error(`端口 ${PORT} 已被其他程序占用，请换端口启动（例如：set PORT=9000 && node server.js）。`);
+        process.exit(1);
+      }
+    });
+    probe.on('error', () => {
+      console.error(`端口 ${PORT} 已被其他程序占用，请换端口启动（例如：set PORT=9000 && node server.js）。`);
+      process.exit(1);
+    });
+    return;
+  }
+  console.error('服务启动失败：', err && err.message || err);
+  process.exit(1);
+});
+
+server.listen(PORT, '127.0.0.1', () => {
+  const url = `http://127.0.0.1:${PORT}/`;
+  console.log(`C 语言练习器已启动： ${url}`);
+  console.log('按 Ctrl+C 关闭');
+  openBrowser(url);
 });
