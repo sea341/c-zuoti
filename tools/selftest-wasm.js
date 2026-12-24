@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// 自测：用浏览器版完全相同的 wcc.wasm + WASI 内存虚拟文件系统，跑题库全部 108 题参考答案及其全部用例
+// 自测：用浏览器版完全相同的 wcc.wasm + WASI 内存虚拟文件系统，跑题库全部 120 题参考答案及其全部用例
 'use strict';
 
 const path = require('path');

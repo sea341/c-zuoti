@@ -1,4 +1,4 @@
-// C 语言练习题库（12 章递进体系，共 108 题）
+// C 语言练习题库（12 章递进体系，共 120 题）
 // 数据结构：id / chapter（章节）/ level（1基础 2进阶 3挑战）/ title / desc / inputDesc / outputDesc / samples / tests / answer
 // tests 里的 in 是标准输入，out 是期望输出；文件题用 files 准备输入文件、checkFiles 校验输出文件
 const problems = [
@@ -2031,6 +2031,56 @@ const problems = [
     "answer": "#include <stdio.h>\n\nint main(void)\n{\n    int n, i, j, a, ok = 1;\n    scanf(\"%d\", &n);\n    for (i = 0; i < n; i++)\n        for (j = 0; j < n; j++) {\n            scanf(\"%d\", &a);\n            if (i == j && a != 1) ok = 0;\n            if (i != j && a != 0) ok = 0;\n        }\n    printf(ok ? \"yes\\n\" : \"no\\n\");\n    return 0;\n}"
   },
   {
+    "id": "c7-ex01",
+    "chapter": "第7章 二维数组与矩阵",
+    "level": 2,
+    "title": "对称方阵判断",
+    "desc": "读入一个 n×n 的整数方阵，判断它是否关于主对角线对称：若对任意 0 ≤ i, j < n 都有 a[i][j] == a[j][i]，则输出 yes，否则输出 no。",
+    "inputDesc": "第一行一个整数 n（1 ≤ n ≤ 10）；接下来 n 行，每行 n 个整数 a[i][j]（-10^5 ≤ a[i][j] ≤ 10^5），同行数字以空格分隔。",
+    "outputDesc": "一行：对称输出 yes，不对称输出 no。",
+    "samples": [
+      {
+        "in": "3\n1 -2 3\n-2 4 0\n3 0 5\n",
+        "out": "yes\n"
+      }
+    ],
+    "tests": [
+      {
+        "in": "3\n1 -2 3\n-2 4 0\n3 0 5\n",
+        "out": "yes\n"
+      },
+      {
+        "in": "1\n-100000\n",
+        "out": "yes\n"
+      },
+      {
+        "in": "2\n1 2\n3 4\n",
+        "out": "no\n"
+      },
+      {
+        "in": "3\n1 2 3\n2 4 5\n6 5 7\n",
+        "out": "no\n"
+      },
+      {
+        "in": "4\n100000 100000 100000 100000\n100000 100000 100000 100000\n100000 100000 100000 100000\n100000 100000 100000 100000\n",
+        "out": "yes\n"
+      },
+      {
+        "in": "2\n-100000 100000\n100000 -100000\n",
+        "out": "yes\n"
+      },
+      {
+        "in": "3\n1 2 3\n4 5 6\n3 6 7\n",
+        "out": "no\n"
+      },
+      {
+        "in": "10\n100000 -100000 -100000 -100000 -100000 -100000 -100000 -100000 -100000 -100000\n-100000 100000 -100000 -100000 -100000 -100000 -100000 -100000 -100000 -100000\n-100000 -100000 100000 -100000 -100000 -100000 -100000 -100000 -100000 -100000\n-100000 -100000 -100000 100000 -100000 -100000 -100000 -100000 -100000 -100000\n-100000 -100000 -100000 -100000 100000 -100000 -100000 -100000 -100000 -100000\n-100000 -100000 -100000 -100000 -100000 100000 -100000 -100000 -100000 -100000\n-100000 -100000 -100000 -100000 -100000 -100000 100000 -100000 -100000 -100000\n-100000 -100000 -100000 -100000 -100000 -100000 -100000 100000 -100000 -100000\n-100000 -100000 -100000 -100000 -100000 -100000 -100000 -100000 100000 -100000\n-100000 -100000 -100000 -100000 -100000 -100000 -100000 -100000 -100000 100000\n",
+        "out": "yes\n"
+      }
+    ],
+    "answer": "#include <stdio.h>\n\nint main(void)\n{\n    int n, i, j, a[10][10];\n    int ok = 1;\n    if (scanf(\"%d\", &n) != 1) return 0;\n    for (i = 0; i < n; i++)\n        for (j = 0; j < n; j++)\n            scanf(\"%d\", &a[i][j]);\n    for (i = 0; i < n && ok; i++)\n        for (j = i + 1; j < n; j++) {\n            if (a[i][j] != a[j][i]) {\n                ok = 0;\n                break;\n            }\n        }\n    printf(ok ? \"yes\\n\" : \"no\\n\");\n    return 0;\n}\n"
+  },
+  {
     "id": "c19-03",
     "chapter": "第7章 二维数组与矩阵",
     "level": 2,
@@ -2189,6 +2239,52 @@ const problems = [
       }
     ],
     "answer": "#include <stdio.h>\n\nint main(void)\n{\n    int n, i, j, k, a[5][5], b[5][5], c[5][5];\n    scanf(\"%d\", &n);\n    for (i = 0; i < n; i++) for (j = 0; j < n; j++) scanf(\"%d\", &a[i][j]);\n    for (i = 0; i < n; i++) for (j = 0; j < n; j++) scanf(\"%d\", &b[i][j]);\n    for (i = 0; i < n; i++)\n        for (j = 0; j < n; j++) {\n            c[i][j] = 0;\n            for (k = 0; k < n; k++) c[i][j] += a[i][k] * b[k][j];\n        }\n    for (i = 0; i < n; i++) {\n        for (j = 0; j < n; j++) { if (j) printf(\" \"); printf(\"%d\", c[i][j]); }\n        printf(\"\\n\");\n    }\n    return 0;\n}"
+  },
+  {
+    "id": "c7-ex02",
+    "chapter": "第7章 二维数组与矩阵",
+    "level": 3,
+    "title": "车间产能矩阵与瓶颈分析",
+    "desc": "某工厂有 n 条生产线（编号 1..n），记录连续 m 天（编号 1..m）的日产量，构成 n×m 的整数矩阵（第 i 行第 j 列为第 i 条产线第 j 天的产量）。依次计算并输出：\n1. 第一行：n 个整数，每条产线的总产量（空格分隔）；\n2. 第二行：m 个整数，每天的全厂总产量（空格分隔）；\n3. 第三行：bottleneck=产线号 天数 最低产量，表示全矩阵产量最低的单元格；并列时按行优先取最先出现的一个，编号从 1 开始；\n4. 第四行：avg=统计期间全厂平均日产量，即全厂总产量除以 m，按 printf(\"%.1f\") 保留 1 位小数；\n5. 第五行：所有全厂日产量严格低于平均日产量的天数编号（升序、空格分隔）；判断是否低于平均日产量时使用未舍入的平均值（不使用第四行保留 1 位小数后的结果）；若没有则输出 none。",
+    "inputDesc": "第一行两个整数 n 和 m（1 ≤ n, m ≤ 10）；接下来 n 行，每行 m 个整数（0 ≤ 产量 ≤ 10000），表示第 i 条产线第 j 天的产量，同行数字以空格分隔。",
+    "outputDesc": "五行，按题面顺序输出；第三行最低产量为整数，第四行平均值按 printf(\"%.1f\") 保留 1 位小数，第五行按未舍入的平均值比较，没有符合条件的天数时输出 none。",
+    "samples": [
+      {
+        "in": "3 5\n120 135 128 140 118\n98 105 110 102 108\n150 148 155 142 160\n",
+        "out": "641 523 755\n368 388 393 384 386\nbottleneck=2 1 98\navg=383.8\n1\n"
+      }
+    ],
+    "tests": [
+      {
+        "in": "3 5\n120 135 128 140 118\n98 105 110 102 108\n150 148 155 142 160\n",
+        "out": "641 523 755\n368 388 393 384 386\nbottleneck=2 1 98\navg=383.8\n1\n"
+      },
+      {
+        "in": "2 3\n4 2 3\n2 5 3\n",
+        "out": "9 10\n6 7 6\nbottleneck=1 2 2\navg=6.3\n1 3\n"
+      },
+      {
+        "in": "2 2\n7 7\n7 7\n",
+        "out": "14 14\n14 14\nbottleneck=1 1 7\navg=14.0\nnone\n"
+      },
+      {
+        "in": "1 1\n42\n",
+        "out": "42\n42\nbottleneck=1 1 42\navg=42.0\nnone\n"
+      },
+      {
+        "in": "3 2\n0 10\n20 0\n5 5\n",
+        "out": "10 20 10\n25 15\nbottleneck=1 1 0\navg=20.0\n2\n"
+      },
+      {
+        "in": "10 10\n10000 10000 10000 10000 10000 10000 10000 10000 10000 10000\n10000 10000 10000 10000 10000 10000 10000 10000 10000 10000\n10000 10000 10000 10000 10000 10000 10000 10000 10000 10000\n10000 10000 10000 10000 10000 10000 10000 10000 10000 10000\n10000 10000 10000 10000 10000 10000 10000 10000 10000 10000\n10000 10000 10000 10000 10000 10000 10000 10000 10000 10000\n10000 10000 10000 10000 10000 10000 10000 10000 10000 10000\n10000 10000 10000 10000 10000 10000 10000 10000 10000 10000\n10000 10000 10000 10000 10000 10000 10000 10000 10000 10000\n10000 10000 10000 10000 10000 10000 10000 10000 10000 0\n",
+        "out": "100000 100000 100000 100000 100000 100000 100000 100000 100000 90000\n100000 100000 100000 100000 100000 100000 100000 100000 100000 90000\nbottleneck=10 10 0\navg=99000.0\n10\n"
+      },
+      {
+        "in": "1 10\n0 1000 2000 3000 4000 5000 6000 7000 8000 9000\n",
+        "out": "45000\n0 1000 2000 3000 4000 5000 6000 7000 8000 9000\nbottleneck=1 1 0\navg=4500.0\n1 2 3 4 5\n"
+      }
+    ],
+    "answer": "#include <stdio.h>\n\nint main(void)\n{\n    int n, m, i, j;\n    int a[10][10];\n    long long row[10] = {0}, day[10] = {0};\n    long long total = 0;\n    int minRow = 0, minCol = 0;\n    double avg;\n    int first = 1;\n    if (scanf(\"%d %d\", &n, &m) != 2) return 0;\n    for (i = 0; i < n; i++) {\n        for (j = 0; j < m; j++) {\n            if (scanf(\"%d\", &a[i][j]) != 1) return 0;\n            row[i] += a[i][j];\n            day[j] += a[i][j];\n            total += a[i][j];\n            if (i == 0 && j == 0) {\n                minRow = 0;\n                minCol = 0;\n            } else if (a[i][j] < a[minRow][minCol]) {\n                minRow = i;\n                minCol = j;\n            }\n        }\n    }\n    for (i = 0; i < n; i++) {\n        if (i) putchar(' ');\n        printf(\"%lld\", row[i]);\n    }\n    putchar('\\n');\n    for (j = 0; j < m; j++) {\n        if (j) putchar(' ');\n        printf(\"%lld\", day[j]);\n    }\n    putchar('\\n');\n    printf(\"bottleneck=%d %d %d\\n\", minRow + 1, minCol + 1, a[minRow][minCol]);\n    avg = (double)total / m;\n    printf(\"avg=%.1f\\n\", avg);\n    for (j = 0; j < m; j++) {\n        if (day[j] * m < total) {\n            if (!first) putchar(' ');\n            printf(\"%d\", j + 1);\n            first = 0;\n        }\n    }\n    if (first) printf(\"none\");\n    putchar('\\n');\n    return 0;\n}\n"
   },
   {
     "id": "c6-01",
@@ -2499,6 +2595,106 @@ const problems = [
     "answer": "#include <stdio.h>\n\nint main(void)\n{\n    char s[101], c;\n    int i;\n    scanf(\"%s\", s);\n    scanf(\" %c\", &c);\n    for (i = 0; s[i] != '\\0'; i++)\n        if (s[i] != c) putchar(s[i]);\n    putchar('\\n');\n    return 0;\n}"
   },
   {
+    "id": "c8-ex01",
+    "chapter": "第8章 字符串与文本处理",
+    "level": 2,
+    "title": "查找字符出现次数与全部位置",
+    "desc": "读入一行 ASCII 字符串 s 和一个目标字符 ch，统计 ch 在 s 中出现的总次数，并按升序输出所有出现位置的下标（从 0 开始）。行尾的 LF 或 CRLF 不属于字符串内容；目标字符可能是空格或标点。",
+    "inputDesc": "第一行一个 ASCII 字符串（长度 1~100 字节，可含空格；仅去掉行尾的 LF 或 CRLF）；第二行一个非换行 ASCII 字符 ch。",
+    "outputDesc": "第一行输出 ch 出现的总次数；第二行按升序输出所有 0-based 下标（空格分隔）；若出现次数为 0，第二行输出 none。",
+    "samples": [
+      {
+        "in": "hello world\nl\n",
+        "out": "3\n2 3 9\n"
+      }
+    ],
+    "tests": [
+      {
+        "in": "hello world\nl\n",
+        "out": "3\n2 3 9\n"
+      },
+      {
+        "in": "a b\n \n",
+        "out": "1\n1\n"
+      },
+      {
+        "in": "a,b,,c\n,\n",
+        "out": "3\n1 3 4\n"
+      },
+      {
+        "in": "abcdef\nz\n",
+        "out": "0\nnone\n"
+      },
+      {
+        "in": "banana\r\na\r\n",
+        "out": "3\n1 3 5\n"
+      },
+      {
+        "in": "x\nx\n",
+        "out": "1\n0\n"
+      },
+      {
+        "in": "x\ny\n",
+        "out": "0\nnone\n"
+      },
+      {
+        "in": "ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab z\na\n",
+        "out": "33\n0 3 6 9 12 15 18 21 24 27 30 33 36 39 42 45 48 51 54 57 60 63 66 69 72 75 78 81 84 87 90 93 96\n"
+      }
+    ],
+    "answer": "#include <stdio.h>\n#include <string.h>\n\nint main(void)\n{\n    char s[128];\n    char t[16];\n    char ch;\n    int pos[128];\n    int i, len, cnt = 0;\n    if (fgets(s, sizeof s, stdin) == NULL) return 0;\n    if (fgets(t, sizeof t, stdin) == NULL) return 0;\n    len = (int)strlen(s);\n    while (len > 0 && (s[len - 1] == '\\n' || s[len - 1] == '\\r')) {\n        s[len - 1] = '\\0';\n        len--;\n    }\n    ch = t[0];\n    for (i = 0; i < len; i++) {\n        if (s[i] == ch) {\n            pos[cnt] = i;\n            cnt++;\n        }\n    }\n    printf(\"%d\\n\", cnt);\n    if (cnt == 0) {\n        printf(\"none\\n\");\n    } else {\n        for (i = 0; i < cnt; i++) {\n            if (i) putchar(' ');\n            printf(\"%d\", pos[i]);\n        }\n        putchar('\\n');\n    }\n    return 0;\n}\n"
+  },
+  {
+    "id": "c8-ex02",
+    "chapter": "第8章 字符串与文本处理",
+    "level": 2,
+    "title": "提取字符串奇数位字符",
+    "desc": "读入一行 ASCII 字符串 s，编写函数提取其中第 1、3、5、… 位字符（即从 0 开始的下标为偶数 0、2、4、… 的字符），按原顺序组成新字符串并输出。行尾的 LF 或 CRLF 不属于字符串内容。例如 \"This Is a c Program\" 提取后为 \"Ti sacPorm\"。",
+    "inputDesc": "一行 ASCII 字符串（长度 1~100 字节，可含空格；仅去掉行尾的 LF 或 CRLF，行首与行中空格均保留）。",
+    "outputDesc": "一行：提取得到的新字符串（保持原字符和空格）。",
+    "samples": [
+      {
+        "in": "This Is a c Program\n",
+        "out": "Ti sacPorm\n"
+      }
+    ],
+    "tests": [
+      {
+        "in": "This Is a c Program\n",
+        "out": "Ti sacPorm\n"
+      },
+      {
+        "in": "A\n",
+        "out": "A\n"
+      },
+      {
+        "in": "     \n",
+        "out": "   \n"
+      },
+      {
+        "in": "abcdef\r\n",
+        "out": "ace\n"
+      },
+      {
+        "in": "123456\n",
+        "out": "135\n"
+      },
+      {
+        "in": " a  b \n",
+        "out": "  b\n"
+      },
+      {
+        "in": "!a#b$c%d\n",
+        "out": "!#$%\n"
+      },
+      {
+        "in": "0123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789\n",
+        "out": "02468024680246802468024680246802468024680246802468\n"
+      }
+    ],
+    "answer": "#include <stdio.h>\n#include <string.h>\n\nvoid extract_positions(const char *src, char *dst)\n{\n    int i, k = 0;\n    for (i = 0; src[i] != '\\0'; i++) {\n        if (i % 2 == 0) {\n            dst[k] = src[i];\n            k++;\n        }\n    }\n    dst[k] = '\\0';\n}\n\nint main(void)\n{\n    char s[128];\n    char out[128];\n    int len;\n    if (fgets(s, sizeof s, stdin) == NULL) return 0;\n    len = (int)strlen(s);\n    while (len > 0 && (s[len - 1] == '\\n' || s[len - 1] == '\\r')) {\n        s[len - 1] = '\\0';\n        len--;\n    }\n    extract_positions(s, out);\n    puts(out);\n    return 0;\n}\n"
+  },
+  {
     "id": "c14-05",
     "chapter": "第8章 字符串与文本处理",
     "level": 2,
@@ -2663,6 +2859,56 @@ const problems = [
     "answer": "#include <stdio.h>\n#include <string.h>\n\nint main(void)\n{\n    char s[64], t[128];\n    int i, len;\n    scanf(\"%s\", s);\n    len = strlen(s);\n    for (i = 0; i < len; i++) t[i] = s[i];\n    for (i = 0; i < len; i++) t[len + i] = s[len - 1 - i];\n    t[2 * len] = '\\0';\n    printf(\"%s\\n\", t);\n    return 0;\n}"
   },
   {
+    "id": "c8-ex03",
+    "chapter": "第8章 字符串与文本处理",
+    "level": 2,
+    "title": "大整数高精度加法",
+    "desc": "读入两个非负大整数 A 和 B，用数组模拟竖式加法与进位，计算并输出 A + B。",
+    "inputDesc": "两行，每行一个非负大整数（仅含数字字符，长度 1~200；可为 0 或单个 0 表示，不含多余前导零）。",
+    "outputDesc": "一行：A + B 的十进制表示（不含前导零；结果为 0 时输出 0）。",
+    "samples": [
+      {
+        "in": "12345\n67890\n",
+        "out": "80235\n"
+      }
+    ],
+    "tests": [
+      {
+        "in": "12345\n67890\n",
+        "out": "80235\n"
+      },
+      {
+        "in": "0\n0\n",
+        "out": "0\n"
+      },
+      {
+        "in": "999999999999999999999\n1\n",
+        "out": "1000000000000000000000\n"
+      },
+      {
+        "in": "12345678901234567890123456789012345678901234567890\n0\n",
+        "out": "12345678901234567890123456789012345678901234567890\n"
+      },
+      {
+        "in": "99999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999\n1\n",
+        "out": "100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000\n"
+      },
+      {
+        "in": "99999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999\n99999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999\n",
+        "out": "199999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999998\n"
+      },
+      {
+        "in": "10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000\n999\n",
+        "out": "10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000999\n"
+      },
+      {
+        "in": "5\n7\n",
+        "out": "12\n"
+      }
+    ],
+    "answer": "#include <stdio.h>\n#include <string.h>\n\nint main(void)\n{\n    char a[220], b[220];\n    int da[220], db[220], res[230];\n    int la, lb, i, k, carry = 0;\n    if (fgets(a, sizeof a, stdin) == NULL) return 0;\n    if (fgets(b, sizeof b, stdin) == NULL) return 0;\n    la = (int)strlen(a);\n    while (la > 0 && (a[la - 1] == '\\n' || a[la - 1] == '\\r')) a[--la] = '\\0';\n    lb = (int)strlen(b);\n    while (lb > 0 && (b[lb - 1] == '\\n' || b[lb - 1] == '\\r')) b[--lb] = '\\0';\n    for (i = 0; i < la; i++) da[i] = a[la - 1 - i] - '0';\n    for (i = 0; i < lb; i++) db[i] = b[lb - 1 - i] - '0';\n    k = 0;\n    i = 0;\n    while (i < la || i < lb || carry != 0) {\n        int sum = carry;\n        if (i < la) sum += da[i];\n        if (i < lb) sum += db[i];\n        res[k] = sum % 10;\n        k++;\n        carry = sum / 10;\n        i++;\n    }\n    while (k > 1 && res[k - 1] == 0) k--;\n    for (i = k - 1; i >= 0; i--) printf(\"%d\", res[i]);\n    putchar('\\n');\n    return 0;\n}\n"
+  },
+  {
     "id": "c14-02",
     "chapter": "第8章 字符串与文本处理",
     "level": 3,
@@ -2755,6 +3001,110 @@ const problems = [
     "answer": "#include <stdio.h>\n\nint main(void)\n{\n    char line[201];\n    int i, newword = 1;\n    if (fgets(line, sizeof(line), stdin) == NULL) return 0;\n    for (i = 0; line[i] != '\\0'; i++) {\n        char ch = line[i];\n        if (ch == '\\r') continue;\n        if (ch == ' ' || ch == '\\n') { newword = 1; putchar(ch == '\\n' ? '\\n' : ' '); continue; }\n        if (newword) {\n            if (ch >= 'a' && ch <= 'z') ch = ch - 'a' + 'A';\n            newword = 0;\n        } else if (ch >= 'A' && ch <= 'Z') ch = ch - 'A' + 'a';\n        putchar(ch);\n    }\n    return 0;\n}\n"
   },
   {
+    "id": "c8-ex04",
+    "chapter": "第8章 字符串与文本处理",
+    "level": 3,
+    "title": "大整数高精度乘法",
+    "desc": "读入两个非负大整数 A 和 B，用数组模拟手算乘法与统一进位，计算并输出 A × B。",
+    "inputDesc": "两行，每行一个非负大整数（仅含数字字符，长度 1~100；可为 0，不含多余前导零）。",
+    "outputDesc": "一行：A × B 的十进制表示（不含前导零；结果为 0 时输出 0）。",
+    "samples": [
+      {
+        "in": "12345\n67890\n",
+        "out": "838102050\n"
+      }
+    ],
+    "tests": [
+      {
+        "in": "12345\n67890\n",
+        "out": "838102050\n"
+      },
+      {
+        "in": "12345678901234567890\n0\n",
+        "out": "0\n"
+      },
+      {
+        "in": "0\n0\n",
+        "out": "0\n"
+      },
+      {
+        "in": "99999999999999999999\n99999999999999999999\n",
+        "out": "9999999999999999999800000000000000000001\n"
+      },
+      {
+        "in": "9\n9999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999\n",
+        "out": "89999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999991\n"
+      },
+      {
+        "in": "9999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999\n9999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999\n",
+        "out": "99999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999980000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001\n"
+      },
+      {
+        "in": "10000000000000000000\n10000000000000000000\n",
+        "out": "100000000000000000000000000000000000000\n"
+      },
+      {
+        "in": "123456789\n987654321\n",
+        "out": "121932631112635269\n"
+      }
+    ],
+    "answer": "#include <stdio.h>\n#include <string.h>\n\nint main(void)\n{\n    char sa[120], sb[120];\n    int a[120], b[120], c[230];\n    int la, lb, i, j, k, len;\n    if (fgets(sa, sizeof sa, stdin) == NULL) return 0;\n    if (fgets(sb, sizeof sb, stdin) == NULL) return 0;\n    la = (int)strlen(sa);\n    while (la > 0 && (sa[la - 1] == '\\n' || sa[la - 1] == '\\r')) sa[--la] = '\\0';\n    lb = (int)strlen(sb);\n    while (lb > 0 && (sb[lb - 1] == '\\n' || sb[lb - 1] == '\\r')) sb[--lb] = '\\0';\n    for (i = 0; i < la; i++) a[i] = sa[la - 1 - i] - '0';\n    for (i = 0; i < lb; i++) b[i] = sb[lb - 1 - i] - '0';\n    for (k = 0; k < la + lb + 2; k++) c[k] = 0;\n    for (i = 0; i < la; i++) {\n        for (j = 0; j < lb; j++) {\n            c[i + j] += a[i] * b[j];\n        }\n    }\n    len = la + lb + 1;\n    for (k = 0; k < len; k++) {\n        if (c[k] >= 10) {\n            c[k + 1] += c[k] / 10;\n            c[k] %= 10;\n        }\n    }\n    while (len > 1 && c[len - 1] == 0) len--;\n    for (i = len - 1; i >= 0; i--) printf(\"%d\", c[i]);\n    putchar('\\n');\n    return 0;\n}\n"
+  },
+  {
+    "id": "c8-ex05",
+    "chapter": "第8章 字符串与文本处理",
+    "level": 3,
+    "title": "逗号分隔记录解析与校验",
+    "desc": "模拟会员登记系统，逐行读入 ASCII 记录，遇单独一行 q 或 EOF 结束，最多保留 5 条合法记录。合法记录必须严格为 name,age,gender：\n1. 整行恰好包含 2 个逗号，分成三段且三段均非空；\n2. name 仅含英文字母或数字，长度 1~15，且不能与已登记姓名重复（区分大小写）；\n3. age 仅含数字字符、不允许前导零，且十进制值满足 10 ≤ age ≤ 30（即合法写法为 10~30 的两位数字）；\n4. gender 必须恰好为单个字符 M 或 F。\n不合法或重复的记录静默忽略，不输出任何提示；登记满 5 条后停止继续登记。最后按登记顺序输出，若无合法记录则输出 empty。",
+    "inputDesc": "多行 ASCII 文本，每行长度 1~60 字节（不含行尾 LF/CRLF）；单独一行 q 表示结束（行尾 CRLF 会先去掉），也可由 EOF 结束。",
+    "outputDesc": "若没有合法记录，输出一行 empty；否则按登记顺序每行输出 [序号] name age gender，序号从 0 开始，例如 [0] Alice 20 F。",
+    "samples": [
+      {
+        "in": "Alice,20,F\nBob,25,M\nAlice,22,M\nbadline\nCarol,31,F\nDave,010,M\nEve,18,F\nq\n",
+        "out": "[0] Alice 20 F\n[1] Bob 25 M\n[2] Eve 18 F\n"
+      }
+    ],
+    "tests": [
+      {
+        "in": "Alice,20,F\nBob,25,M\nAlice,22,M\nbadline\nCarol,31,F\nDave,010,M\nEve,18,F\nq\n",
+        "out": "[0] Alice 20 F\n[1] Bob 25 M\n[2] Eve 18 F\n"
+      },
+      {
+        "in": "P1,10,M\nP2,11,F\nP3,12,M\nP4,13,F\nP5,14,M\nP6,15,F\n",
+        "out": "[0] P1 10 M\n[1] P2 11 F\n[2] P3 12 M\n[3] P4 13 F\n[4] P5 14 M\n"
+      },
+      {
+        "in": "Ann,19,F\nq\nBen,20,M\n",
+        "out": "[0] Ann 19 F\n"
+      },
+      {
+        "in": "NoComma\nA,10\nA,10,F,extra\nA,,F\n,20,F\nA,20,\n",
+        "out": "empty\n"
+      },
+      {
+        "in": "A,9,F\nB,31,M\nC,2a,F\nD,010,M\nE,999999999999999999999,F\nF,10,M\nG,30,F\n",
+        "out": "[0] F 10 M\n[1] G 30 F\n"
+      },
+      {
+        "in": "A,20,X\nB,20,f\nC,20,MF\nD,20,\nE,20,F\nF,20,M\n",
+        "out": "[0] E 20 F\n[1] F 20 M\n"
+      },
+      {
+        "in": "A1,15,M\nAnn,20,F\nann,21,M\nAnn,22,M\nBad_Name,23,F\nNameWith16CharsX,24,M\nA B,25,F\n123456789012345,26,F\n1234567890123456,27,M\n",
+        "out": "[0] A1 15 M\n[1] Ann 20 F\n[2] ann 21 M\n[3] 123456789012345 26 F\n"
+      },
+      {
+        "in": "",
+        "out": "empty\n"
+      },
+      {
+        "in": "Zoe,19,F\r\nMax,30,M",
+        "out": "[0] Zoe 19 F\n[1] Max 30 M\n"
+      }
+    ],
+    "answer": "#include <stdio.h>\n#include <string.h>\n\nint valid_name(const char *s, int len)\n{\n    int i;\n    if (len < 1 || len > 15) return 0;\n    for (i = 0; i < len; i++) {\n        char c = s[i];\n        if (!((c >= 'A' && c <= 'Z') || (c >= 'a' && c <= 'z') || (c >= '0' && c <= '9'))) return 0;\n    }\n    return 1;\n}\n\nint main(void)\n{\n    char line[128];\n    char names[5][16];\n    int ages[5];\n    char genders[5];\n    int cnt = 0;\n    int outi;\n    while (cnt < 5 && fgets(line, sizeof line, stdin) != NULL) {\n        int len, p1 = -1, p2 = -1, commas = 0, i;\n        len = (int)strlen(line);\n        while (len > 0 && (line[len - 1] == '\\n' || line[len - 1] == '\\r')) {\n            line[len - 1] = '\\0';\n            len--;\n        }\n        if (strcmp(line, \"q\") == 0) break;\n        for (i = 0; i < len; i++) {\n            if (line[i] == ',') {\n                if (commas == 0) p1 = i;\n                else if (commas == 1) p2 = i;\n                commas++;\n            }\n        }\n        if (commas != 2) continue;\n        if (p1 <= 0 || p2 <= p1 + 1 || p2 + 1 >= len) continue;\n        {\n            int nameLen = p1;\n            int ageLen = p2 - p1 - 1;\n            int genLen = len - p2 - 1;\n            int age, dup = 0, k;\n            char g;\n            if (!valid_name(line, nameLen)) continue;\n            if (ageLen != 2) continue;\n            if (line[p1 + 1] < '1' || line[p1 + 1] > '9') continue;\n            if (line[p1 + 2] < '0' || line[p1 + 2] > '9') continue;\n            age = (line[p1 + 1] - '0') * 10 + (line[p1 + 2] - '0');\n            if (age < 10 || age > 30) continue;\n            if (genLen != 1) continue;\n            g = line[p2 + 1];\n            if (g != 'M' && g != 'F') continue;\n            for (k = 0; k < cnt; k++) {\n                if ((int)strlen(names[k]) == nameLen &&\n                    strncmp(names[k], line, (size_t)nameLen) == 0) {\n                    dup = 1;\n                    break;\n                }\n            }\n            if (dup) continue;\n            for (k = 0; k < nameLen; k++) names[cnt][k] = line[k];\n            names[cnt][nameLen] = '\\0';\n            ages[cnt] = age;\n            genders[cnt] = g;\n            cnt++;\n        }\n    }\n    if (cnt == 0) {\n        printf(\"empty\\n\");\n    } else {\n        for (outi = 0; outi < cnt; outi++) {\n            printf(\"[%d] %s %d %c\\n\", outi, names[outi], ages[outi], genders[outi]);\n        }\n    }\n    return 0;\n}\n"
+  },
+  {
     "id": "c5-01",
     "chapter": "第9章 函数与递归思想",
     "level": 1,
@@ -2799,6 +3149,60 @@ const problems = [
       }
     ],
     "answer": "#include <stdio.h>\n\nint is_prime(int n)\n{\n    int i;\n    if (n < 2) return 0;\n    for (i = 2; i * i <= n; i++)\n        if (n % i == 0) return 0;\n    return 1;\n}\n\nint main(void)\n{\n    int n;\n    scanf(\"%d\", &n);\n    printf(is_prime(n) ? \"yes\\n\" : \"no\\n\");\n    return 0;\n}\n"
+  },
+  {
+    "id": "c9-ex01",
+    "chapter": "第9章 函数与递归思想",
+    "level": 1,
+    "title": "区间非素数之和（函数封装）",
+    "desc": "编写辅助函数 isPrime(int x) 判断正整数 x 是否为素数（1 不是素数，2 是素数）。读入两个正整数 m 和 n（允许 m > n，先交换使 m ≤ n），计算并输出闭区间 [m, n] 内所有非素数之和（1 需计入）。",
+    "inputDesc": "一行两个正整数 m 和 n（1 ≤ m, n ≤ 10000，不保证 m ≤ n），以空格分隔。",
+    "outputDesc": "一个整数：闭区间 [min(m, n), max(m, n)] 内所有非素数之和（使用 64 位整数输出）。",
+    "samples": [
+      {
+        "in": "2 20\n",
+        "out": "132\n"
+      }
+    ],
+    "tests": [
+      {
+        "in": "2 20\n",
+        "out": "132\n"
+      },
+      {
+        "in": "20 2\n",
+        "out": "132\n"
+      },
+      {
+        "in": "1 4\n",
+        "out": "5\n"
+      },
+      {
+        "in": "2 3\n",
+        "out": "0\n"
+      },
+      {
+        "in": "4 4\n",
+        "out": "4\n"
+      },
+      {
+        "in": "7 7\n",
+        "out": "0\n"
+      },
+      {
+        "in": "1 10000\n",
+        "out": "44268604\n"
+      },
+      {
+        "in": "10000 1\n",
+        "out": "44268604\n"
+      },
+      {
+        "in": "1 1\n",
+        "out": "1\n"
+      }
+    ],
+    "answer": "#include <stdio.h>\n\nint isPrime(int x)\n{\n    int i;\n    if (x < 2) return 0;\n    for (i = 2; 1LL * i * i <= x; i++) {\n        if (x % i == 0) return 0;\n    }\n    return 1;\n}\n\nint main(void)\n{\n    int m, n, i, t;\n    long long sum = 0;\n    if (scanf(\"%d %d\", &m, &n) != 2) return 0;\n    if (m > n) {\n        t = m;\n        m = n;\n        n = t;\n    }\n    for (i = m; i <= n; i++) {\n        if (!isPrime(i)) sum += i;\n    }\n    printf(\"%lld\\n\", sum);\n    return 0;\n}\n"
   },
   {
     "id": "c5-02",
@@ -3091,6 +3495,64 @@ const problems = [
     "answer": "#include <stdio.h>\n\nlong long comb(int n, int k)\n{\n    if (k == 0 || k == n) return 1;\n    return comb(n - 1, k - 1) + comb(n - 1, k);\n}\n\nint main(void)\n{\n    int n, k;\n    scanf(\"%d %d\", &n, &k);\n    printf(\"%lld\\n\", comb(n, k));\n    return 0;\n}\n"
   },
   {
+    "id": "c9-ex02",
+    "chapter": "第9章 函数与递归思想",
+    "level": 2,
+    "title": "递归求 n 阶勒让德多项式",
+    "desc": "读入非负整数 n 和实数 x，用递归函数（可加记忆化）计算 n 阶勒让德多项式 P_n(x)。使用 double 类型计算，按 printf(\"%.4f\") 格式输出；若格式化结果为 -0.0000，则统一输出 0.0000。递推关系：P_0(x) = 1；P_1(x) = x；当 n > 1 时，P_n(x) = ((2n - 1) * x * P_{n-1}(x) - (n - 1) * P_{n-2}(x)) / n。",
+    "inputDesc": "一行：非负整数 n 与实数 x（0 ≤ n ≤ 15，-1.0 ≤ x ≤ 1.0），两者以空格分隔。",
+    "outputDesc": "一行：P_n(x)，使用 double 计算并按 printf(\"%.4f\") 输出；若格式化结果为 -0.0000，则统一输出 0.0000。",
+    "samples": [
+      {
+        "in": "2 0.5\n",
+        "out": "-0.1250\n"
+      }
+    ],
+    "tests": [
+      {
+        "in": "0 0.7\n",
+        "out": "1.0000\n"
+      },
+      {
+        "in": "1 -0.25\n",
+        "out": "-0.2500\n"
+      },
+      {
+        "in": "2 0.5\n",
+        "out": "-0.1250\n"
+      },
+      {
+        "in": "3 0.5\n",
+        "out": "-0.4375\n"
+      },
+      {
+        "in": "5 -0.5\n",
+        "out": "-0.0898\n"
+      },
+      {
+        "in": "7 0.0\n",
+        "out": "0.0000\n"
+      },
+      {
+        "in": "4 0.34\n",
+        "out": "0.0000\n"
+      },
+      {
+        "in": "10 1.0\n",
+        "out": "1.0000\n"
+      },
+      {
+        "in": "12 0.2\n",
+        "out": "-0.1851\n"
+      },
+      {
+        "in": "15 -1.0\n",
+        "out": "-1.0000\n"
+      }
+    ],
+    "answer": "#include <stdio.h>\n#include <string.h>\n\ndouble legendre(int n, double x)\n{\n    if (n == 0) return 1.0;\n    if (n == 1) return x;\n    return ((2.0 * n - 1.0) * x * legendre(n - 1, x)\n            - (n - 1.0) * legendre(n - 2, x)) / n;\n}\n\nint main(void)\n{\n    int n;\n    double x, ans;\n    char buf[64];\n    if (scanf(\"%d %lf\", &n, &x) != 2) return 0;\n    ans = legendre(n, x);\n    snprintf(buf, sizeof(buf), \"%.4f\", ans);\n    if (strcmp(buf, \"-0.0000\") == 0) printf(\"0.0000\\n\");\n    else printf(\"%s\\n\", buf);\n    return 0;\n}\n"
+  },
+  {
     "id": "c17-01",
     "chapter": "第9章 函数与递归思想",
     "level": 2,
@@ -3177,6 +3639,60 @@ const problems = [
       }
     ],
     "answer": "#include <stdio.h>\n\nint main(void)\n{\n    int n, m, i, ans = 0;\n    if (scanf(\"%d %d\", &n, &m) != 2) return 0;\n    for (i = 2; i <= n; i++) ans = (ans + m) % i;\n    printf(\"%d\\n\", ans + 1);\n    return 0;\n}\n"
+  },
+  {
+    "id": "c9-ex03",
+    "chapter": "第9章 函数与递归思想",
+    "level": 3,
+    "title": "一维 K-means(K=2) 异常温度检测",
+    "desc": "用模块化函数实现一维 K-means（K=2）聚类，并据此检测异常温度。统一取浮点比较容差 EPS = 1e-9。\n步骤：\n1. 读入 n 个温度与阈值 T；复制温度数组并按升序排序（不改变原数组顺序）。初始化两个聚类中心：centers[0] = sorted[(int)(1.0 * 1 / 2 * (n - 1))]，centers[1] = sorted[n - 1]。\n2. 最多迭代 1000 轮：对每个温度分别计算到 centers[0] 与 centers[1] 的绝对距离 d0、d1；若 d0 ≤ d1 + EPS 则归入类 0，否则归入类 1；对每个非空类，将中心更新为该类所有温度的平均值（空类的中心保持不变）；若本轮所有点的类别标签与上一轮完全相同，或两个中心变化量的最大值 < 1e-6，则停止迭代。首轮不存在上一轮标签，不能因“标签相同”而提前停止（首轮只允许按中心变化量判断）。\n3. 迭代结束后令 low = min(centers[0], centers[1])，high = max(centers[0], centers[1])；若第 i 个温度（i 从 1 开始）满足 data[i] < low - T - EPS 或 data[i] > high + T + EPS，则判定为异常（异常判定必须使用未舍入的聚类中心 low、high，不得使用输出时保留 4 位小数后的值）。\n输出 low 与 high（按 printf(\"%.4f\") 保留 4 位小数）以及所有异常数据的 1-based 序号。",
+    "inputDesc": "第一行：整数 n 与实数阈值 T（4 ≤ n ≤ 50，0 < T ≤ 100.0）；第二行：n 个实数温度（以空格分隔，-100.0 ≤ 温度 ≤ 100.0）。",
+    "outputDesc": "第一行：low 与 high（各按 printf(\"%.4f\") 保留 4 位小数，空格分隔）；第二行：按升序输出所有异常数据的 1-based 序号（空格分隔）；若无异常则输出 none。异常判定使用未舍入的聚类中心。",
+    "samples": [
+      {
+        "in": "20 5.0\n8.5 40.5 22.8 37.8 23.0 37.0 23.6 41.8 36.2 35.5 10.2 24.5 34.8 34.2 33.6 42.3 33.0 25.0 32.0 31.2\n",
+        "out": "19.6571 36.1462\n1 8 11 16\n"
+      }
+    ],
+    "tests": [
+      {
+        "in": "20 5.0\n8.5 40.5 22.8 37.8 23.0 37.0 23.6 41.8 36.2 35.5 10.2 24.5 34.8 34.2 33.6 42.3 33.0 25.0 32.0 31.2\n",
+        "out": "19.6571 36.1462\n1 8 11 16\n"
+      },
+      {
+        "in": "5 5.0\n20.0 21.0 22.0 19.0 23.0\n",
+        "out": "20.0000 22.5000\nnone\n"
+      },
+      {
+        "in": "4 1.0\n10.0 12.0 30.0 32.0\n",
+        "out": "11.0000 31.0000\nnone\n"
+      },
+      {
+        "in": "6 2.5\n25.0 25.0 25.0 25.0 25.0 25.0\n",
+        "out": "25.0000 25.0000\nnone\n"
+      },
+      {
+        "in": "6 2.0\n-30.0 -5.0 -4.0 -6.0 -3.0 -20.0\n",
+        "out": "-25.0000 -4.5000\n1\n"
+      },
+      {
+        "in": "9 2.0\n30.0 31.0 32.0 33.0 34.0 35.0 36.0 45.0 50.0\n",
+        "out": "33.0000 47.5000\n1 9\n"
+      },
+      {
+        "in": "50 100.0\n20.0 35.0 20.0 35.0 20.0 35.0 20.0 35.0 20.0 35.0 20.0 35.0 20.0 35.0 20.0 35.0 20.0 35.0 20.0 35.0 20.0 35.0 20.0 35.0 20.0 35.0 20.0 35.0 20.0 35.0 20.0 35.0 20.0 35.0 20.0 35.0 20.0 35.0 20.0 35.0 20.0 35.0 20.0 35.0 20.0 35.0 20.0 35.0 20.0 35.0\n",
+        "out": "20.0000 35.0000\nnone\n"
+      },
+      {
+        "in": "4 1.0\n0.1 0.1 0.2 0.3\n",
+        "out": "0.1333 0.3000\nnone\n"
+      },
+      {
+        "in": "6 5.0\n-5.0 2.5 2.5 17.5 17.5 25.0\n",
+        "out": "0.0000 20.0000\nnone\n"
+      }
+    ],
+    "answer": "#include <stdio.h>\n\n#define EPS 1e-9\n\ndouble absd(double x)\n{\n    return x < 0.0 ? -x : x;\n}\n\nvoid sort_copy(const double *src, double *dst, int n)\n{\n    int i, j;\n    for (i = 0; i < n; i++) dst[i] = src[i];\n    for (i = 1; i < n; i++) {\n        double key = dst[i];\n        j = i - 1;\n        while (j >= 0 && dst[j] > key) {\n            dst[j + 1] = dst[j];\n            j--;\n        }\n        dst[j + 1] = key;\n    }\n}\n\nvoid kmeans2(const double *data, int n, double centers[2])\n{\n    double sorted[50];\n    double sum[2];\n    int cnt[2];\n    int labels[50];\n    int newlabels[50];\n    int i, k, iter;\n    int hasPrev = 0;\n    sort_copy(data, sorted, n);\n    centers[0] = sorted[(int)(1.0 * 1 / 2 * (n - 1))];\n    centers[1] = sorted[n - 1];\n    for (i = 0; i < n; i++) labels[i] = -1;\n    for (iter = 0; iter < 1000; iter++) {\n        double newc[2];\n        double delta = 0.0;\n        int same = hasPrev ? 1 : 0;\n        sum[0] = 0.0;\n        sum[1] = 0.0;\n        cnt[0] = 0;\n        cnt[1] = 0;\n        for (i = 0; i < n; i++) {\n            double d0 = absd(data[i] - centers[0]);\n            double d1 = absd(data[i] - centers[1]);\n            int lab = (d0 <= d1 + EPS) ? 0 : 1;\n            newlabels[i] = lab;\n            sum[lab] += data[i];\n            cnt[lab]++;\n            if (newlabels[i] != labels[i]) same = 0;\n        }\n        newc[0] = centers[0];\n        newc[1] = centers[1];\n        for (k = 0; k < 2; k++) {\n            if (cnt[k] > 0) newc[k] = sum[k] / cnt[k];\n        }\n        for (k = 0; k < 2; k++) {\n            double d = absd(newc[k] - centers[k]);\n            if (d > delta) delta = d;\n        }\n        for (i = 0; i < n; i++) labels[i] = newlabels[i];\n        centers[0] = newc[0];\n        centers[1] = newc[1];\n        hasPrev = 1;\n        if (same || delta < 1e-6) break;\n    }\n}\n\nint main(void)\n{\n    int n, i, first = 1;\n    double T;\n    double data[50];\n    double centers[2];\n    double low, high, pl, ph;\n    if (scanf(\"%d %lf\", &n, &T) != 2) return 0;\n    for (i = 0; i < n; i++) {\n        if (scanf(\"%lf\", &data[i]) != 1) return 0;\n    }\n    kmeans2(data, n, centers);\n    low = centers[0] < centers[1] ? centers[0] : centers[1];\n    high = centers[0] > centers[1] ? centers[0] : centers[1];\n    pl = low;\n    ph = high;\n    if (pl > -0.00005 && pl < 0.00005) pl = 0.0;\n    if (ph > -0.00005 && ph < 0.00005) ph = 0.0;\n    printf(\"%.4f %.4f\\n\", pl, ph);\n    for (i = 0; i < n; i++) {\n        if (data[i] < low - T - EPS || data[i] > high + T + EPS) {\n            if (!first) putchar(' ');\n            printf(\"%d\", i + 1);\n            first = 0;\n        }\n    }\n    if (first) printf(\"none\");\n    putchar('\\n');\n    return 0;\n}\n"
   },
   {
     "id": "c16-01",
@@ -4526,6 +5042,224 @@ const problems = [
       }
     ],
     "answer": "#include <stdio.h>\n\nint main(void)\n{\n    FILE *fp;\n    int x, max = 0, second = 0, hasMax = 0, hasSecond = 0;\n    fp = fopen(\"a.txt\", \"r\");\n    if (fp == NULL) return 1;\n    while (fscanf(fp, \"%d\", &x) == 1) {\n        if (!hasMax) {\n            max = x;\n            hasMax = 1;\n        } else if (x > max) {\n            second = max;\n            hasSecond = 1;\n            max = x;\n        } else if (x < max && (!hasSecond || x > second)) {\n            second = x;\n            hasSecond = 1;\n        }\n    }\n    if (ferror(fp)) { fclose(fp); return 1; }\n    fclose(fp);\n    if (!hasSecond) printf(\"none\\n\");\n    else printf(\"%d\\n\", second);\n    return 0;\n}\n"
+  },
+  {
+    "id": "c12-ex01",
+    "chapter": "第12章 文件读写与综合实战",
+    "level": 3,
+    "title": "大奖赛去极值计分排名",
+    "desc": "当前目录的 a.txt 第一行给出整数 n 与 m（2 ≤ n ≤ 50，3 ≤ m ≤ 10），分别表示选手人数和评委人数；接下来 n 行，每行给出一个互不相同的整数选手编号（1 ≤ id ≤ 10^9），随后是 m 个 0.00~10.00 的实数打分（每个评分最多含两位小数）。对每位选手去掉一个最高分和一个最低分（若最高分或最低分并列，也只各去掉一个），对剩余 m-2 个分数求平均分。所有选手的评委人数相同（均为 m），因此直接按去极值后的精确总分（整数百分位单位，等价于未舍入的平均分）从高到低排名；总分相同（等价于未舍入平均分相同）时按选手编号从小到大排列，不使用 EPS 近似并列。最终得分按去极值后的平均分以 printf(\"%.2f\") 保留两位小数输出。将排名表写入当前目录的 out.txt，每行格式为“编号 最终得分”；屏幕不输出任何内容。",
+    "inputDesc": "无标准输入；数据在 a.txt：第一行 n m；随后 n 行，每行一个互不相同的整数编号（1 ≤ id ≤ 10^9）和 m 个实数打分（0.00 ≤ 分数 ≤ 10.00，每个评分最多含两位小数），以空白分隔。文件行尾可为 LF 或 CRLF。",
+    "outputDesc": "无标准输出；排名表写入 out.txt，共 n 行，每行“编号 最终得分”（空格分隔，得分为去极值后的平均分，按 printf(\"%.2f\") 保留两位小数）。",
+    "samples": [
+      {
+        "in": "",
+        "files": {
+          "a.txt": "5 5\n101 8.0 9.0 9.5 8.5 10.0\n102 9.0 9.0 9.0 9.0 9.0\n103 7.5 8.0 8.5 9.0 9.5\n104 10.0 10.0 9.0 9.0 8.0\n105 8.5 8.5 8.5 9.5 9.5\n"
+        },
+        "checkFiles": {
+          "out.txt": "104 9.33\n101 9.00\n102 9.00\n105 8.83\n103 8.50\n"
+        }
+      }
+    ],
+    "tests": [
+      {
+        "in": "",
+        "files": {
+          "a.txt": "5 5\n101 8.0 9.0 9.5 8.5 10.0\n102 9.0 9.0 9.0 9.0 9.0\n103 7.5 8.0 8.5 9.0 9.5\n104 10.0 10.0 9.0 9.0 8.0\n105 8.5 8.5 8.5 9.5 9.5\n"
+        },
+        "checkFiles": {
+          "out.txt": "104 9.33\n101 9.00\n102 9.00\n105 8.83\n103 8.50\n"
+        }
+      },
+      {
+        "in": "",
+        "files": {
+          "a.txt": "3 3\n30 7.0 9.0 8.0\n10 5.0 8.0 10.0\n20 8.0 8.0 8.0\n"
+        },
+        "checkFiles": {
+          "out.txt": "10 8.00\n20 8.00\n30 8.00\n"
+        }
+      },
+      {
+        "in": "",
+        "files": {
+          "a.txt": "2 3\n500 10 0 5\n100 1 9 3\n"
+        },
+        "checkFiles": {
+          "out.txt": "500 5.00\n100 3.00\n"
+        }
+      },
+      {
+        "in": "",
+        "files": {
+          "a.txt": "2 5\n1 10 10 10 0 0\n2 5 5 5 5 5\n"
+        },
+        "checkFiles": {
+          "out.txt": "1 6.67\n2 5.00\n"
+        }
+      },
+      {
+        "in": "",
+        "files": {
+          "a.txt": "3 3\n7 0 0 0\n3 0 0 0\n9 0 0 0\n"
+        },
+        "checkFiles": {
+          "out.txt": "3 0.00\n7 0.00\n9 0.00\n"
+        }
+      },
+      {
+        "in": "",
+        "files": {
+          "a.txt": "4 4\r\n5 10 0 5 5\r\n2 9 9 9 9\r\n8 1 2 3 4\r\n1 6 6 6 6"
+        },
+        "checkFiles": {
+          "out.txt": "2 9.00\n1 6.00\n5 5.00\n8 2.50\n"
+        }
+      },
+      {
+        "in": "",
+        "files": {
+          "a.txt": "50 10\n50 8.0 8.0 8.0 8.0 8.0 8.0 8.0 8.0 8.0 8.0\n49 8.0 8.0 8.0 8.0 8.0 8.0 8.0 8.0 8.0 8.0\n48 8.0 8.0 8.0 8.0 8.0 8.0 8.0 8.0 8.0 8.0\n47 8.0 8.0 8.0 8.0 8.0 8.0 8.0 8.0 8.0 8.0\n46 8.0 8.0 8.0 8.0 8.0 8.0 8.0 8.0 8.0 8.0\n45 8.0 8.0 8.0 8.0 8.0 8.0 8.0 8.0 8.0 8.0\n44 8.0 8.0 8.0 8.0 8.0 8.0 8.0 8.0 8.0 8.0\n43 8.0 8.0 8.0 8.0 8.0 8.0 8.0 8.0 8.0 8.0\n42 8.0 8.0 8.0 8.0 8.0 8.0 8.0 8.0 8.0 8.0\n41 8.0 8.0 8.0 8.0 8.0 8.0 8.0 8.0 8.0 8.0\n40 8.0 8.0 8.0 8.0 8.0 8.0 8.0 8.0 8.0 8.0\n39 8.0 8.0 8.0 8.0 8.0 8.0 8.0 8.0 8.0 8.0\n38 8.0 8.0 8.0 8.0 8.0 8.0 8.0 8.0 8.0 8.0\n37 8.0 8.0 8.0 8.0 8.0 8.0 8.0 8.0 8.0 8.0\n36 8.0 8.0 8.0 8.0 8.0 8.0 8.0 8.0 8.0 8.0\n35 8.0 8.0 8.0 8.0 8.0 8.0 8.0 8.0 8.0 8.0\n34 8.0 8.0 8.0 8.0 8.0 8.0 8.0 8.0 8.0 8.0\n33 8.0 8.0 8.0 8.0 8.0 8.0 8.0 8.0 8.0 8.0\n32 8.0 8.0 8.0 8.0 8.0 8.0 8.0 8.0 8.0 8.0\n31 8.0 8.0 8.0 8.0 8.0 8.0 8.0 8.0 8.0 8.0\n30 8.0 8.0 8.0 8.0 8.0 8.0 8.0 8.0 8.0 8.0\n29 8.0 8.0 8.0 8.0 8.0 8.0 8.0 8.0 8.0 8.0\n28 8.0 8.0 8.0 8.0 8.0 8.0 8.0 8.0 8.0 8.0\n27 8.0 8.0 8.0 8.0 8.0 8.0 8.0 8.0 8.0 8.0\n26 8.0 8.0 8.0 8.0 8.0 8.0 8.0 8.0 8.0 8.0\n25 8.0 8.0 8.0 8.0 8.0 8.0 8.0 8.0 8.0 8.0\n24 8.0 8.0 8.0 8.0 8.0 8.0 8.0 8.0 8.0 8.0\n23 8.0 8.0 8.0 8.0 8.0 8.0 8.0 8.0 8.0 8.0\n22 8.0 8.0 8.0 8.0 8.0 8.0 8.0 8.0 8.0 8.0\n21 8.0 8.0 8.0 8.0 8.0 8.0 8.0 8.0 8.0 8.0\n20 8.0 8.0 8.0 8.0 8.0 8.0 8.0 8.0 8.0 8.0\n19 8.0 8.0 8.0 8.0 8.0 8.0 8.0 8.0 8.0 8.0\n18 8.0 8.0 8.0 8.0 8.0 8.0 8.0 8.0 8.0 8.0\n17 8.0 8.0 8.0 8.0 8.0 8.0 8.0 8.0 8.0 8.0\n16 8.0 8.0 8.0 8.0 8.0 8.0 8.0 8.0 8.0 8.0\n15 8.0 8.0 8.0 8.0 8.0 8.0 8.0 8.0 8.0 8.0\n14 8.0 8.0 8.0 8.0 8.0 8.0 8.0 8.0 8.0 8.0\n13 8.0 8.0 8.0 8.0 8.0 8.0 8.0 8.0 8.0 8.0\n12 8.0 8.0 8.0 8.0 8.0 8.0 8.0 8.0 8.0 8.0\n11 8.0 8.0 8.0 8.0 8.0 8.0 8.0 8.0 8.0 8.0\n10 8.0 8.0 8.0 8.0 8.0 8.0 8.0 8.0 8.0 8.0\n9 8.0 8.0 8.0 8.0 8.0 8.0 8.0 8.0 8.0 8.0\n8 8.0 8.0 8.0 8.0 8.0 8.0 8.0 8.0 8.0 8.0\n7 8.0 8.0 8.0 8.0 8.0 8.0 8.0 8.0 8.0 8.0\n6 8.0 8.0 8.0 8.0 8.0 8.0 8.0 8.0 8.0 8.0\n5 8.0 8.0 8.0 8.0 8.0 8.0 8.0 8.0 8.0 8.0\n4 8.0 8.0 8.0 8.0 8.0 8.0 8.0 8.0 8.0 8.0\n3 8.0 8.0 8.0 8.0 8.0 8.0 8.0 8.0 8.0 8.0\n2 8.0 8.0 8.0 8.0 8.0 8.0 8.0 8.0 8.0 8.0\n1 8.0 8.0 8.0 8.0 8.0 8.0 8.0 8.0 8.0 8.0\n"
+        },
+        "checkFiles": {
+          "out.txt": "1 8.00\n2 8.00\n3 8.00\n4 8.00\n5 8.00\n6 8.00\n7 8.00\n8 8.00\n9 8.00\n10 8.00\n11 8.00\n12 8.00\n13 8.00\n14 8.00\n15 8.00\n16 8.00\n17 8.00\n18 8.00\n19 8.00\n20 8.00\n21 8.00\n22 8.00\n23 8.00\n24 8.00\n25 8.00\n26 8.00\n27 8.00\n28 8.00\n29 8.00\n30 8.00\n31 8.00\n32 8.00\n33 8.00\n34 8.00\n35 8.00\n36 8.00\n37 8.00\n38 8.00\n39 8.00\n40 8.00\n41 8.00\n42 8.00\n43 8.00\n44 8.00\n45 8.00\n46 8.00\n47 8.00\n48 8.00\n49 8.00\n50 8.00\n"
+        }
+      },
+      {
+        "in": "",
+        "files": {
+          "a.txt": "2 8\n2 0 1.00 0.16 0.17 0.17 0.17 0.17 0.17\n1 0 1.00 0.16 0.16 0.17 0.17 0.17 0.17\n"
+        },
+        "checkFiles": {
+          "out.txt": "2 0.17\n1 0.17\n"
+        }
+      },
+      {
+        "in": "",
+        "files": {
+          "a.txt": "2 3\n1000000000 5 5 5\n1 5 5 5\n"
+        },
+        "checkFiles": {
+          "out.txt": "1 5.00\n1000000000 5.00\n"
+        }
+      }
+    ],
+    "answer": "#include <stdio.h>\n\ntypedef struct {\n    int id;\n    long long trimmed;\n} Contestant;\n\nint main(void)\n{\n    FILE *in = fopen(\"a.txt\", \"r\");\n    FILE *out;\n    int n, m, i, j;\n    double avg;\n    Contestant c[50];\n    if (in == NULL) return 1;\n    if (fscanf(in, \"%d %d\", &n, &m) != 2) {\n        fclose(in);\n        return 1;\n    }\n    if (n < 2 || n > 50 || m < 3 || m > 10) {\n        fclose(in);\n        return 1;\n    }\n    for (i = 0; i < n; i++) {\n        int id;\n        double x;\n        long long sum = 0, maxv = -1, minv = 1001, v;\n        if (fscanf(in, \"%d\", &id) != 1) {\n            fclose(in);\n            return 1;\n        }\n        if (id < 1 || id > 1000000000) {\n            fclose(in);\n            return 1;\n        }\n        for (j = 0; j < m; j++) {\n            if (fscanf(in, \"%lf\", &x) != 1) {\n                fclose(in);\n                return 1;\n            }\n            v = (long long)(x * 100.0 + 0.5);\n            if (v < 0 || v > 1000) {\n                fclose(in);\n                return 1;\n            }\n            sum += v;\n            if (v > maxv) maxv = v;\n            if (v < minv) minv = v;\n        }\n        c[i].id = id;\n        c[i].trimmed = sum - maxv - minv;\n    }\n    if (fclose(in) != 0) return 1;\n    for (i = 0; i < n - 1; i++) {\n        for (j = 0; j < n - 1 - i; j++) {\n            int swap = 0;\n            if (c[j].trimmed < c[j + 1].trimmed) {\n                swap = 1;\n            } else if (c[j].trimmed == c[j + 1].trimmed && c[j].id > c[j + 1].id) {\n                swap = 1;\n            }\n            if (swap) {\n                Contestant tmp = c[j];\n                c[j] = c[j + 1];\n                c[j + 1] = tmp;\n            }\n        }\n    }\n    out = fopen(\"out.txt\", \"w\");\n    if (out == NULL) return 1;\n    for (i = 0; i < n; i++) {\n        avg = (double)c[i].trimmed / (100.0 * (m - 2));\n        if (fprintf(out, \"%d %.2f\\n\", c[i].id, avg) < 0) {\n            fclose(out);\n            return 1;\n        }\n    }\n    if (fclose(out) != 0) return 1;\n    return 0;\n}\n"
+  },
+  {
+    "id": "c12-ex02",
+    "chapter": "第12章 文件读写与综合实战",
+    "level": 3,
+    "title": "文本关键词行检索",
+    "desc": "从标准输入读入一个不含空白的 ASCII 关键词 kw（区分大小写），逐行读取当前目录的 a.txt，把所有包含子串 kw 的行按原顺序写入当前目录的 out.txt（每行以 LF 换行符结尾，且不保留行尾的 CR），并在标准输出打印匹配到的行数。若没有匹配或 a.txt 为空，标准输出 0 且 out.txt 为空文件。",
+    "inputDesc": "标准输入一行：ASCII 关键词 kw（长度 1~32，不含空白字符，区分大小写）。文件输入：当前目录 a.txt（可为空文件；每行长度 0~250 字节，行尾支持 LF 或 CRLF，最后一行可以没有换行符）。",
+    "outputDesc": "标准输出一行：匹配到的行数（整数）。文件输出：out.txt 按原顺序保存所有匹配行，每行以 LF 结尾且不保留行尾 CR；无匹配时 out.txt 为空文件。",
+    "samples": [
+      {
+        "in": "error\n",
+        "files": {
+          "a.txt": "info start\nerror: disk full\nwarning: slow\nError: case\nerror: retry\n"
+        },
+        "out": "2\n",
+        "checkFiles": {
+          "out.txt": "error: disk full\nerror: retry\n"
+        }
+      }
+    ],
+    "tests": [
+      {
+        "in": "error\n",
+        "files": {
+          "a.txt": "info start\nerror: disk full\nwarning: slow\nError: case\nerror: retry\n"
+        },
+        "out": "2\n",
+        "checkFiles": {
+          "out.txt": "error: disk full\nerror: retry\n"
+        }
+      },
+      {
+        "in": "aa\n",
+        "files": {
+          "a.txt": "aaaa\naa\nbab\n"
+        },
+        "out": "2\n",
+        "checkFiles": {
+          "out.txt": "aaaa\naa\n"
+        }
+      },
+      {
+        "in": "Error\n",
+        "files": {
+          "a.txt": "error line\nERROR\n"
+        },
+        "out": "0\n",
+        "checkFiles": {
+          "out.txt": ""
+        }
+      },
+      {
+        "in": "xyz\n",
+        "files": {
+          "a.txt": "hello\nworld\n"
+        },
+        "out": "0\n",
+        "checkFiles": {
+          "out.txt": ""
+        }
+      },
+      {
+        "in": "a\n",
+        "files": {
+          "a.txt": ""
+        },
+        "out": "0\n",
+        "checkFiles": {
+          "out.txt": ""
+        }
+      },
+      {
+        "in": "key\n",
+        "files": {
+          "a.txt": "key one\r\nnope\r\nkey two\r\nlast key"
+        },
+        "out": "3\n",
+        "checkFiles": {
+          "out.txt": "key one\nkey two\nlast key\n"
+        }
+      },
+      {
+        "in": "x\n",
+        "files": {
+          "a.txt": "x\n\naxb\n x\n"
+        },
+        "out": "3\n",
+        "checkFiles": {
+          "out.txt": "x\naxb\n x\n"
+        }
+      },
+      {
+        "in": "ABCDEFGHIJKLMNOPQRSTUVWXYZ012345\n",
+        "files": {
+          "a.txt": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaABCDEFGHIJKLMNOPQRSTUVWXYZ012345\naaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n"
+        },
+        "out": "1\n",
+        "checkFiles": {
+          "out.txt": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaABCDEFGHIJKLMNOPQRSTUVWXYZ012345\n"
+        }
+      },
+      {
+        "in": "a,b\n",
+        "files": {
+          "a.txt": "x a,b y\na b\n"
+        },
+        "out": "1\n",
+        "checkFiles": {
+          "out.txt": "x a,b y\n"
+        }
+      }
+    ],
+    "answer": "#include <stdio.h>\n#include <string.h>\n\nint main(void)\n{\n    char kw[40];\n    char line[260];\n    int len, count = 0;\n    FILE *in, *out;\n    if (fgets(kw, sizeof kw, stdin) == NULL) return 0;\n    len = (int)strlen(kw);\n    while (len > 0 && (kw[len - 1] == '\\n' || kw[len - 1] == '\\r')) {\n        kw[len - 1] = '\\0';\n        len--;\n    }\n    in = fopen(\"a.txt\", \"rb\");\n    if (in == NULL) return 1;\n    out = fopen(\"out.txt\", \"wb\");\n    if (out == NULL) {\n        fclose(in);\n        return 1;\n    }\n    while (fgets(line, sizeof line, in) != NULL) {\n        int ll = (int)strlen(line);\n        while (ll > 0 && (line[ll - 1] == '\\n' || line[ll - 1] == '\\r')) {\n            line[ll - 1] = '\\0';\n            ll--;\n        }\n        if (strstr(line, kw) != NULL) {\n            count++;\n            if (fputs(line, out) == EOF || fputc('\\n', out) == EOF) {\n                fclose(in);\n                fclose(out);\n                return 1;\n            }\n        }\n    }\n    if (ferror(in)) {\n        fclose(in);\n        fclose(out);\n        return 1;\n    }\n    if (fclose(in) != 0) {\n        fclose(out);\n        return 1;\n    }\n    if (fclose(out) != 0) return 1;\n    printf(\"%d\\n\", count);\n    return 0;\n}\n"
   },
   {
     "id": "c18-04",
